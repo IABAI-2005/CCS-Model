@@ -3,59 +3,72 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WEGHA CCS · Breast Cancer Diagnostic Intelligence — Presentation</title>
+  <title>WEGHA CCS · Precision Breast Cancer Diagnostic Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="presentation.css" />
 </head>
 <body>
-  <!-- Dynamic medical oncology + WDBC + Gaussian NB backdrop layers -->
+  <!-- Dynamic per-slide clinical atmosphere + live oncology/blood/WDBC canvas -->
+  <div id="atmosphere" aria-hidden="true"></div>
   <canvas id="ambient" aria-hidden="true"></canvas>
   <div id="grid" aria-hidden="true"></div>
   <div id="bioReticle" aria-hidden="true">
-    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none">
-      <!-- Subtle FNA microscope optical calibration reticle -->
-      <g opacity=".13" stroke="#58c9a7">
-        <circle class="hud-ring-cw" cx="800" cy="450" r="390" stroke-width="1" stroke-dasharray="3 14" />
-        <circle class="hud-ring-ccw" cx="800" cy="450" r="520" stroke-width="1" stroke-dasharray="1 22" stroke="#669be7" />
-        <line x1="28" y1="450" x2="64" y2="450" stroke-width="1.2" />
-        <line x1="1536" y1="450" x2="1572" y2="450" stroke-width="1.2" />
-        <line x1="800" y1="62" x2="800" y2="86" stroke-width="1.2" />
-        <line x1="800" y1="814" x2="800" y2="842" stroke-width="1.2" />
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" fill="none">
+      <!-- Microscope optical calibration reticle -->
+      <g opacity=".14">
+        <circle class="hud-ring-cw" cx="800" cy="450" r="392" stroke-width="1" stroke-dasharray="3 14" />
+        <circle class="hud-ring-ccw" cx="800" cy="450" r="520" stroke-width="1" stroke-dasharray="1 22" />
+        <line x1="30" y1="450" x2="64" y2="450" stroke="#ff5c7c" stroke-width="1.2" />
+        <line x1="1536" y1="450" x2="1570" y2="450" stroke="#38e0a5" stroke-width="1.2" />
+        <line x1="800" y1="62" x2="800" y2="86" stroke="#ff5c7c" stroke-width="1.2" />
+        <line x1="800" y1="814" x2="800" y2="842" stroke="#38e0a5" stroke-width="1.2" />
       </g>
-      <!-- Corner medical microscope telemetry brackets -->
-      <g opacity=".18" stroke="#58c9a7" stroke-width="1.2">
-        <path d="M24 88 V66 H48" /><path d="M1576 88 V66 H1552" />
-        <path d="M24 812 V834 H48" /><path d="M1576 812 V834 H1552" />
+      <!-- Corner clinical pathology monitor brackets -->
+      <g opacity=".22" stroke="#ff5c7c" stroke-width="1.2">
+        <path d="M26 88 V66 H50" /><path d="M1574 88 V66 H1550" />
+        <path d="M26 812 V834 H50" stroke="#38e0a5" /><path d="M1574 812 V834 H1550" stroke="#38e0a5" />
       </g>
-      <g opacity=".22" fill="#84a8b0" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2">
-        <text x="56" y="75">WDBC · FNA CYTOLOGY · N=569 · D=30</text>
-        <text x="1544" y="75" text-anchor="end">GNB + YEO-JOHNSON · PLATT CAL</text>
-        <text x="56" y="832">BENIGN 62.7% · MALIGNANT 37.3%</text>
-        <text x="1544" y="832" text-anchor="end">WEGHA CCS · ROC 0.9867 · BRIER 0.0411</text>
+      <g opacity=".24" fill="#9fb2bf" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="2">
+        <text x="58" y="75">WDBC · FNA CYTOPATHOLOGY · N=569 · D=30</text>
+        <text x="1542" y="75" text-anchor="end">GNB + YEO-JOHNSON · PLATT CALIBRATED</text>
+        <text x="58" y="832">BENIGN 62.7% · MALIGNANT 37.3%</text>
+        <text x="1542" y="832" text-anchor="end">WEGHA CCS · ROC 0.9867 · BRIER 0.0411</text>
       </g>
-      <!-- Delicate breast cancer awareness ribbon watermark in deep lower-left margin -->
-      <g class="ribbon-glow" transform="translate(1368 625) scale(1.18)" stroke="#ff6b85" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Breast cancer awareness ribbon watermark in deep lower-right margin -->
+      <g class="ribbon-glow" transform="translate(1365 620) scale(1.2)" stroke="#ff3355" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M46 156 C78 106, 114 68, 114 38 C114 14, 96 4, 78 4 C60 4, 42 14, 42 38 C42 68, 78 106, 110 156" />
-        <path d="M46 156 C78 106, 114 68, 114 38 C114 14, 96 4, 78 4 C60 4, 42 14, 42 38 C42 68, 78 106, 110 156" stroke="#58c9a7" stroke-width="2" opacity=".7" />
+        <path d="M46 156 C78 106, 114 68, 114 38 C114 14, 96 4, 78 4 C60 4, 42 14, 42 38 C42 68, 78 106, 110 156" stroke="#ff99ad" stroke-width="2.2" opacity=".75" />
       </g>
     </svg>
   </div>
   <div id="spotlight" aria-hidden="true"></div>
+  <div id="bioSweep" aria-hidden="true"></div>
 
-  <!-- Top progress bar & chrome -->
+  <!-- Top progress bar & clinical monitor HUD -->
   <div id="progress" aria-hidden="true"><span id="progressBar"></span></div>
 
   <header id="chrome">
     <div class="brand">
       <b>W</b>
       <span>WEGHA CCS</span>
-      <em>BREAST CANCER INTELLIGENCE</em>
+      <em>ONCOLOGY DIAGNOSTIC MONITOR</em>
     </div>
-    <div id="sectionLabel" class="section-label">WEGHA CCS</div>
+
+    <div class="hud-center">
+      <div class="vital-hud" id="vitalHud" aria-live="polite">
+        <svg class="vital-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <b id="vitalBpm">76 BPM</b>
+        <span id="vitalMode">ONCOLOGY LIVE</span>
+      </div>
+      <div id="sectionLabel" class="section-label">WEGHA CCS</div>
+    </div>
+
     <nav class="controls" aria-label="Presentation controls">
-      <a class="live-pill" href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">Live App ↗</a>
+      <a class="live-pill" href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">Live Clinic App ↗</a>
       <button type="button" data-act="notes" title="Arabic Speaker Notes">Notes <kbd>N</kbd></button>
       <button type="button" data-act="overview" title="Slide Grid">Grid <kbd>O</kbd></button>
       <button type="button" data-act="full" title="Toggle Fullscreen">Full <kbd>F</kbd></button>
@@ -68,13 +81,14 @@
     <div id="deck">
 
       <!-- ================================================================
-           01 · COVER · BIO-TELEMETRY CORE
+           01 · COVER · CARDIO-ONCOLOGY BIO-TELEMETRY CORE
            ================================================================ -->
-      <section class="slide slide-intro is-active" data-section="WEGHA CCS" data-title="WEGHA CCS — Cover" data-accent="#38e0a5"
-        data-notes="افتتاحية العرض: نقدم مشروع WEGHA CCS — مساحة عمل ذكاء اصطناعي طبية لتصنيف سرطان الثدي باستخدام خوارزمية Gaussian Naive Bayes من الصفر. المشروع يحوّل نوتبوك علم بيانات كامل (29 خلية) إلى تطبيق ويب تفاعلي يعمل 100% داخل المتصفح بدون إنترنت أو خادم، بقيادة إسماعيل أحمد وفريق من 10 مهندسين.">
+      <section class="slide slide-intro" data-section="WEGHA CCS" data-title="WEGHA CCS — Oncology Cover"
+        data-accent="#ff3355" data-accent2="#38e0a5" data-bpm="76" data-mood="ONCOLOGY LIVE"
+        data-notes="افتتاحية العرض الطبي: نقدم منصة WEGHA CCS — نظام ذكاء اصطناعي طبي لدعم فرز وتشخيص سرطان الثدي اعتماداً على خزعات الخلايا الدقيقة (FNA) وخوارزمية Gaussian Naive Bayes المبنية من الصفر. المشروع يحوّل البحث الإحصائي الكامل (29 خلية) إلى شاشة تشخيص سريري تفاعلية تعمل 100% بدون إنترنت، بقيادة إسماعيل أحمد وفريق من 10 متخصصين.">
         <div class="title-grid">
           <div class="title-copy">
-            <span class="kicker reveal" style="--d:60ms">ONCOLOGY DIAGNOSTIC INTELLIGENCE · 2026</span>
+            <span class="kicker reveal" style="--d:60ms">PRECISION ONCOLOGY · CYTOPATHOLOGY AI · 2026</span>
             <div class="wordmark-row">
               <h1 class="wordmark" aria-label="WEGHA">
                 <span style="--i:0">W</span><span style="--i:1">E</span><span style="--i:2">G</span><span style="--i:3">H</span><span style="--i:4">A</span>
@@ -82,30 +96,30 @@
               <span class="ccs-badge reveal" style="--d:460ms">CCS</span>
             </div>
             <p class="title-sub reveal" style="--d:520ms">
-              A <b>Clinical Breast Cancer Workspace</b> transforming Gaussian Naive Bayes research into calibrated, explainable, offline ML inference.
+              A <b>Clinical Breast Cancer Diagnostic Monitor</b> transforming FNA biopsy morphometry into calibrated, explainable, bedside risk intelligence.
             </p>
 
             <div class="title-meta reveal" style="--d:620ms">
               <div>
-                <span>COHORT &amp; ENGINE</span>
-                <strong>Wisconsin Diagnostic (WDBC · 569×30)<br />Gaussian NB + Yeo-Johnson + Platt</strong>
+                <span>PATHOLOGY COHORT &amp; ENGINE</span>
+                <strong>Wisconsin FNA Biopsies (569 × 30)<br />Gaussian NB + Yeo-Johnson + Platt</strong>
               </div>
               <div>
-                <span>TEAM LEADERSHIP</span>
-                <strong>Ismail Ahmed · Team Leader<br />10 Specialists · 5 Clinical Tracks</strong>
+                <span>CLINICAL ENGINEERING TEAM</span>
+                <strong>Ismail Ahmed · Team Leader<br />10 Specialists · 5 Diagnostic Tracks</strong>
               </div>
             </div>
 
             <div class="title-statline reveal" style="--d:700ms">
               <span><b>569</b> biopsies</span><i></i>
               <span><b>96.0%</b> precision</span><i></i>
-              <span><b>95.1%</b> recall</span><i></i>
+              <span><b>95.1%</b> sensitivity</span><i></i>
               <span><b>0.9867</b> ROC-AUC</span>
             </div>
 
             <div class="title-actions reveal" style="--d:780ms">
-              <a class="cta-link" href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">Launch Live Workspace ↗</a>
-              <a class="cta-link ghost" href="https://github.com/IABAI-2005/wegha-ccs" target="_blank" rel="noopener">GitHub Repository</a>
+              <a class="cta-link" href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">Open Clinical Workspace ↗</a>
+              <a class="cta-link ghost" href="https://github.com/IABAI-2005/wegha-ccs" target="_blank" rel="noopener">Source Repository</a>
             </div>
           </div>
 
@@ -115,177 +129,191 @@
               <div class="wheel-ring reverse" id="bioInner"></div>
               <div class="bio-orbit"></div>
               <div class="wheel-core">
-                <svg class="ecg-svg" viewBox="0 0 210 56" fill="none">
-                  <path class="ecg-path" d="M2 30 H48 L58 30 L66 14 L74 46 L84 6 L94 42 L102 30 H136 L144 22 L152 36 L160 30 H208" />
+                <svg class="heart-glyph" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
-                <strong>CCS</strong>
-                <em>BIO-TELEMETRY · LIVE</em>
+                <svg class="ecg-svg" viewBox="0 0 214 52" fill="none">
+                  <defs>
+                    <linearGradient id="ecgGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#ff3355" />
+                      <stop offset="55%" stop-color="#ff758f" />
+                      <stop offset="100%" stop-color="#38e0a5" />
+                    </linearGradient>
+                  </defs>
+                  <path class="ecg-path" d="M2 28 H46 L56 28 L64 13 L72 44 L82 5 L92 40 L100 28 H138 L146 20 L154 34 L162 28 H212" />
+                </svg>
+                <strong>CCS · 76</strong>
+                <em>ONCOLOGY BIO-CORE</em>
               </div>
             </div>
-            <div class="wheel-caption"><i></i><span>CELLULAR BIOMARKER RING · WDBC 30D</span></div>
+            <div class="wheel-caption"><i></i><span>LIVE BIOMARKER &amp; CARDIO-ONCOLOGY TELEMETRY</span></div>
           </div>
         </div>
-        <div class="title-hint">Press <kbd>→</kbd> to begin · <kbd>O</kbd> slide grid · <kbd>N</kbd> Arabic speaker notes</div>
+        <div class="title-hint">Press <kbd>→</kbd> to examine cohort · <kbd>O</kbd> slide grid · <kbd>N</kbd> Arabic clinical notes</div>
       </section>
 
       <!-- ================================================================
-           02 · CLINICAL PROBLEM
+           02 · CLINICAL TRIAGE PROBLEM (ARTERIAL CRIMSON ALERT)
            ================================================================ -->
-      <section class="slide" data-section="CLINICAL PROBLEM" data-title="The Clinical Problem" data-accent="#ff6b85" style="--ac:#ff6b85"
-        data-notes="لماذا لا تكفي دقة التصنيف (Accuracy) في تشخيص سرطان الثدي؟ لدينا 3 تحديات طبية وإحصائية حقيقية: أولاً عدم توازن الفئات (62.7% حميد مقابل 37.3% خبيث). ثانياً تكلفة الخطأ غير متماثلة: تفويت ورم خبيث (False Negative) أخطر بكثير من إنذار كاذب (False Positive). ثالثاً احتمالات Naive Bayes الخام تتكدس قرب 0 و 1، مما يجعل عتبة 0.5 وحدها غير موثوقة سريرياً.">
+      <section class="slide" data-section="ONCOLOGY TRIAGE RISK" data-title="The Clinical Triage Problem"
+        data-accent="#ff2a4b" data-accent2="#ff8a65" data-bpm="92" data-mood="TRIAGE ALERT" style="--ac:#ff2a4b;--ac2:#ff8a65"
+        data-notes="لماذا تفشل الدقة التقليدية (Accuracy) في فرز وتشخيص أورام الثدي؟ لدينا 3 مخاطر سريرية حقيقية: أولاً عدم توازن الحالات في العيادة (62.7% حميد مقابل 37.3% خبيث). ثانياً خطورة السلبية الكاذبة (False Negative): تفويت مريضة مصابة بسرطان خبيث يعني تأخر العلاج الكيميائي أو الجراحي، وهو أخطر بمراحل من طلب فحص تأكيدي إضافي. ثالثاً احتمالات Naive Bayes الخام متطرفة قرب 0 و 1 وتضلل الطبيب بدون معايرة Platt.">
         <header class="s-head">
-          <span class="kicker reveal" style="--d:60ms">02 · CLINICAL PROBLEM</span>
-          <h2 class="s-title reveal" style="--d:120ms">Why raw accuracy fails in <span class="grad">oncology screening.</span></h2>
-          <p class="s-lead reveal" style="--d:190ms">Detecting malignancy from digitized fine-needle aspirate (FNA) biopsies demands asymmetric risk control, honest cross-validation, and calibrated probabilities.</p>
+          <span class="kicker reveal" style="--d:60ms">02 · ONCOLOGY TRIAGE CHALLENGE</span>
+          <h2 class="s-title reveal" style="--d:120ms">Why naive accuracy <span class="grad">costs lives in cancer triage.</span></h2>
+          <p class="s-lead reveal" style="--d:190ms">Triaging fine-needle aspirate (FNA) breast biopsies demands sensitivity-first thresholds, honest out-of-sample auditing, and trustworthy malignancy risk scores.</p>
         </header>
 
         <div class="problem-grid">
           <article class="p-card glass reveal" style="--d:240ms">
-            <span class="p-num">01 · CLASS IMBALANCE</span>
+            <span class="p-num">01 · PATHOLOGY IMBALANCE</span>
             <h3>62.7% Benign vs 37.3% Malignant</h3>
-            <p>Of <code>569</code> biopsies, <code>357</code> are benign and <code>212</code> malignant. A naive model always predicting "benign" scores <code>62.7%</code> accuracy while missing 100% of cancer cases.</p>
+            <p>Across <code>569</code> biopsies, <code>357</code> are benign and <code>212</code> are malignant. A blind model predicting "always benign" scores <code>62.7%</code> accuracy while missing every single tumor.</p>
           </article>
           <article class="p-card glass reveal" style="--d:320ms">
-            <span class="p-num">02 · ASYMMETRIC CLINICAL COST</span>
-            <h3>False Negatives Cost Lives</h3>
-            <p>Missing a malignant tumor (<code>FN</code>) delays oncology intervention — far costlier than a follow-up test (<code>FP</code>). Evaluation must prioritize high <code>Recall</code> while guarding <code>Precision</code>.</p>
+            <span class="p-num">02 · FALSE NEGATIVE LETHALITY</span>
+            <h3>Missed Malignancy (FN ≫ FP)</h3>
+            <p>Discharging an undetected malignant biopsy delays life-saving oncology therapy — far more harmful than a benign recall (<code>FP</code>). Clinical screening must optimize <code>Sensitivity</code> and <code>Precision</code> together.</p>
           </article>
           <article class="p-card glass reveal" style="--d:400ms">
-            <span class="p-num">03 · OVERCONFIDENT POSTERIORS</span>
-            <h3>Raw NB Probabilities Cluster at 0 &amp; 1</h3>
-            <p>Conditional independence across 30 correlated cell measurements pushes raw scores to extremes (raw Brier <code>0.0632</code>), requiring <code>log-odds</code> thresholds and <code>Platt</code> calibration.</p>
+            <span class="p-num">03 · UNCALIBRATED RISK SCORES</span>
+            <h3>Extreme Raw Posteriors Near 0 &amp; 1</h3>
+            <p>Correlated nuclear features push raw Naive Bayes posteriors to overconfident extremes (raw Brier <code>0.0632</code>), requiring <code>log-odds</code> operating points and <code>Platt</code> risk calibration.</p>
           </article>
         </div>
 
-        <div class="quote-strip reveal" style="--d:490ms">
-          <span class="q-mark">“</span>
-          <p>In medical AI, a black-box prediction at threshold 0.5 is never enough — clinicians need <b>leak-free validation</b>, <b>cost-sensitive thresholds</b>, and <b>biomarker-level evidence</b>. <em>(Educational &amp; academic tool — not a certified clinical device.)</em></p>
+        <div class="quote-strip reveal" style="--d:490ms;border-left-color:var(--crimson);background:linear-gradient(100deg,rgba(255,42,75,.11),transparent 70%)">
+          <span class="q-mark" style="color:var(--crimson)">“</span>
+          <p>In diagnostic oncology, a bare binary label at threshold 0.5 is never clinical-grade — physicians require <b>leak-free validation</b>, <b>cost-weighted triage thresholds</b>, and <b>per-biomarker pathological evidence</b>. <em>(Academic / educational clinical research — not a certified medical device.)</em></p>
         </div>
       </section>
 
       <!-- ================================================================
-           03 · THE SOLUTION
+           03 · CLINICAL AI SOLUTION (STABLE EMERALD)
            ================================================================ -->
-      <section class="slide" data-section="THE SOLUTION" data-title="Executive Solution" data-accent="#38e0a5" style="--ac:#38e0a5"
-        data-notes="الحل الذي يقدمه WEGHA CCS: بناء نموذج Gaussian Naive Bayes من الصفر مع تحويل Yeo-Johnson داخل طيات التدريب فقط، تقييمه بـ 10 تكرارات × 5 طيات بدون أي تسريب بيانات، معايرته بـ Platt Scaling، وتصدير معاملاته لتشغيل محاكي حي داخل المتصفح بدقة مطابقة لـ scikit-learn حتى 1.21e-13.">
+      <section class="slide" data-section="CLINICAL AI SOLUTION" data-title="Bedside Diagnostic Solution"
+        data-accent="#38e0a5" data-accent2="#27d7e8" data-bpm="70" data-mood="STABLE SINUS" style="--ac:#38e0a5;--ac2:#27d7e8"
+        data-notes="الحل الطبي المتكامل في WEGHA CCS: تحويل 29 خلية بحثية إلى منصة تشخيصية تفاعلية تعمل محلياً بدون خادم. بنينا خوارزمية Gaussian Naive Bayes من الصفر مع تحويل Yeo-Johnson داخل طيات التدريب فقط، وعايرنا الاحتمالات بـ Platt Scaling، لنصل إلى 96.0% Precision و 95.1% Sensitivity و 0.9867 ROC-AUC مع تطابق رقمي كامل حتى 1.21e-13.">
         <header class="s-head">
-          <span class="kicker reveal" style="--d:60ms">03 · EXECUTIVE SOLUTION</span>
-          <h2 class="s-title reveal" style="--d:120ms">One notebook. Eight views. <span class="grad">Zero server latency.</span></h2>
-          <p class="s-lead reveal" style="--d:190ms">Every metric, chart, and prediction in WEGHA CCS traces verbatim to <code>BreastCancer_NaiveBayes.ipynb</code> (29 cells) and executes 100% locally in the browser.</p>
+          <span class="kicker reveal" style="--d:60ms">03 · CLINICAL DIAGNOSTIC SOLUTION</span>
+          <h2 class="s-title reveal" style="--d:120ms">From biopsy cytology to <span class="grad">bedside risk intelligence.</span></h2>
+          <p class="s-lead reveal" style="--d:190ms">Every metric, survival-risk curve, and nuclear evidence score in WEGHA CCS traces verbatim to <code>BreastCancer_NaiveBayes.ipynb</code> and executes offline inside the browser.</p>
         </header>
 
         <div class="stat-row">
           <div class="stat glass reveal" style="--d:240ms;--ac:#38e0a5">
             <span class="stat-v" data-count="569">569</span>
-            <span class="stat-l">Verified Biopsy Cases</span>
-            <span class="stat-s">30 FNA features · 0 missing · 0 duplicates</span>
+            <span class="stat-l">Audited FNA Biopsies</span>
+            <span class="stat-s">30 nuclear features · 0 missing · 0 duplicates</span>
           </div>
           <div class="stat glass reveal" style="--d:310ms;--ac:#27d7e8">
             <span class="stat-v" data-count="96.0" data-decimals="1" data-suffix="%">96.0%</span>
-            <span class="stat-l">Peak Precision</span>
-            <span class="stat-s">NB + power · recall ≥ 0.90 rule</span>
+            <span class="stat-l">Peak Positive Predictive Value</span>
+            <span class="stat-s">NB + power · recall ≥ 0.90 triage rule</span>
           </div>
-          <div class="stat glass reveal" style="--d:380ms;--ac:#f5b942">
+          <div class="stat glass reveal" style="--d:380ms;--ac:#ff3b5c">
             <span class="stat-v" data-count="95.1" data-decimals="1" data-suffix="%">95.1%</span>
-            <span class="stat-l">Peak Clinical Recall</span>
-            <span class="stat-s">NB · recall ≥ 0.95 safety rule</span>
+            <span class="stat-l">Peak Oncology Sensitivity</span>
+            <span class="stat-s">NB · recall ≥ 0.95 safety protocol</span>
           </div>
           <div class="stat glass reveal" style="--d:450ms;--ac:#9b8cff">
             <span class="stat-v" data-count="0.9867" data-decimals="4">0.9867</span>
             <span class="stat-l">Mean ROC-AUC</span>
-            <span class="stat-s">10 seeds × 5-fold stratified CV</span>
+            <span class="stat-s">10 seeds × 5-fold leak-free nested CV</span>
           </div>
         </div>
 
         <div class="feature-strip reveal" style="--d:540ms">
           <span>From-Scratch Gaussian NB</span><i></i>
-          <span>In-Fold Yeo-Johnson PowerTransform</span><i></i>
-          <span>Platt Scaling + Bayes Cost Theory</span><i></i>
-          <span>Live 30-Biomarker Browser Inference (Δ ≤ 1.21e-13)</span>
+          <span>In-Fold Yeo-Johnson Normalization</span><i></i>
+          <span>Platt Calibration + Bayes Harm Matrix</span><i></i>
+          <span>Zero-Backend 30D Biopsy Replay (Δ ≤ 1.21e-13)</span>
         </div>
       </section>
 
       <!-- ================================================================
-           04 · DATASET & CELLULAR MORPHOLOGY (COHEN'S d)
+           04 · HISTOPATHOLOGY & CELLULAR MORPHOMETRY (PATHOLOGY ROSE)
            ================================================================ -->
-      <section class="slide" data-section="BIOPSY DATASET & EDA" data-title="Biopsy Cohort & Cell Morphology" data-accent="#27d7e8" style="--ac:#27d7e8"
-        data-notes="مجموعة بيانات Breast Cancer Wisconsin Diagnostic تحتوي على 569 عينة و 30 خاصية مستخرجة من صور خلايا الأورام، مقسمة لـ 3 مجموعات (Mean و Error و Worst). على اليسار نرى مقارنة شكل نواة الخلية الحميدة (منتظمة ودائرية) مقابل الخبيثة (كبيرة ومتعرجة ذات نقاط تقعر عميقة). وعلى اليمين أقوى 10 خصائص فصلاً حسب Cohen's d، حيث تتصدر worst concave points بقيمة 2.60.">
+      <section class="slide" data-section="HISTOPATHOLOGY COHORT" data-title="FNA Biopsy Cohort & Morphometry"
+        data-accent="#ff4d6d" data-accent2="#38e0a5" data-bpm="78" data-mood="FNA CYTOLOGY" style="--ac:#ff4d6d;--ac2:#38e0a5"
+        data-notes="تحت الميكروسكوب: مجموعة بيانات Wisconsin تضم 569 خزعة خلوية (357 حميدة و 212 خبيثة) بـ 30 مؤشراً مورفولوجياً للنواة. الخلايا الحميدة تمتاز بغشاء أملس ونصف قطر منتظم، بينما الخلايا السرطانية الخبيثة تُظهر تضخماً وتعرّجاً شديداً ونقاط تقعر عميقة (Nuclear Pleomorphism). أقوى مؤشر منفرد للتفريق هو worst concave points بقوة فصل Cohen's d = 2.60.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">04 · BIOPSY COHORT &amp; CELLULAR MORPHOLOGY</span>
-          <h2 class="s-title reveal" style="--d:120ms">30 nuclear biomarkers. <span class="grad">Strong univariate signal.</span></h2>
-          <p class="s-lead reveal" style="--d:180ms">Digitized FNA cell nuclei grouped into <code>Mean (10)</code>, <code>Std Error (10)</code>, and <code>Worst (10)</code> measurements — 6 biomarkers exceed Cohen's <code>|d| &gt; 2.0</code>.</p>
+          <span class="kicker reveal" style="--d:60ms">04 · HISTOPATHOLOGY COHORT &amp; NUCLEAR MORPHOMETRY</span>
+          <h2 class="s-title reveal" style="--d:120ms">569 FNA biopsies. <span class="grad">30 cellular biomarkers.</span></h2>
+          <p class="s-lead reveal" style="--d:180ms">Digitized cell nuclei quantified across <code>Mean (10)</code>, <code>Std Error (10)</code>, and <code>Worst (10)</code> morphometry — six biomarkers exceed Cohen's <code>|d| &gt; 2.0</code>.</p>
         </header>
 
         <div class="split-grid">
           <div class="glass panel-pad reveal" style="--d:240ms">
-            <span class="panel-k">COHORT BALANCE &amp; HISTOPATHOLOGY MORPHOLOGY</span>
+            <span class="panel-k">COHORT STRATIFICATION &amp; NUCLEAR ATYPIA COMPARISON</span>
             <div class="cohort-row">
               <svg class="donut-svg" viewBox="0 0 160 160" aria-label="Class distribution 62.7% benign, 37.3% malignant">
                 <circle cx="80" cy="80" r="58" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="18" />
                 <circle cx="80" cy="80" r="58" fill="none" stroke="#38e0a5" stroke-width="18" stroke-dasharray="228.5 364.4" stroke-linecap="round" transform="rotate(-90 80 80)" />
-                <circle cx="80" cy="80" r="58" fill="none" stroke="#ff6b85" stroke-width="18" stroke-dasharray="135.9 364.4" stroke-dashoffset="-228.5" stroke-linecap="round" transform="rotate(-90 80 80)" />
-                <text x="80" y="76" text-anchor="middle" fill="#eaf4fb" font-family="Plus Jakarta Sans" font-size="26" font-weight="800">569</text>
-                <text x="80" y="96" text-anchor="middle" fill="#8ea6bb" font-family="JetBrains Mono" font-size="10">SAMPLES</text>
+                <circle cx="80" cy="80" r="58" fill="none" stroke="#ff3355" stroke-width="18" stroke-dasharray="135.9 364.4" stroke-dashoffset="-228.5" stroke-linecap="round" transform="rotate(-90 80 80)" />
+                <text x="80" y="76" text-anchor="middle" fill="#f1f6f9" font-family="Plus Jakarta Sans" font-size="26" font-weight="800">569</text>
+                <text x="80" y="96" text-anchor="middle" fill="#95a8b8" font-family="JetBrains Mono" font-size="10">BIOPSIES</text>
               </svg>
               <div style="display:flex;flex-direction:column;gap:10px;font-family:var(--mono);font-size:12.5px">
-                <div><b style="color:var(--emerald)">● BENIGN (y = 0)</b><br /><span style="color:var(--muted)">357 biopsies · 62.7%</span></div>
-                <div><b style="color:var(--rose)">● MALIGNANT (y = 1)</b><br /><span style="color:var(--muted)">212 biopsies · 37.3%</span></div>
-                <div style="padding-top:6px;border-top:1px solid var(--line);color:#a9d9e6;font-size:11px">
-                  QA Audit: 0 missing · 0 duplicates
+                <div><b style="color:var(--emerald)">● BENIGN TISSUE (y = 0)</b><br /><span style="color:var(--muted)">357 biopsies · 62.7%</span></div>
+                <div><b style="color:var(--crimson)">● MALIGNANT TUMOR (y = 1)</b><br /><span style="color:var(--muted)">212 biopsies · 37.3%</span></div>
+                <div style="padding-top:6px;border-top:1px solid var(--line);color:#f9b8c5;font-size:11px">
+                  Pathology QA: 0 missing · 0 duplicate slides
                 </div>
               </div>
             </div>
 
             <div class="cell-compare">
-              <div class="cell-box" style="border-color:rgba(56,224,165,.3)">
+              <div class="cell-box" style="border-color:rgba(56,224,165,.34)">
                 <svg viewBox="0 0 60 60">
                   <circle cx="30" cy="30" r="21" fill="rgba(56,224,165,.14)" stroke="#38e0a5" stroke-width="2" />
-                  <circle cx="30" cy="30" r="8" fill="rgba(56,224,165,.45)" />
+                  <circle cx="30" cy="30" r="8" fill="rgba(56,224,165,.48)" />
                 </svg>
                 <div>
                   <b style="color:var(--emerald)">Benign Nucleus</b>
-                  <span>Smooth contour · small radius · minimal concave points</span>
+                  <span>Normochromatic · smooth membrane · minimal concavities</span>
                 </div>
               </div>
-              <div class="cell-box" style="border-color:rgba(255,107,133,.34)">
+              <div class="cell-box" style="border-color:rgba(255,51,85,.42)">
                 <svg viewBox="0 0 60 60">
-                  <path d="M30 5 C41 6,52 13,53 24 C55 34,47 36,51 45 C46 53,36 51,29 55 C19 54,14 47,8 41 C11 33,5 25,10 16 C16 11,22 12,30 5 Z" fill="rgba(255,107,133,.16)" stroke="#ff6b85" stroke-width="2" />
-                  <circle cx="28" cy="29" r="10" fill="rgba(255,107,133,.48)" />
+                  <path d="M30 5 C41 6,52 13,53 24 C55 34,47 36,51 45 C46 53,36 51,29 55 C19 54,14 47,8 41 C11 33,5 25,10 16 C16 11,22 12,30 5 Z" fill="rgba(255,51,85,.20)" stroke="#ff3355" stroke-width="2" />
+                  <circle cx="28" cy="29" r="10" fill="rgba(255,51,85,.54)" />
                 </svg>
                 <div>
-                  <b style="color:var(--rose)">Malignant Nucleus</b>
-                  <span>Enlarged perimeter · jagged lobes · deep concave points</span>
+                  <b style="color:var(--crimson)">Malignant Nucleus</b>
+                  <span>Pleomorphic · enlarged perimeter · deep concave indentations</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="glass panel-pad reveal" style="--d:320ms">
-            <span class="panel-k">UNIVARIATE SEPARATION · TOP 10 BIOMARKERS (COHEN'S d)</span>
+            <span class="panel-k">UNIVARIATE PATHOLOGY SIGNAL · TOP 10 BIOMARKERS (COHEN'S d)</span>
             <div class="bar-list" id="cohenBars"></div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           05 · NORMALITY & YEO-JOHNSON POWER TRANSFORM
+           05 · BIOMARKER NORMALITY & YEO-JOHNSON (LAB AMBER + ROSE)
            ================================================================ -->
-      <section class="slide" data-section="FEATURE ENGINEERING" data-title="Gaussian Normality & Yeo-Johnson" data-accent="#f5b942" style="--ac:#f5b942"
-        data-notes="خوارزمية Gaussian Naive Bayes تفترض أن كل خاصية تتبع توزيعاً طبيعياً داخل كل فئة. قسنا الانحراف عن التوزيع الطبيعي بمؤشر RMSD فكان 0.0478 على البيانات الخام، وبفضل التحويل الأسي Yeo-Johnson انخفض المتوسط العام على الـ 30 خاصية إلى 0.0229 (تحسن 52.1%). النقطة الأهم: المحوّل يُلائم داخل بيانات التدريب فقط في كل طيّة لمنع أي تسريب.">
+      <section class="slide" data-section="BIOMARKER NORMALITY" data-title="Gaussian Normality & Yeo-Johnson"
+        data-accent="#f5b942" data-accent2="#ff4d6d" data-bpm="74" data-mood="YEO-JOHNSON" style="--ac:#f5b942;--ac2:#ff4d6d"
+        data-notes="القياسات البيولوجية مثل مساحة الخلية ومحيطها غالباً ما تكون ملتوية يميناً بسبب الأورام المتضخمة، بينما Gaussian Naive Bayes يفترض توزيعاً طبيعياً. تطبيق التحويل الأسي Yeo-Johnson خفّض انحراف الطبيعية العام RMSD بنسبة 52.1% (من 0.0478 إلى 0.0229) مع الالتزام الصارم بتدريب المحوّل داخل طيات التدريب فقط لمنع أي تسريب سريري.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">05 · GAUSSIAN NORMALITY &amp; FEATURE ENGINEERING</span>
-          <h2 class="s-title reveal" style="--d:120ms">Cutting Gaussian deviation by <span class="grad">52.1% with Yeo-Johnson.</span></h2>
-          <p class="s-lead reveal" style="--d:180ms">Measured via CDF Root-Mean-Square Deviation (<code>RMSD</code>, lower is better) across all 30 morphological biomarkers before and after power transformation.</p>
+          <span class="kicker reveal" style="--d:60ms">05 · BIOMARKER DISTRIBUTION &amp; GAUSSIAN NORMALIZATION</span>
+          <h2 class="s-title reveal" style="--d:120ms">Correcting biological skewness <span class="grad">by 52.1% RMSD.</span></h2>
+          <p class="s-lead reveal" style="--d:180ms">Tumor area and error measurements are naturally right-skewed; Yeo-Johnson power transforms reshape them into clean class-conditional Gaussian densities.</p>
         </header>
 
         <div class="split-grid eq">
           <div class="glass panel-pad reveal" style="--d:240ms">
-            <span class="panel-k">GLOBAL NORMALITY GAIN (ALL 30 BIOMARKERS)</span>
+            <span class="panel-k">GLOBAL GAUSSIAN FIT GAIN (ALL 30 BIOMARKERS)</span>
             <div class="rmsd-cards">
               <div class="rmsd-box">
-                <small>RAW FEATURES</small>
+                <small>RAW BIOPSY SCALES</small>
                 <strong style="color:var(--gold)">0.0478</strong>
-                <span style="font:600 11px/1 var(--mono);color:var(--dim)">Skewed raw scales</span>
+                <span style="font:600 11px/1 var(--mono);color:var(--dim)">Right-skewed geometry</span>
               </div>
               <div class="rmsd-arrow">→</div>
               <div class="rmsd-box good">
@@ -298,26 +326,23 @@
             <svg class="dist-svg" viewBox="0 0 560 185" aria-label="Skewed raw vs Gaussian transformed class densities">
               <defs>
                 <linearGradient id="gBen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#38e0a5" stop-opacity=".38" />
+                  <stop offset="0%" stop-color="#38e0a5" stop-opacity=".40" />
                   <stop offset="100%" stop-color="#38e0a5" stop-opacity=".02" />
                 </linearGradient>
                 <linearGradient id="gMal" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ff6b85" stop-opacity=".38" />
-                  <stop offset="100%" stop-color="#ff6b85" stop-opacity=".02" />
+                  <stop offset="0%" stop-color="#ff3355" stop-opacity=".42" />
+                  <stop offset="100%" stop-color="#ff3355" stop-opacity=".02" />
                 </linearGradient>
               </defs>
-              <line x1="20" y1="158" x2="540" y2="158" stroke="rgba(126,190,230,.22)" stroke-width="1" />
-              <!-- Skewed raw reference dashed curve -->
-              <path d="M24 158 C55 154, 72 28, 108 32 C145 36, 175 112, 260 138 C350 154, 445 156, 535 158" fill="none" stroke="#f5b942" stroke-width="2" stroke-dasharray="6 5" opacity=".75" />
-              <!-- Transformed Benign Gaussian -->
+              <line x1="20" y1="158" x2="540" y2="158" stroke="rgba(148,184,210,.22)" stroke-width="1" />
+              <path d="M24 158 C55 154, 72 28, 108 32 C145 36, 175 112, 260 138 C350 154, 445 156, 535 158" fill="none" stroke="#f5b942" stroke-width="2" stroke-dasharray="6 5" opacity=".78" />
               <path d="M40 158 C100 156, 145 34, 200 34 C255 34, 300 156, 360 158 Z" fill="url(#gBen)" />
               <path class="cal-path" d="M40 158 C100 156, 145 34, 200 34 C255 34, 300 156, 360 158" fill="none" stroke="#38e0a5" stroke-width="2.6" />
-              <!-- Transformed Malignant Gaussian -->
               <path d="M220 158 C280 156, 325 46, 380 46 C435 46, 480 156, 536 158 Z" fill="url(#gMal)" />
-              <path class="cal-path" d="M220 158 C280 156, 325 46, 380 46 C435 46, 480 156, 536 158" fill="none" stroke="#ff6b85" stroke-width="2.6" />
-              <text x="34" y="20" fill="#f5b942" font-family="JetBrains Mono" font-size="10.5">--- Skewed Raw Feature (Right-Tailed)</text>
+              <path class="cal-path" d="M220 158 C280 156, 325 46, 380 46 C435 46, 480 156, 536 158" fill="none" stroke="#ff3355" stroke-width="2.6" />
+              <text x="34" y="20" fill="#f5b942" font-family="JetBrains Mono" font-size="10.5">--- Skewed Raw Measurement</text>
               <text x="155" y="176" fill="#38e0a5" font-family="JetBrains Mono" font-size="10.5">Benign N(μ₀, σ₀²)</text>
-              <text x="328" y="176" fill="#ff6b85" font-family="JetBrains Mono" font-size="10.5">Malignant N(μ₁, σ₁²)</text>
+              <text x="328" y="176" fill="#ff5c7c" font-family="JetBrains Mono" font-size="10.5">Malignant N(μ₁, σ₁²)</text>
             </svg>
           </div>
 
@@ -325,7 +350,7 @@
             <span class="panel-k">TOP-6 BIOMARKER RMSD AUDIT (NOTEBOOK §5)</span>
             <table class="mini-table">
               <thead>
-                <tr><th>Biomarker (Top 6 by |d|)</th><th>Raw RMSD</th><th>Power RMSD</th><th>Delta</th></tr>
+                <tr><th>Nuclear Biomarker (Top 6)</th><th>Raw RMSD</th><th>Power RMSD</th><th>Shift</th></tr>
               </thead>
               <tbody>
                 <tr><td>worst concave points</td><td>0.0135</td><td>0.0213</td><td style="color:var(--gold)">↑ 57.8%</td></tr>
@@ -336,44 +361,45 @@
                 <tr><td>mean radius</td><td>0.0178</td><td>0.0330</td><td style="color:var(--gold)">↑ 85.4%</td></tr>
               </tbody>
             </table>
-            <div class="caveat" style="border-color:rgba(56,224,165,.32);background:rgba(56,224,165,.06);color:#c5eadc;margin-top:auto">
-              <b style="color:var(--emerald)">Zero-Leakage Discipline:</b> While 5 of the top-6 features are already near-normal, the remaining skewed area/error features improve dramatically, cutting global RMSD in half. <code>PowerTransformer</code> + <code>StandardScaler</code> are fitted <b>inside training folds only</b>.
+            <div class="caveat" style="border-color:rgba(56,224,165,.32);background:rgba(56,224,165,.06);color:#c9ecdf;margin-top:auto">
+              <b style="color:var(--emerald)">Clinical Leakage Guard:</b> <code>PowerTransformer</code> + <code>StandardScaler</code> are fitted exclusively on training folds inside every split — test biopsies are never touched prior to scoring.
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           06 · ML ARCHITECTURE & ZERO-LEAKAGE PIPELINE
+           06 · CLINICAL ML ARCHITECTURE (VIOLET + CRIMSON)
            ================================================================ -->
-      <section class="slide" data-section="ML ARCHITECTURE" data-title="Zero-Leakage ML Pipeline" data-accent="#9b8cff" style="--ac:#9b8cff"
-        data-notes="هذا خط الأنابيب المتكامل من 6 مراحل في النوتبوك: تحميل البيانات وفحص الجودة، ثم بناء صنف GaussianNaiveBayes من الصفر مع var_smoothing=1e-12، ثم دمج PowerTransformer و StandardScaler داخل طيات التدريب فقط، ثم التقييم المتقاطع المتداخل ومعايرة Platt وتصدير المعاملات للمتصفح.">
+      <section class="slide" data-section="CLINICAL PIPELINE" data-title="Zero-Leakage Diagnostic Pipeline"
+        data-accent="#9b8cff" data-accent2="#ff4d6d" data-bpm="72" data-mood="ZERO LEAKAGE" style="--ac:#9b8cff;--ac2:#ff4d6d"
+        data-notes="هندسة خط الأنابيب السريري في 6 مراحل معزولة تماماً عن تسريب البيانات: من فحص الخزعات وبناء محرك Gaussian Naive Bayes من الصفر، مروراً بالتحويل الأسي داخل التدريب، وصولاً للتقييم المتقاطع المتداخل ومعايرة Platt وتصدير المعاملات للعمل لحظياً في المتصفح.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">06 · ML ARCHITECTURE &amp; PIPELINE</span>
-          <h2 class="s-title reveal" style="--d:120ms">Six leak-free stages. <span class="grad">Exact mathematical transparency.</span></h2>
-          <p class="s-lead reveal" style="--d:180ms">Every transformer, calibrator, and decision threshold is learned strictly inside the training folds — zero test information ever leaks upstream.</p>
+          <span class="kicker reveal" style="--d:60ms">06 · CLINICAL ML ARCHITECTURE</span>
+          <h2 class="s-title reveal" style="--d:120ms">Six leak-free diagnostic stages. <span class="grad">Full mathematical audit.</span></h2>
+          <p class="s-lead reveal" style="--d:180ms">Every normalizer, Platt calibrator, and triage threshold is fitted exclusively inside training cohorts — guaranteeing unbiased clinical estimates.</p>
         </header>
 
         <div class="arch">
           <div class="arch-row reveal" style="--d:240ms">
             <article class="arch-node glass">
-              <span class="node-tag">STAGE 01–02 · INGESTION &amp; EDA</span>
-              <strong>Cohort &amp; Signal Audit</strong>
-              <p>load_data() · 569×30 · drop id / Unnamed:32 · Cohen's d &amp; RMSD diagnostics</p>
+              <span class="node-tag">STAGE 01–02 · CYTOLOGY INGEST</span>
+              <strong>Biopsy QA &amp; Signal</strong>
+              <p>load_data() · 569×30 · strip id / Unnamed:32 · Cohen's d &amp; RMSD pathology audit</p>
               <div class="node-chips"><i>§2–§5</i><i>0 missing</i><i>EDA only</i></div>
             </article>
             <div class="arch-link" aria-hidden="true"><span></span></div>
             <article class="arch-node glass">
-              <span class="node-tag">STAGE 03–04 · FROM-SCRATCH GNB</span>
+              <span class="node-tag">STAGE 03–04 · PROBABILISTIC CORE</span>
               <strong>GaussianNaiveBayes</strong>
               <p>In-fold Yeo-Johnson + StandardScaler · per-class μ, σ² (+1e-12) · evidence() · log_odds()</p>
               <div class="node-chips"><i>power=False/True</i><i>Additive XAI</i><i>Zero leak</i></div>
             </article>
             <div class="arch-link" aria-hidden="true"><span></span></div>
             <article class="arch-node glass">
-              <span class="node-tag">STAGE 05–06 · CV, PLATT &amp; EXPORT</span>
-              <strong>Nested CV &amp; Browser Replay</strong>
-              <p>10×5 StratifiedKFold · OOF log-odds thresholds · Platt LogisticRegression · JS weight export</p>
+              <span class="node-tag">STAGE 05–06 · TRIAGE &amp; REPLAY</span>
+              <strong>Nested CV &amp; Bedside JS</strong>
+              <p>10×5 StratifiedKFold · OOF log-odds thresholds · Platt calibration · browser weight export</p>
               <div class="node-chips"><i>50 folds</i><i>Δ ≤ 1.21e-13</i><i>Offline JS</i></div>
             </article>
           </div>
@@ -383,47 +409,48 @@
             <span style="color:var(--dim)">|</span>
             <span>log-odds(x) = log(π<sub>1</sub>/π<sub>0</sub>) + Σ<sub>j</sub> evidence<sub>j</sub>(x)</span>
             <span style="color:var(--dim)">|</span>
-            <span>P(M|x) = σ(log-odds)</span>
+            <span>P(Malignant | x) = σ(log-odds)</span>
           </div>
 
           <div class="stackrow reveal" style="--d:420ms">
             <span>Python · NumPy</span>
             <span>scikit-learn (Yeo-Johnson / Platt)</span>
             <span>10 Seeds × 5-Fold Nested CV</span>
-            <span>Bayes Cost Threshold 1/(1+r)</span>
-            <span>Vanilla HTML · CSS · JS</span>
-            <span>0 Frameworks · 0 CDN</span>
+            <span>Bayes Harm Threshold 1/(1+r)</span>
+            <span>Pure Client-Side HTML · CSS · JS</span>
+            <span>Offline Clinical Deployment</span>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           07 · NESTED CROSS-VALIDATION & INTERACTIVE CONFUSION MATRIX
+           07 · CLINICAL VALIDATION & CONFUSION MATRIX (EMERALD + CRIMSON)
            ================================================================ -->
-      <section class="slide" data-section="NESTED VALIDATION" data-title="50-Fold CV & Confusion Explorer" data-accent="#38e0a5" style="--ac:#38e0a5"
-        data-notes="نتائج التقييم المتقاطع عبر 10 تكرارات × 5 طيات = 50 تقييم متوازن. نلاحظ أن PowerTransformer يرفع Precision و Recall و F1 معاً عند عتبة 0.5 (F1 يرتفع من 0.908 إلى 0.931 بانحراف معياري 0.002 فقط!). على اليمين يمكنك الضغط على أي من القواعد الأربعة لعرض مصفوفة الارتباك الحقيقية لـ NB + power مباشرة داخل العرض.">
+      <section class="slide" data-section="CLINICAL VALIDATION" data-title="50-Fold Audit & Triage Rules"
+        data-accent="#38e0a5" data-accent2="#ff4d6d" data-bpm="74" data-mood="50-FOLD AUDIT" style="--ac:#38e0a5;--ac2:#ff4d6d"
+        data-notes="التحقق السريري عبر 50 طية متوازنة (10 تكرارات × 5 طيات): كل قاعدة تشغيل سريرية تخدم سيناريو طبي مختلف — قاعدة threshold 0.5 تحقق أعلى توازن F1 = 0.931 بانحراف معياري 0.002 فقط، وقاعدة recall ≥ 0.90 تقلل الإنذارات الكاذبة بـ Precision 96.0%، بينما قاعدة recall ≥ 0.95 تحمي المريضات بأقصى حساسية 95.1%.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">07 · NESTED CROSS-VALIDATION (10 SEEDS × 5 FOLDS)</span>
-          <h2 class="s-title reveal" style="--d:120ms">50 stratified folds. <span class="grad">Four clinical decision rules.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Thresholds selected from training-only OOF <code>log-odds</code>, then scored on held-out folds. Click any rule on the right to inspect its Seed-0 Confusion Matrix.</p>
+          <span class="kicker reveal" style="--d:60ms">07 · CLINICAL VALIDATION PROTOCOL (10 SEEDS × 5 FOLDS)</span>
+          <h2 class="s-title reveal" style="--d:120ms">50 stratified cohorts. <span class="grad">Four hospital triage rules.</span></h2>
+          <p class="s-lead reveal" style="--d:170ms">Operating points tuned strictly on training OOF <code>log-odds</code>, then evaluated on held-out patients. Select any protocol on the right to inspect Seed-0 outcomes.</p>
         </header>
 
         <div class="split-grid" style="grid-template-columns:1.18fr .82fr">
           <div class="glass panel-pad reveal" style="--d:230ms">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span class="panel-k">50 / 50 STRATIFIED FOLDS VERIFIED · MEAN ± STD (NOTEBOOK §8)</span>
+              <span class="panel-k">50 / 50 STRATIFIED COHORTS VERIFIED · MEAN ± STD (NOTEBOOK §8)</span>
               <span style="font:700 10.5px/1 var(--mono);color:var(--emerald)">Std: 0.001 – 0.020</span>
             </div>
             <div class="verify-dots" id="cvDots" aria-hidden="true"></div>
             <table class="mini-table">
               <thead>
-                <tr><th>Model</th><th>Rule</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr>
+                <tr><th>Classifier</th><th>Triage Rule</th><th>Precision</th><th>Sensitivity</th><th>F1-Score</th></tr>
               </thead>
               <tbody>
                 <tr><td>NB</td><td>threshold 0.5</td><td>0.920 ± 0.005</td><td>0.897 ± 0.003</td><td>0.908 ± 0.003</td></tr>
                 <tr><td>NB</td><td>best F1</td><td>0.895 ± 0.017</td><td>0.920 ± 0.020</td><td>0.907 ± 0.004</td></tr>
                 <tr><td>NB</td><td>recall ≥ 0.90</td><td>0.920 ± 0.009</td><td>0.897 ± 0.006</td><td>0.908 ± 0.005</td></tr>
-                <tr><td>NB</td><td>recall ≥ 0.95</td><td>0.885 ± 0.006</td><td style="color:var(--emerald);font-weight:700">★ 0.951 ± 0.003</td><td>0.917 ± 0.003</td></tr>
+                <tr><td>NB</td><td>recall ≥ 0.95</td><td>0.885 ± 0.006</td><td style="color:var(--crimson);font-weight:700">★ 0.951 ± 0.003</td><td>0.917 ± 0.003</td></tr>
                 <tr class="best"><td>NB + power</td><td>threshold 0.5</td><td>0.942 ± 0.001</td><td>0.921 ± 0.004</td><td style="color:var(--emerald)">★ 0.931 ± 0.002</td></tr>
                 <tr><td>NB + power</td><td>best F1</td><td>0.947 ± 0.006</td><td>0.903 ± 0.007</td><td>0.924 ± 0.004</td></tr>
                 <tr><td>NB + power</td><td>recall ≥ 0.90</td><td style="color:var(--cyan);font-weight:700">★ 0.960 ± 0.006</td><td>0.898 ± 0.006</td><td>0.928 ± 0.005</td></tr>
@@ -433,7 +460,7 @@
           </div>
 
           <div class="glass panel-pad reveal" style="--d:310ms">
-            <span class="panel-k">INTERACTIVE CONFUSION EXPLORER · NB + POWER (SEED 0)</span>
+            <span class="panel-k">INTERACTIVE CONFUSION MATRIX · NB + POWER (SEED 0)</span>
             <div class="cm-tabs" id="cmTabs" role="tablist">
               <button type="button" class="cm-tab active" data-rule="t05">threshold 0.5</button>
               <button type="button" class="cm-tab" data-rule="bestf1">best F1</button>
@@ -441,10 +468,10 @@
               <button type="button" class="cm-tab" data-rule="rec95">recall ≥ 0.95</button>
             </div>
             <div class="cm-grid">
-              <div class="cm-cell good"><small>True Negative (TN)</small><strong id="cmTN" style="color:var(--emerald)">345</strong><span>Benign → Benign</span></div>
-              <div class="cm-cell warn"><small>False Positive (FP)</small><strong id="cmFP" style="color:var(--gold)">12</strong><span>Benign → Alarm</span></div>
-              <div class="cm-cell danger"><small>False Negative (FN)</small><strong id="cmFN" style="color:var(--rose)">16</strong><span>Missed Cancer</span></div>
-              <div class="cm-cell good"><small>True Positive (TP)</small><strong id="cmTP" style="color:var(--cyan)">196</strong><span>Cancer Caught</span></div>
+              <div class="cm-cell good"><small>True Negative (TN)</small><strong id="cmTN" style="color:var(--emerald)">345</strong><span>Benign Cleared</span></div>
+              <div class="cm-cell warn"><small>False Positive (FP)</small><strong id="cmFP" style="color:var(--gold)">12</strong><span>Recall Biopsy</span></div>
+              <div class="cm-cell danger"><small>False Negative (FN)</small><strong id="cmFN" style="color:var(--crimson)">16</strong><span>Missed Tumor</span></div>
+              <div class="cm-cell good"><small>True Positive (TP)</small><strong id="cmTP" style="color:var(--cyan)">196</strong><span>Tumor Detected</span></div>
             </div>
             <div class="cm-metrics">
               <div class="cm-kpi"><small>ACCURACY</small><b id="cmAcc">95.1%</b></div>
@@ -452,28 +479,29 @@
               <div class="cm-kpi"><small>SPECIFICITY</small><b id="cmSpec">96.6%</b></div>
             </div>
             <p id="cmNote" style="font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:auto">
-              <b style="color:var(--emerald)">Balanced Default:</b> Highest overall F1 (0.931) with ultra-low variance across all 10 seeds.
+              <b style="color:var(--emerald)">Tumor Board Balanced:</b> Highest F1 (0.931) with ultra-low cross-seed variance.
             </p>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           08 · PLATT CALIBRATION & BAYES COST THEORY
+           08 · CALIBRATION & ONCOLOGY HARM MATRIX (CYAN + CRIMSON)
            ================================================================ -->
-      <section class="slide" data-section="CALIBRATION & COST" data-title="Platt Calibration & Bayes Cost" data-accent="#27d7e8" style="--ac:#27d7e8"
-        data-notes="المعايرة بـ Platt Scaling تحوّل log-odds إلى احتمالات حقيقية موثوقة: ينخفض Brier Score لـ NB + power من 0.0493 إلى 0.0411 مع ROC-AUC 0.9859 و PR-AUC 0.9810. وعلى اليمين جدول قرار بايز حسب نسبة تكلفة تفويت الورم الخبيث r: عند r=10 يرتفع Recall إلى 97.6% (يكتشف 207 من أصل 212 حالة خبيثة). اضغط على أي صف لمقارنة الأثر السريري.">
+      <section class="slide" data-section="CALIBRATION & HARM" data-title="Platt Risk Calibration & Cost"
+        data-accent="#27d7e8" data-accent2="#ff3355" data-bpm="80" data-mood="BAYES COST" style="--ac:#27d7e8;--ac2:#ff3355"
+        data-notes="معايرة المخاطر السريرية: حوّلنا log-odds عبر Platt Scaling إلى احتمالات حقيقية موثوقة (Brier Score ينخفض إلى 0.0411). وبناءً على نظرية قرار بايز، كلما ارتفعت تكلفة تفويت الورم الخبيث (r) تنخفض العتبة تلقائياً: عند r=10 يلتقط النظام 207 حالة خبيثة من أصل 212 بحساسية 97.6%.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">08 · DISCRIMINATION, CALIBRATION &amp; BAYES DECISION THEORY</span>
-          <h2 class="s-title reveal" style="--d:120ms">Calibrated risk scores meet <span class="grad">asymmetric clinical cost.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Platt scaling maps training-fold <code>log-odds</code> to calibrated probabilities (<code>Brier 0.0411</code>), unlocking optimal Bayes thresholds <code>t*(r) = 1 / (1 + r)</code>.</p>
+          <span class="kicker reveal" style="--d:60ms">08 · PROBABILITY CALIBRATION &amp; CLINICAL HARM THEORY</span>
+          <h2 class="s-title reveal" style="--d:120ms">Calibrated malignancy risk meets <span class="grad">asymmetric patient harm.</span></h2>
+          <p class="s-lead reveal" style="--d:170ms">Platt scaling recalibrates training <code>log-odds</code> (<code>Brier 0.0411</code>), enabling Bayes-optimal hospital thresholds <code>t*(r) = 1 / (1 + r)</code>.</p>
         </header>
 
         <div class="split-grid eq">
           <div class="glass panel-pad reveal" style="--d:230ms">
             <span class="panel-k">PLATT RELIABILITY CURVE &amp; DISCRIMINATION (NOTEBOOK §9 &amp; §11)</span>
             <svg class="chart-svg" viewBox="0 0 540 235" aria-label="Platt Calibration Curve comparing NB and NB + power">
-              <g stroke="rgba(126,190,230,.12)" stroke-width="1">
+              <g stroke="rgba(148,184,210,.12)" stroke-width="1">
                 <line x1="56" y1="22" x2="56" y2="195" />
                 <line x1="56" y1="195" x2="510" y2="195" />
                 <line x1="56" y1="152" x2="510" y2="152" />
@@ -481,28 +509,24 @@
                 <line x1="56" y1="65" x2="510" y2="65" />
                 <line x1="56" y1="22" x2="510" y2="22" />
               </g>
-              <!-- Perfect diagonal -->
               <line x1="56" y1="195" x2="510" y2="22" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="6 5" />
-              <!-- NB Platt curve -->
               <polyline class="cal-path" fill="none" stroke="#669be7" stroke-width="2.4" points="65,190 165,120 280,126 375,64 502,25" />
-              <!-- NB + power Platt curve (closer to ideal diagonal) -->
-              <polyline class="cal-path" fill="none" stroke="#38e0a5" stroke-width="3" points="65,190 198,158 282,101 382,62 502,25" />
-              <!-- Nodes -->
-              <g fill="#38e0a5">
+              <polyline class="cal-path" fill="none" stroke="#ff3355" stroke-width="3" points="65,190 198,158 282,101 382,62 502,25" />
+              <g fill="#ff3355">
                 <circle cx="65" cy="190" r="4.5" /><circle cx="198" cy="158" r="4.5" /><circle cx="282" cy="101" r="4.5" /><circle cx="382" cy="62" r="4.5" /><circle cx="502" cy="25" r="4.5" />
               </g>
-              <g fill="#8ea6bb" font-family="JetBrains Mono" font-size="10">
+              <g fill="#95a8b8" font-family="JetBrains Mono" font-size="10">
                 <text x="20" y="26">1.0</text><text x="20" y="112">0.5</text><text x="20" y="198">0.0</text>
                 <text x="54" y="216">0.0</text><text x="272" y="216">0.5</text><text x="492" y="216">1.0</text>
-                <text x="205" y="232" fill="#5f788f">Predicted Probability (Platt)</text>
+                <text x="195" y="232" fill="#62788a">Predicted Malignancy Risk (Platt)</text>
               </g>
               <g font-family="JetBrains Mono" font-size="10.5">
-                <line x1="74" y1="34" x2="96" y2="34" stroke="#38e0a5" stroke-width="3" /><text x="103" y="38" fill="#38e0a5">NB + power (Brier 0.0411)</text>
+                <line x1="74" y1="34" x2="96" y2="34" stroke="#ff3355" stroke-width="3" /><text x="103" y="38" fill="#ff758f">NB + power (Brier 0.0411)</text>
                 <line x1="74" y1="52" x2="96" y2="52" stroke="#669be7" stroke-width="2.4" /><text x="103" y="56" fill="#9bc2f2">NB Raw (Brier 0.0447)</text>
               </g>
             </svg>
             <table class="mini-table">
-              <thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>Raw Brier</th><th>Cal Brier</th></tr></thead>
+              <thead><tr><th>Classifier</th><th>ROC-AUC</th><th>PR-AUC</th><th>Raw Brier</th><th>Cal Brier</th></tr></thead>
               <tbody>
                 <tr><td>NB</td><td style="color:var(--cyan);font-weight:700">0.9867</td><td>0.9802</td><td>0.0632</td><td>0.0447</td></tr>
                 <tr class="best"><td>NB + power</td><td>0.9859</td><td style="color:var(--emerald)">0.9810</td><td>0.0493</td><td style="color:var(--emerald)">★ 0.0411</td></tr>
@@ -511,59 +535,60 @@
           </div>
 
           <div class="glass panel-pad reveal" style="--d:310ms">
-            <span class="panel-k">INTERACTIVE BAYES COST MATRIX · COST = FP + r · FN (CLICK ROW)</span>
+            <span class="panel-k">INTERACTIVE BAYES HARM MATRIX · COST = FP + r · FN (CLICK ROW)</span>
             <table class="mini-table" id="costTable">
               <thead>
-                <tr><th>r (FN/FP)</th><th>t*(r)</th><th>FN</th><th>FP</th><th>Prec</th><th>Recall</th><th>Total Cost</th></tr>
+                <tr><th>r (FN/FP)</th><th>t*(r)</th><th>FN</th><th>FP</th><th>Prec</th><th>Sens</th><th>Total Cost</th></tr>
               </thead>
               <tbody>
                 <tr class="cost-row selected" data-r="1"><td><b>1×</b></td><td>0.500</td><td>20</td><td>12</td><td>0.941</td><td>0.906</td><td style="color:var(--emerald)">★ 32</td></tr>
                 <tr class="cost-row" data-r="3"><td><b>3×</b></td><td>0.250</td><td>10</td><td>33</td><td>0.860</td><td>0.953</td><td>63</td></tr>
                 <tr class="cost-row" data-r="5"><td><b>5×</b></td><td>0.167</td><td>6</td><td>46</td><td>0.817</td><td>0.972</td><td>76</td></tr>
-                <tr class="cost-row" data-r="10"><td><b>10×</b></td><td>0.091</td><td style="color:var(--emerald)">5</td><td>59</td><td>0.778</td><td style="color:var(--cyan)">0.976</td><td>109</td></tr>
+                <tr class="cost-row" data-r="10"><td><b>10×</b></td><td>0.091</td><td style="color:var(--emerald)">5</td><td>59</td><td>0.778</td><td style="color:var(--crimson)">0.976</td><td>109</td></tr>
               </tbody>
             </table>
             <div class="cost-callout" id="costCallout">
-              <b>r = 1 (Balanced Optimum):</b> Minimum total cost of <b>32</b> (12 FP + 20 FN) with 94.1% Precision and 90.6% Recall — highlighted as the default clinical operating point.
+              <b>r = 1 (Balanced Optimum):</b> Minimum clinical cost of <b>32</b> (12 FP + 20 FN) with 94.1% Precision and 90.6% Sensitivity — default screening baseline.
             </div>
             <div class="caveat" style="margin-top:auto">
-              <b>Clinical Lever:</b> Raising FN penalty to <code>r = 10</code> drops threshold to <code>0.091</code>, capturing <b>207 of 212</b> malignant biopsies (97.6% Recall) at the expense of 59 follow-up alarms.
+              <b>Oncology Safety Lever:</b> Setting FN penalty to <code>r = 10</code> lowers threshold to <code>0.091</code>, capturing <b>207 of 212</b> malignant tumors (97.6% Sensitivity) with only 5 missed cases.
             </div>
           </div>
         </div>
       </section>
 
       <!-- ================================================================
-           09 · MODEL BENCHMARKING
+           09 · DIAGNOSTIC BENCHMARKING (VIOLET + EMERALD)
            ================================================================ -->
-      <section class="slide" data-section="BENCHMARKING" data-title="Model Benchmarking" data-accent="#9b8cff" style="--ac:#9b8cff"
-        data-notes="للمصداقية العلمية قارنا نموذجنا على نفس الطيات الـ 50 بالضبط مع Logistic Regression و SVM (RBF). يتصدر Logistic Regression بـ F1 0.973 يليه SVM بـ 0.969، بينما يتفوق NB + power بوضوح على NB الخام (0.931 مقابل 0.908) ويتميز بشفافية كاملة تتيح تفسير مساهمة كل خاصية طبياً في القرار.">
+      <section class="slide" data-section="BENCHMARKING" data-title="Oncology Classifier Benchmarks"
+        data-accent="#9b8cff" data-accent2="#38e0a5" data-bpm="72" data-mood="BENCHMARK" style="--ac:#9b8cff;--ac2:#38e0a5"
+        data-notes="قارنا نموذجنا بأمانة علمية على نفس الـ 50 طية مع Logistic Regression و SVM (RBF). يتفوق النموذجان التمييزيان في F1 (0.973 و 0.969)، لكن Gaussian NB + Power يحقق قفزة +2.3% عن NB الخام (0.931) ويمنح الطبيب ميزة نادرة: تفسير رياضي تجمعي دقيق لمساهمة كل مؤشر خلوي بدون تقريب.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">09 · MODEL BENCHMARKING (IDENTICAL 10×5 FOLDS · t = 0.5)</span>
-          <h2 class="s-title reveal" style="--d:120ms">Honest comparison against <span class="grad">linear &amp; kernel baselines.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Evaluated on identical folds with <code>StandardScaler</code>. Discriminative models edge ahead on F1, while <code>NB + power</code> delivers exact generative explainability.</p>
+          <span class="kicker reveal" style="--d:60ms">09 · DIAGNOSTIC BENCHMARKING (IDENTICAL 10×5 COHORTS)</span>
+          <h2 class="s-title reveal" style="--d:120ms">Benchmarked against <span class="grad">linear &amp; kernel baselines.</span></h2>
+          <p class="s-lead reveal" style="--d:170ms">Evaluated on identical folds at threshold <code>0.5</code>. Logistic Regression &amp; RBF-SVM lead on F1, while <code>NB + power</code> delivers exact generative pathology explanations.</p>
         </header>
 
         <div class="split-grid" style="grid-template-columns:1.18fr .82fr">
           <div class="glass panel-pad reveal" style="--d:230ms">
-            <span class="panel-k">PRECISION · RECALL · F1-SCORE ACROSS 4 CLASSIFIERS (NOTEBOOK §13)</span>
+            <span class="panel-k">PRECISION · SENSITIVITY · F1 ACROSS 4 ONCOLOGY CLASSIFIERS (§13)</span>
             <div class="bench-list" id="benchList"></div>
           </div>
 
           <div class="glass panel-pad reveal" style="--d:310ms">
-            <span class="panel-k">WHY GAUSSIAN NB + POWER FOR CLINICAL EXPLAINABILITY?</span>
+            <span class="panel-k">CLINICAL CASE FOR GENERATIVE NAIVE BAYES + POWER</span>
             <div class="xai-points">
               <div class="xai-card" style="--ac:#38e0a5">
-                <h4>Exact Additive Log-Odds Decomposition</h4>
-                <p>No SHAP approximation needed: every biomarker's exact log-likelihood ratio adds linearly to the final risk score.</p>
+                <h4>Exact Additive Biomarker Evidence</h4>
+                <p>Zero black-box surrogate needed: each nuclear measurement contributes an exact log-likelihood ratio to the patient's malignancy score.</p>
+              </div>
+              <div class="xai-card" style="--ac:#ff4d6d">
+                <h4>Simultaneous +2.3% F1 Clinical Lift</h4>
+                <p>Yeo-Johnson lifts Precision (<code>0.920→0.942</code>), Sensitivity (<code>0.897→0.921</code>), and F1 (<code>0.908→0.931</code>) with no trade-off.</p>
               </div>
               <div class="xai-card" style="--ac:#9b8cff">
-                <h4>+2.3% F1 Jump Over Raw Naive Bayes</h4>
-                <p>Yeo-Johnson lifts Precision (<code>0.920→0.942</code>), Recall (<code>0.897→0.921</code>), and F1 (<code>0.908→0.931</code>) simultaneously.</p>
-              </div>
-              <div class="xai-card" style="--ac:#27d7e8">
-                <h4>Featherweight Offline Replay</h4>
-                <p>Only class priors, 30 Yeo-Johnson <code>λ</code> values, and per-class <code>(μ, σ)</code> are exported — instant zero-backend inference.</p>
+                <h4>Instant Offline Bedside Replay</h4>
+                <p>Exporting only priors, 30 Yeo-Johnson <code>λ</code> values, and class <code>(μ, σ)</code> enables 0ms browser inference on any clinic workstation.</p>
               </div>
             </div>
           </div>
@@ -571,34 +596,35 @@
       </section>
 
       <!-- ================================================================
-           10 · EXPLAINABLE AI · BORDERLINE CASE #385
+           10 · TUMOR BOARD REVIEW · BORDERLINE CASE #385 (BLOOD CRIMSON ALERT!)
            ================================================================ -->
-      <section class="slide" data-section="EXPLAINABLE AI" data-title="Case #385 Evidence Waterfall" data-accent="#ff6b85" style="--ac:#ff6b85"
-        data-notes="أقوى ميزة طبية في النموذج: تفسير الحالة 385 وهي أصعب حالة في الداتا بالكامل (الأقرب لحد القرار بأصغر قيمة مطلقة للـ log-odds = +0.2593 واحتمال 56.4% خبيث). نرى كيف تتصارع الخصائص: compactness تدفع نحو الحميد بشدة (-1.808)، لكن texture و concave points تدفع نحو الخبيث (+1.084 و +0.966 و +0.916) ليفوز التشخيص الصحيح (خبيث) بفارق ضئيل.">
+      <section class="slide" data-section="TUMOR BOARD · CASE #385" data-title="Borderline Case #385 Pathology"
+        data-accent="#ff2448" data-accent2="#f5b942" data-bpm="96" data-mood="BORDERLINE +0.26" style="--ac:#ff2448;--ac2:#f5b942"
+        data-notes="مراجعة مجلس الأورام (Tumor Board) لأصعب خزعة في المجموعة بالكامل — الحالة #385. هذه الحالة هي الأقرب لحد القرار (log-odds = +0.2593 واحتمال 56.4% خبيث). نلاحظ تضارباً مذهلاً في الخلايا: انخفاض compactness يشد القرار نحو الحميد (-1.808)، لكن ارتفاع texture و concave points يرجح كفة الخبيث ليكشف الورم الصحيح في اللحظة الحاسمة.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">10 · EXPLAINABLE AI · FINAL MODEL CASE STUDY (NOTEBOOK §14)</span>
-          <h2 class="s-title reveal" style="--d:120ms">Inside the hardest call: <span class="grad">Borderline Case #385.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Smallest <code>|log-odds|</code> across all 569 biopsies — where opposing benign and malignant biomarkers collide right at the decision boundary.</p>
+          <span class="kicker reveal" style="--d:60ms">10 · TUMOR BOARD REVIEW · BORDERLINE PATIENT CASE #385 (§14)</span>
+          <h2 class="s-title reveal" style="--d:120ms">Inside the hardest biopsy: <span class="grad">Borderline Case #385.</span></h2>
+          <p class="s-lead reveal" style="--d:170ms">Smallest <code>|log-odds|</code> across all 569 patients — where benign-looking compactness collides against malignant nuclear texture &amp; concave points.</p>
         </header>
 
         <div class="split-grid" style="grid-template-columns:.88fr 1.12fr">
           <div class="glass panel-pad reveal" style="--d:230ms">
-            <span class="panel-k">PATIENT BIOPSY #385 TELEMETRY · FINAL GNB(POWER=TRUE)</span>
+            <span class="panel-k">BIOPSY #385 DIAGNOSTIC TELEMETRY · FINAL GNB(POWER=TRUE)</span>
             <div class="case-kpi-row">
               <div class="case-kpi danger">
-                <small>TRUE LABEL</small>
-                <strong style="color:var(--rose);font-size:22px;padding-top:6px">MALIGNANT</strong>
-                <span>Biopsy ID #385</span>
+                <small>HISTOPATHOLOGY</small>
+                <strong style="color:var(--crimson);font-size:21px;padding-top:6px">MALIGNANT</strong>
+                <span>Biopsy Case #385</span>
               </div>
               <div class="case-kpi">
-                <small>LOG-ODDS</small>
+                <small>NET LOG-ODDS</small>
                 <strong style="color:var(--gold)">+0.2593</strong>
-                <span>Boundary = 0.000</span>
+                <span>Cut-off = 0.000</span>
               </div>
               <div class="case-kpi">
-                <small>P(MALIGNANT)</small>
-                <strong style="color:var(--emerald)">56.4%</strong>
-                <span>Raw Posterior 0.564</span>
+                <small>RISK SCORE</small>
+                <strong style="color:#ff758f">56.4%</strong>
+                <span>P(Malignant) = 0.564</span>
               </div>
             </div>
 
@@ -606,7 +632,7 @@
               <div style="display:flex;justify-content:space-between;font:700 10.5px/1 var(--mono)">
                 <span style="color:var(--emerald)">◀ BENIGN EVIDENCE (−)</span>
                 <span style="color:#fff">DECISION BOUNDARY</span>
-                <span style="color:var(--rose)">MALIGNANT EVIDENCE (+) ▶</span>
+                <span style="color:var(--crimson)">MALIGNANT EVIDENCE (+) ▶</span>
               </div>
               <div class="gauge-track">
                 <span class="gauge-mid"></span>
@@ -618,7 +644,7 @@
             </div>
 
             <div class="caveat" style="margin-top:auto">
-              <b>Why clinicians love this view:</b> Low compactness (<code>−1.808</code>, <code>−1.440</code>) nearly masks the tumor, but elevated nuclear texture &amp; concave points tip the sum to <code>+0.2593</code> — replayed live to exact <code>0.564</code> in our browser Assessment simulator.
+              <b>Clinical Decision Value:</b> Benign compactness (<code>−1.808</code>, <code>−1.440</code>) nearly masks malignancy, yet irregular texture &amp; concave points tip net evidence to <code>+0.2593</code> — replayed live to exact <code>0.564</code> in our Assessment simulator.
             </div>
           </div>
 
@@ -630,21 +656,22 @@
       </section>
 
       <!-- ================================================================
-           11 · DIGITAL PRODUCT & LIVE WORKSPACE
+           11 · CLINICAL WORKBENCH & LIVE EMR-STYLE UI (MINT + CRIMSON)
            ================================================================ -->
-      <section class="slide" data-section="DIGITAL PRODUCT" data-title="Interactive Clinical Workspace" data-accent="#38e0a5" style="--ac:#38e0a5"
-        data-notes="المنتج الرقمي المنشور على GitHub Pages: واجهة داكنة مستوحاة من Cardioscope تضم 8 صفحات تفاعلية مرتبطة مباشرة بمخرجات النوتبوك، مع محاكي حي لـ 30 خاصية، وتصدير 9 ملفات CSV، وتقرير قابل للطباعة، وزر تحميل النوتبوك المنظّف من الكومنتات (29 خلية) مع تحقق تلقائي من تطابق الـ tokens.">
+      <section class="slide" data-section="CLINICAL WORKSPACE" data-title="Cardioscope-Inspired Live App"
+        data-accent="#38e0a5" data-accent2="#ff4d6d" data-bpm="70" data-mood="LIVE EMR UI" style="--ac:#38e0a5;--ac2:#ff4d6d"
+        data-notes="تطبيق الويب الطبي المنشور على GitHub Pages: واجهة داكنة مريحة للعين مستوحاة من شاشات Cardioscope، تضم 8 صفحات متكاملة مرتبطة بالنوتبوك، مع محاكي حي لـ 30 مؤشراً خلوياً، وتصدير 9 ملفات CSV، وتقرير سريري قابل للطباعة، وتحميل مباشر للنوتبوك المنظّف.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">11 · DIGITAL PRODUCT · OFFLINE-FIRST CLINICAL WORKSPACE</span>
-          <h2 class="s-title reveal" style="--d:120ms">Eight interactive views. <span class="grad">Cardioscope dark UI.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Pure static HTML + CSS + JS bundle — zero frameworks, zero CDNs, full offline execution, and live deployment at <code>iabai-2005.github.io/wegha-ccs</code>.</p>
+          <span class="kicker reveal" style="--d:60ms">11 · CLINICAL WORKBENCH · ZERO-BACKEND WEB APPLICATION</span>
+          <h2 class="s-title reveal" style="--d:120ms">Eight diagnostic views. <span class="grad">Built for rapid review.</span></h2>
+          <p class="s-lead reveal" style="--d:170ms">Static offline-first HTML + CSS + JS clinical workspace — zero frameworks, zero CDNs, and live public hosting at <code>iabai-2005.github.io/wegha-ccs</code>.</p>
         </header>
 
         <div class="split-grid" style="grid-template-columns:1.08fr .92fr">
           <div class="browser-mock reveal" style="--d:230ms">
             <div class="bm-bar">
-              <i style="background:#ff6b85"></i><i style="background:#f5b942"></i><i style="background:#38e0a5"></i>
-              <div class="bm-url">https://iabai-2005.github.io/wegha-ccs/ · NOTEBOOK-LINKED WORKSPACE</div>
+              <i style="background:#ff3355"></i><i style="background:#f5b942"></i><i style="background:#38e0a5"></i>
+              <div class="bm-url">https://iabai-2005.github.io/wegha-ccs/ · NOTEBOOK-LINKED CLINIC</div>
             </div>
             <div class="bm-shell">
               <aside class="bm-side">
@@ -660,9 +687,9 @@
               </aside>
               <div class="bm-main">
                 <div class="bm-body">
-                  <div class="bm-kpi" style="--kc:#58c9a7"><span>SAMPLES</span><b>569</b></div>
+                  <div class="bm-kpi" style="--kc:#58c9a7"><span>BIOPSIES</span><b>569</b></div>
                   <div class="bm-kpi" style="--kc:#ed8954"><span>PRECISION</span><b>96.0%</b></div>
-                  <div class="bm-kpi" style="--kc:#dfc36b"><span>RECALL</span><b>95.1%</b></div>
+                  <div class="bm-kpi" style="--kc:#ff3b5c"><span>SENSITIVITY</span><b>95.1%</b></div>
                   <div class="bm-kpi" style="--kc:#ae98ee"><span>F1-SCORE</span><b>93.1%</b></div>
                 </div>
                 <div class="bm-charts">
@@ -671,16 +698,16 @@
                     <svg viewBox="0 0 260 110" style="width:100%;height:110px">
                       <line x1="8" y1="22" x2="252" y2="22" stroke="#849091" stroke-dasharray="4 3" stroke-width="1" />
                       <rect x="18" y="18" width="14" height="82" rx="3" fill="#58c9a7" />
-                      <rect x="35" y="21" width="14" height="79" rx="3" fill="#ed8954" />
+                      <rect x="35" y="21" width="14" height="79" rx="3" fill="#ff4d6d" />
                       <rect x="52" y="20" width="14" height="80" rx="3" fill="#ae98ee" />
                       <rect x="82" y="17" width="14" height="83" rx="3" fill="#58c9a7" />
-                      <rect x="99" y="24" width="14" height="76" rx="3" fill="#ed8954" />
+                      <rect x="99" y="24" width="14" height="76" rx="3" fill="#ff4d6d" />
                       <rect x="116" y="21" width="14" height="79" rx="3" fill="#ae98ee" />
                       <rect x="146" y="14" width="14" height="86" rx="3" fill="#58c9a7" />
-                      <rect x="163" y="25" width="14" height="75" rx="3" fill="#ed8954" />
+                      <rect x="163" y="25" width="14" height="75" rx="3" fill="#ff4d6d" />
                       <rect x="180" y="20" width="14" height="80" rx="3" fill="#ae98ee" />
                       <rect x="206" y="29" width="14" height="71" rx="3" fill="#58c9a7" />
-                      <rect x="223" y="16" width="14" height="84" rx="3" fill="#ed8954" />
+                      <rect x="223" y="16" width="14" height="84" rx="3" fill="#ff4d6d" />
                       <rect x="240" y="24" width="14" height="76" rx="3" fill="#ae98ee" />
                     </svg>
                   </div>
@@ -688,28 +715,28 @@
                     <small>COHORT SPLIT</small>
                     <svg viewBox="0 0 100 100" style="width:94px;height:94px">
                       <circle cx="50" cy="50" r="34" fill="none" stroke="#58c9a7" stroke-width="12" stroke-dasharray="134 214" transform="rotate(-90 50 50)" />
-                      <circle cx="50" cy="50" r="34" fill="none" stroke="#e77d86" stroke-width="12" stroke-dasharray="80 214" stroke-dashoffset="-134" transform="rotate(-90 50 50)" />
+                      <circle cx="50" cy="50" r="34" fill="none" stroke="#ff3355" stroke-width="12" stroke-dasharray="80 214" stroke-dashoffset="-134" transform="rotate(-90 50 50)" />
                       <text x="50" y="54" text-anchor="middle" fill="#edf3ef" font-family="Plus Jakarta Sans" font-size="15" font-weight="800">569</text>
                     </svg>
                   </div>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px">
                   <span style="font:600 10px/1 var(--mono);color:var(--muted)">9 UTF-8 CSV Exports · Lightbox · Hash Routing · localStorage</span>
-                  <a class="cta-link" style="padding:7px 12px;font-size:10.5px" href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">Open Live App ↗</a>
+                  <a class="cta-link" style="padding:7px 12px;font-size:10.5px" href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">Launch App ↗</a>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="glass panel-pad reveal" style="--d:310ms">
-            <span class="panel-k">8 NOTEBOOK-LINKED MODULES (§2–§14)</span>
+            <span class="panel-k">8 NOTEBOOK-TRACEABLE MODULES (§2–§14)</span>
             <div class="module-grid">
-              <div class="mod-item"><header><strong>Dashboard</strong><em>§3–§14</em></header><p>KPIs, interactive metrics chart, cohort donut &amp; traceability map.</p></div>
-              <div class="mod-item"><header><strong>Dataset</strong><em>§2–§3</em></header><p>Full 30-feature table, search/group filter &amp; CSV export.</p></div>
-              <div class="mod-item"><header><strong>Features</strong><em>§4–§5</em></header><p>Cohen's d bars, RMSD normality audit &amp; class histograms.</p></div>
-              <div class="mod-item"><header><strong>Evaluation</strong><em>§8, §10, §12</em></header><p>8-config CV table, Confusion Explorer &amp; Bayes cost matrix.</p></div>
+              <div class="mod-item"><header><strong>Dashboard</strong><em>§3–§14</em></header><p>Cohort KPIs, interactive metrics chart, donut &amp; output map.</p></div>
+              <div class="mod-item"><header><strong>Dataset</strong><em>§2–§3</em></header><p>Full 30-biomarker table, search/group filter &amp; CSV export.</p></div>
+              <div class="mod-item"><header><strong>Features</strong><em>§4–§5</em></header><p>Cohen's d separation, RMSD normality &amp; class histograms.</p></div>
+              <div class="mod-item"><header><strong>Evaluation</strong><em>§8, §10, §12</em></header><p>8-config CV audit, Confusion Explorer &amp; Bayes cost matrix.</p></div>
               <div class="mod-item"><header><strong>Insights</strong><em>§9, §11, §13</em></header><p>ROC/PR/Brier metrics, Platt curves &amp; LR/SVM benchmarks.</p></div>
-              <div class="mod-item"><header><strong>Assessment</strong><em>§6, §14</em></header><p>Live 30-input ML simulator + Case #385 evidence replay.</p></div>
+              <div class="mod-item"><header><strong>Assessment</strong><em>§6, §14</em></header><p>Live 30-biomarker ML simulator + Case #385 replay.</p></div>
               <div class="mod-item"><header><strong>Reports</strong><em>ALL</em></header><p>9 Excel-ready CSVs + printable full clinical summary report.</p></div>
               <div class="mod-item"><header><strong>Clean .ipynb</strong><em>29 CELLS</em></header><p>14 code + 15 markdown cells · 0 comments · token-verified.</p></div>
             </div>
@@ -718,14 +745,15 @@
       </section>
 
       <!-- ================================================================
-           12 · EXECUTION PLAN & QUALITY ACCEPTANCE GATES
+           12 · CLINICAL ENGINEERING PHASES & GATES (GOLD + EMERALD)
            ================================================================ -->
-      <section class="slide" data-section="WORKFLOW & GATES" data-title="5-Phase Plan & Acceptance Gates" data-accent="#f5b942" style="--ac:#f5b942"
-        data-notes="خطة التنفيذ المكونة من 5 مراحل متسلسلة مع بوابة قبول لكل مرحلة، بحيث لا يتم دمج أي وحدة إلا بعد مراجعة القائد والتأكد من التطابق الرقمي الكامل مع النوتبوك، وصولاً لاجتياز كل معايير القبول الستة النهائية والنشر على GitHub Pages.">
+      <section class="slide" data-section="QUALITY GATES" data-title="5 Phases & 6 Verification Gates"
+        data-accent="#f5b942" data-accent2="#38e0a5" data-bpm="72" data-mood="6/6 GATES" style="--ac:#f5b942;--ac2:#38e0a5"
+        data-notes="منهجية التنفيذ السريري في 5 مراحل متسلسلة مع 6 بوابات قبول صارمة: لا يُعتمد أي مخرج إلا بعد التحقق التام من تطابق الأرقام مع النوتبوك وسلامة المنهج من التسريب وعمل التطبيق بدون أي أخطاء.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">12 · EXECUTION WORKFLOW &amp; QUALITY GATES</span>
+          <span class="kicker reveal" style="--d:60ms">12 · CLINICAL DELIVERY PHASES &amp; QUALITY GATES</span>
           <h2 class="s-title reveal" style="--d:120ms">Five synchronized tracks. <span class="grad">Six acceptance gates.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Every deliverable from notebook cell 1 to the live browser download button has a direct owner and a leader-verified quality gate.</p>
+          <p class="s-lead reveal" style="--d:170ms">Every artifact from notebook cell 1 to the live browser download passes direct ownership review and Team Leader acceptance sign-off.</p>
         </header>
 
         <div class="roadmap reveal" style="--d:230ms">
@@ -734,7 +762,7 @@
             <article class="road-node" style="--ac:#27d7e8">
               <span class="road-dot"></span>
               <em>PHASE 01 · DATA</em>
-              <h3>Data &amp; EDA</h3>
+              <h3>Biopsy QA &amp; EDA</h3>
               <div class="rn-owners">Omar Taha · M. Khafagy</div>
               <p>569×30 QA checks, describe() table, Cohen's d top 10, RMSD normality &amp; histograms.</p>
               <div class="rn-gate">✓ 0 missing · 0 duplicates</div>
@@ -744,18 +772,18 @@
               <em>PHASE 02 · MODEL</em>
               <h3>GNB &amp; Nested CV</h3>
               <div class="rn-owners">M. Elsayed · M. Elgawiesh</div>
-              <p>From-scratch Gaussian NB + Power, 10×5 OOF CV, 4 decision rules &amp; confusion counts.</p>
+              <p>From-scratch Gaussian NB + Power, 10×5 OOF CV, 4 triage rules &amp; confusion counts.</p>
               <div class="rn-gate">✓ OOF-only · 8 Mean±Std</div>
             </article>
-            <article class="road-node" style="--ac:#38e0a5">
+            <article class="road-node" style="--ac:#ff3b5c">
               <span class="road-dot"></span>
               <em>PHASE 03 · XAI</em>
               <h3>Calibration &amp; Case</h3>
               <div class="rn-owners">M. Wagde · M. Ahmed</div>
-              <p>Platt scaling, Bayes cost matrix, LR &amp; SVM benchmarks, final model &amp; Case #385.</p>
+              <p>Platt scaling, Bayes harm matrix, LR &amp; SVM benchmarks, final model &amp; Case #385.</p>
               <div class="rn-gate">✓ Brier 0.0411 · P=0.564</div>
             </article>
-            <article class="road-node" style="--ac:#f5b942">
+            <article class="road-node" style="--ac:#38e0a5">
               <span class="road-dot"></span>
               <em>PHASE 04 · PRODUCT</em>
               <h3>UI &amp; Live Engine</h3>
@@ -763,7 +791,7 @@
               <p>8-view Cardioscope UI, SVG charts, Lightbox &amp; 30-feature pure JS inference engine.</p>
               <div class="rn-gate">✓ Offline · 0 console err</div>
             </article>
-            <article class="road-node" style="--ac:#ff6b85">
+            <article class="road-node" style="--ac:#f5b942">
               <span class="road-dot"></span>
               <em>PHASE 05 · RELEASE</em>
               <h3>QA, Docs &amp; Deploy</h3>
@@ -777,7 +805,7 @@
         <div class="gate-strip reveal" style="--d:380ms">
           <div class="gate-chip"><b>01 · EXACT PARITY</b><span>Every KPI = notebook</span></div>
           <div class="gate-chip"><b>02 · ZERO LEAKAGE</b><span>In-fold fit &amp; OOF</span></div>
-          <div class="gate-chip"><b>03 · FULL XAI</b><span>30-feature evidence</span></div>
+          <div class="gate-chip"><b>03 · FULL XAI</b><span>30-biomarker evidence</span></div>
           <div class="gate-chip"><b>04 · OFFLINE APP</b><span>8 views · 0 errors</span></div>
           <div class="gate-chip"><b>05 · CLEAN .IPYNB</b><span>29 cells · 0 comments</span></div>
           <div class="gate-chip"><b>06 · LIVE PAGES</b><span>Public GitHub release</span></div>
@@ -785,50 +813,52 @@
       </section>
 
       <!-- ================================================================
-           13 · THE TEAM OVERVIEW (10 MEMBERS · CLICK TO JUMP)
+           13 · CLINICAL ENGINEERING TEAM (CRIMSON + MINT)
            ================================================================ -->
-      <section class="slide" data-section="THE TEAM" data-title="The Team (10 Specialists)" data-accent="#38e0a5" style="--ac:#38e0a5"
-        data-notes="فريق WEGHA CCS المكون من 10 متخصصين بقيادة إسماعيل أحمد، موزعين على 5 محاور متكاملة من البيانات والتحليل حتى النموذج والمعايرة والواجهة والمحاكي الحي وضمان الجودة. يمكنك الضغط على بطاقة أي عضو للانتقال مباشرة إلى صفحة التعريف الخاصة به وتفاصيل مساهمته.">
+      <section class="slide" data-section="CLINICAL TEAM" data-title="The Team (10 Specialists)"
+        data-accent="#ff3b5c" data-accent2="#38e0a5" data-bpm="74" data-mood="10 SPECIALISTS" style="--ac:#ff3b5c;--ac2:#38e0a5"
+        data-notes="فريق WEGHA CCS المكون من 10 متخصصين بقيادة إسماعيل أحمد، موزعين على 5 محاور طبية وهندسية متكاملة. اضغط على أي بطاقة للانتقال مباشرة إلى صفحة التعريف السينمائية الخاصة بكل عضو وتفاصيل مساهمته.">
         <header class="s-head compact">
-          <span class="kicker reveal" style="--d:60ms">13 · THE TEAM</span>
-          <h2 class="s-title reveal" style="--d:120ms">Ten specialists. <span class="grad">One clinical workbench.</span></h2>
-          <p class="s-lead reveal" style="--d:170ms">Click any member card to jump directly to their animated profile spotlight and verified contribution breakdown.</p>
+          <span class="kicker reveal" style="--d:60ms">13 · CLINICAL ENGINEERING TEAM</span>
+          <h2 class="s-title reveal" style="--d:120ms">Ten specialists. <span class="grad">One oncology workbench.</span></h2>
+          <p class="s-lead reveal" style="--d:170ms">Click any team member to jump directly to their animated profile spotlight and verified clinical engineering deliverables.</p>
         </header>
 
         <div class="team-row" id="teamRow"></div>
-        <div class="team-foot reveal" style="--d:840ms">WEGHA CCS · Breast Cancer Diagnostic Intelligence · 10 Members · 5 Clinical Engineering Tracks</div>
+        <div class="team-foot reveal" style="--d:840ms">WEGHA CCS · Precision Breast Cancer Intelligence · 10 Specialists · 5 Diagnostic Tracks</div>
       </section>
 
-      <!-- Slides 14–33 (10 Member Profile Spotlights + 10 Contribution Breakdowns) are dynamically injected here before .s-thanks -->
+      <!-- Slides 14–33 (10 Member Profile Spotlights + 10 Contribution Breakdowns) are injected here -->
 
       <!-- ================================================================
-           34 · CLOSING / THANK YOU
+           34 · CLOSING / GRAND ROUNDS Q&A (CRIMSON + EMERALD)
            ================================================================ -->
-      <section class="slide s-thanks" data-section="THANK YOU" data-title="Thank You & Q&A" data-accent="#38e0a5" style="--ac:#38e0a5"
-        data-notes="شكراً جزيلاً لاستماعكم! العرض التقديمي والتطبيق الحي والكود المصدري متاحين أونلاين بالكامل. جاهزون الآن لأي أسئلة أو مناقشة حول المنهجية الإحصائية، أو المعايرة، أو المحاكي الحي في المتصفح.">
+      <section class="slide s-thanks" data-section="GRAND ROUNDS Q&A" data-title="Thank You & Q&A"
+        data-accent="#ff3355" data-accent2="#38e0a5" data-bpm="72" data-mood="GRAND ROUNDS" style="--ac:#ff3355;--ac2:#38e0a5"
+        data-notes="شكراً جزيلاً لاستماعكم! العرض التقديمي والمنصة الطبية التفاعلية والكود المصدري متاحين أونلاين بالكامل. نرحب الآن بأي أسئلة حول المنهجية الإحصائية، أو معايرة المخاطر السريرية، أو تشغيل المحاكي الحي أمامكم.">
         <div class="thanks-grid">
           <div class="thanks-copy">
-            <span class="kicker reveal" style="--d:60ms">WEGHA CCS · BREAST CANCER INTELLIGENCE</span>
+            <span class="kicker reveal" style="--d:60ms">WEGHA CCS · PRECISION ONCOLOGY INTELLIGENCE</span>
             <h2 class="thanks-title reveal" style="--d:140ms">
               <span>Thank</span>
               <span class="grad">You.</span>
             </h2>
             <p class="thanks-sub reveal" style="--d:220ms">
-              From a single Naive Bayes notebook to an explainable, zero-backend clinical workspace — verified at every fold.
+              From digitized FNA biopsy nuclei to an explainable, calibrated, zero-backend clinical workspace — verified at every fold.
             </p>
 
             <div class="discuss reveal" style="--d:300ms">
-              <span>OPEN FOR DISCUSSION &amp; LIVE DEMO</span>
+              <span>GRAND ROUNDS DISCUSSION &amp; LIVE DEMO</span>
               <ul>
-                <li>How does in-fold Yeo-Johnson + Platt calibration eliminate leakage and sharpen Brier score to 0.0411?</li>
-                <li>Why does Bayes cost ratio <code>r = 10</code> lift malignancy detection to 207 / 212 biopsies (97.6% Recall)?</li>
-                <li>Live replay of Borderline Case #385 (<code>P = 0.564</code>) inside the browser Assessment simulator.</li>
+                <li>How do in-fold Yeo-Johnson &amp; Platt scaling prevent leakage while lowering Brier score to 0.0411?</li>
+                <li>Why does Bayes harm ratio <code>r = 10</code> lift tumor detection to 207 / 212 biopsies (97.6% Sensitivity)?</li>
+                <li>Live bedside replay of Borderline Biopsy #385 (<code>P = 0.564</code>) in the browser Assessment simulator.</li>
               </ul>
             </div>
 
             <div class="thanks-meta reveal" style="--d:380ms">
               <div>
-                <span>LIVE WORKSPACE (GITHUB PAGES)</span>
+                <span>LIVE CLINICAL WORKSPACE (GITHUB PAGES)</span>
                 <a href="https://iabai-2005.github.io/wegha-ccs/" target="_blank" rel="noopener">https://iabai-2005.github.io/wegha-ccs/</a>
               </div>
               <div>
@@ -836,16 +866,16 @@
                 <a href="https://github.com/IABAI-2005/wegha-ccs" target="_blank" rel="noopener">https://github.com/IABAI-2005/wegha-ccs</a>
               </div>
               <div>
-                <span>DISCLAIMER</span>
-                <b style="color:var(--muted);font-weight:500">Academic &amp; educational project — not a certified medical diagnostic device.</b>
+                <span>CLINICAL DISCLAIMER</span>
+                <b style="color:var(--muted);font-weight:500">Academic &amp; educational decision-support prototype — not a certified medical diagnostic device.</b>
               </div>
             </div>
           </div>
 
           <div class="thanks-visual reveal" style="--d:260ms" aria-hidden="true">
-            <div class="thanks-ring"></div>
+            <div class="thanks-ring" style="border-color:rgba(255,51,85,.38)"></div>
             <div class="thanks-ring r2"></div>
-            <div class="thanks-core">W</div>
+            <div class="thanks-core" style="background:radial-gradient(circle at 35% 30%,rgba(255,51,85,.42),rgba(14,8,14,.95) 66%);border-color:rgba(255,59,92,.6);box-shadow:0 0 90px rgba(255,51,85,.35)">W</div>
             <div class="thanks-team" id="thanksTeam"></div>
           </div>
         </div>
@@ -857,13 +887,13 @@
   <!-- Bottom HUD footer -->
   <footer id="footer">
     <span id="slideCounter">01 / 34</span>
-    <span class="foot-hint">← → navigate · Space next · O grid · N notes · ? shortcuts</span>
+    <span class="foot-hint">← → navigate · Space next · O grid · N clinical notes · ? shortcuts</span>
   </footer>
 
   <!-- Slide Overview Grid Overlay -->
   <div id="overview" class="overlay" aria-hidden="true">
     <div class="overlay-head">
-      <span>SLIDE OVERVIEW · WEGHA CCS DECK</span>
+      <span>SLIDE OVERVIEW · WEGHA CCS ONCOLOGY DECK</span>
       <button type="button" data-close>Close <kbd>Esc</kbd></button>
     </div>
     <div id="ovGrid" class="ov-grid"></div>
@@ -872,7 +902,7 @@
   <!-- Arabic Speaker Notes Slide-In Drawer -->
   <aside id="notes" aria-label="Arabic Speaker Notes">
     <div class="notes-head">
-      <span>SPEAKER NOTES · الملاحظات</span>
+      <span>CLINICAL SPEAKER NOTES · الملاحظات</span>
       <button type="button" data-close>Close <kbd>Esc</kbd></button>
     </div>
     <h3 id="notesTitle" class="notes-title">01 · WEGHA CCS</h3>

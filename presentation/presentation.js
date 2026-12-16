@@ -433,6 +433,10 @@
     el.className = 'slide member-id';
     el.style.setProperty('--ac', m.accent);
     el.dataset.accent = m.accent;
+    el.dataset.ac2 = '#ff3355';
+    el.dataset.bpm = '74';
+    el.dataset.mode = 'PROFILE ' + m.slot;
+    el.dataset.scene = 'team-spotlight';
     el.dataset.title = m.name;
     el.dataset.section = 'PROFILE ' + m.slot;
     el.dataset.notes = m.notesId;
@@ -469,6 +473,10 @@
     el.className = 'slide member-work';
     el.style.setProperty('--ac', m.accent);
     el.dataset.accent = m.accent;
+    el.dataset.ac2 = '#38e0a5';
+    el.dataset.bpm = '76';
+    el.dataset.mode = 'TRACK ' + m.slot;
+    el.dataset.scene = 'team-spotlight';
     el.dataset.title = m.name + ' — Contribution';
     el.dataset.section = 'CONTRIBUTION ' + m.slot;
     el.dataset.notes = m.notesWork;
@@ -621,12 +629,49 @@
     void slide.offsetWidth;
     slide.classList.add('is-active');
 
+    const accent = slide.dataset.accent || '#ff3355';
+    const ac2 = slide.dataset.ac2 || '#38e0a5';
+    const bpm = Number(slide.dataset.bpm || 76);
+    const mode = slide.dataset.mode || slide.dataset.section || 'ONCOLOGY';
+    const scene = slide.dataset.scene || 'oncology-cover';
+
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty('--ac', accent);
+    rootStyle.setProperty('--ac2', ac2);
+    rootStyle.setProperty('--bpm-dur', (60 / Math.max(52, Math.min(120, bpm))).toFixed(2) + 's');
+
+    // Per-slide dynamic atmospheric glows (arterial blood / oncology red + slide mood)
+    const SCENE_GLOWS = {
+      'oncology-cover':      ['rgba(255,51,85,.22)',  'rgba(56,224,165,.13)'],
+      'oncology-alert':      ['rgba(255,40,76,.28)',  'rgba(184,22,53,.22)'],
+      'surgical-solution':   ['rgba(56,224,165,.18)', 'rgba(255,51,85,.14)'],
+      'cytology-microscope': ['rgba(39,215,232,.18)', 'rgba(255,51,85,.19)'],
+      'normality-lab':       ['rgba(245,185,66,.17)', 'rgba(255,51,85,.15)'],
+      'bayes-neural':        ['rgba(155,140,255,.19)','rgba(255,51,85,.16)'],
+      'calibration-risk':    ['rgba(255,51,85,.21)',  'rgba(39,215,232,.16)'],
+      'team-spotlight':      ['color-mix(in srgb,' + accent + ' 21%,transparent)', 'rgba(255,51,85,.14)'],
+    };
+    const [g1, g2] = SCENE_GLOWS[scene] || SCENE_GLOWS['oncology-cover'];
+    rootStyle.setProperty('--bg-glow-1', g1);
+    rootStyle.setProperty('--bg-glow-2', g2);
+
+    // Trigger optical pathology laser sweep on every page flip
+    const sweep = $('#bioSweep');
+    if (sweep && !reduce.matches) {
+      sweep.classList.remove('run');
+      void sweep.offsetWidth;
+      sweep.classList.add('run');
+    }
+
     $('#sectionLabel').textContent = slide.dataset.section || '';
+    if ($('#vitalBpm')) $('#vitalBpm').textContent = bpm + ' BPM';
+    if ($('#vitalMode')) $('#vitalMode').textContent = mode;
+    if ($('#hudTopRight')) $('#hudTopRight').textContent = mode + ' · ♥ ' + bpm + ' BPM · PLATT CAL';
     $('#slideCounter').textContent = pad(current + 1) + ' / ' + pad(total);
     $('#progressBar').style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
 
     $$('[data-count]', slide).forEach(animateCount);
-    ambient.setAccent(slide.dataset.accent || '#38e0a5');
+    ambient.setScene(accent, bpm, scene);
     updateNotes(slide);
     updateOverview();
 
@@ -746,17 +791,19 @@
     }, { passive: true });
   }
 
-  /* ------------------------------------------------------------------ LIVE MEDICAL ONCOLOGY + WDBC + GAUSSIAN NB CANVAS */
+  /* ------------------------------------------------------------------ LIVE HEMATOLOGY + ONCOLOGY + WDBC + GAUSSIAN NB CANVAS */
   const ambient = (function () {
     const canvas = $('#ambient');
-    if (!canvas) return { setAccent() {} };
+    if (!canvas) return { setAccent() {}, setScene() {} };
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0, dpr = 1;
-    let cells = [], glyphs = [], rgb = [88, 201, 167];
+    let cells = [], rbcs = [], glyphs = [];
+    let rgb = [255, 51, 85], targetRgb = [255, 51, 85];
+    let curBpm = 76, targetBpm = 76, crimsonBoost = 1.0, targetCrimson = 1.0;
     const pointer = { x: -9999, y: -9999 };
     const GLYPH_POOL = [
-      'WDBC·569', 'N(μ,σ²)', 'P(M|x)=σ(z)', 'd = 2.60',
-      'Yeo-Johnson λ', 'ROC 0.9867', 'Brier 0.0411', 'Cost=FP+r·FN', 'log-odds'
+      'WDBC·569', 'N(μ,σ²)', 'P(M|x)=σ(z)', 'd = 2.60', 'HISTOPATHOLOGY',
+      'Yeo-Johnson λ', 'ROC 0.9867', 'Brier 0.0411', 'Cost=FP+r·FN', 'FNA CYTOLOGY'
     ];
 
     function hexToRgb(hex) {
@@ -776,7 +823,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // 26 digitized FNA nuclei preserving WDBC class ratio (~63% benign, ~37% malignant)
-      const count = Math.min(30, Math.max(18, Math.floor((w * h) / 48000)));
+      const count = Math.min(28, Math.max(18, Math.floor((w * h) / 50000)));
       cells = Array.from({ length: count }, (_, idx) => {
         const malignant = idx / count >= 0.627;
         return {
@@ -784,14 +831,28 @@
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * 0.22,
           vy: (Math.random() - 0.5) * 0.18,
-          r: malignant ? 11 + Math.random() * 12 : 8 + Math.random() * 9,
+          r: malignant ? 12 + Math.random() * 12 : 8 + Math.random() * 9,
           malignant,
           phase: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.004,
+          rotSpeed: (Math.random() - 0.5) * 0.0045,
           lobes: 4 + Math.floor(Math.random() * 3),
           depth: 0.45 + Math.random() * 0.55
         };
       });
+
+      // 16 3D-shaded biconcave Red Blood Cells (Erythrocytes) drifting in vascular flow
+      const rbcCount = Math.min(18, Math.max(10, Math.floor((w * h) / 88000)));
+      rbcs = Array.from({ length: rbcCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: 0.24 + Math.random() * 0.32,
+        vy: (Math.random() - 0.5) * 0.14,
+        rx: 10 + Math.random() * 10,
+        ry: 6 + Math.random() * 6,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.006,
+        depth: 0.35 + Math.random() * 0.65
+      }));
 
       glyphs = GLYPH_POOL.map((text, i) => ({
         text,
@@ -801,6 +862,34 @@
         vy: -0.06 - Math.random() * 0.08,
         phase: Math.random() * Math.PI * 2
       }));
+    }
+
+    // Layer 0: 3D Biconcave Red Blood Cells (Erythrocytes) in oxygenated arterial flow
+    function drawRbc(b) {
+      const a = (0.14 + 0.11 * crimsonBoost) * b.depth;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(b.angle);
+
+      // Outer oxygenated crimson disc
+      const g = ctx.createRadialGradient(-b.rx * 0.25, -b.ry * 0.25, b.ry * 0.15, 0, 0, b.rx);
+      g.addColorStop(0, `rgba(255,112,138,${(a * 0.7).toFixed(3)})`);
+      g.addColorStop(0.55, `rgba(220,30,68,${(a * 0.95).toFixed(3)})`);
+      g.addColorStop(1, `rgba(128,12,38,${(a * 0.45).toFixed(3)})`);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, b.rx, b.ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+      ctx.strokeStyle = `rgba(255,90,120,${(a * 1.15).toFixed(3)})`;
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Characteristic biconcave dark inner dimple
+      ctx.beginPath();
+      ctx.ellipse(0, 0, b.rx * 0.46, b.ry * 0.44, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(55,6,18,${(a * 0.85).toFixed(3)})`;
+      ctx.fill();
+      ctx.restore();
     }
 
     // Layer 1: Breathing Gaussian Naive Bayes class densities + Bayes decision boundary
@@ -945,8 +1034,9 @@
     // Layer 4: Live Phosphor Oncology ECG Horizon Trace
     function drawEcgSweep(t) {
       const yBase = h - 54;
-      const headX = ((t * 0.13) % (w + 260)) - 130;
-      const trailLen = 360;
+      const speedScale = curBpm / 74;
+      const headX = ((t * 0.135 * speedScale) % (w + 260)) - 130;
+      const trailLen = 380;
 
       const ecgOffset = x => {
         const m = ((x % 240) + 240) % 240;
@@ -1009,12 +1099,30 @@
     function draw(t) {
       ctx.clearRect(0, 0, w, h);
 
+      // Smooth cinematic lerp between slide accents, BPM & crimson oncology intensity
+      for (let k = 0; k < 3; k++) rgb[k] += (targetRgb[k] - rgb[k]) * 0.045;
+      curBpm += (targetBpm - curBpm) * 0.04;
+      crimsonBoost += (targetCrimson - crimsonBoost) * 0.04;
+
       drawGaussianDensities(t);
       drawDnaHelix(t);
       drawGlyphs(t);
 
-      // Update & link cells
-      const linkCol = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},`;
+      // Vascular Red Blood Cell (Erythrocyte) stream
+      const flowSpeed = curBpm / 74;
+      for (let i = 0; i < rbcs.length; i++) {
+        const b = rbcs[i];
+        b.x += b.vx * flowSpeed;
+        b.y += b.vy + Math.sin(t * 0.0009 + i) * 0.08;
+        b.angle += b.spin;
+        if (b.x > w + 30) { b.x = -30; b.y = Math.random() * h; }
+        if (b.y < -30) b.y = h + 30;
+        if (b.y > h + 30) b.y = -30;
+        drawRbc(b);
+      }
+
+      // Update & link FNA cytology nuclei
+      const linkCol = `rgba(${Math.round(rgb[0])},${Math.round(rgb[1])},${Math.round(rgb[2])},`;
       for (let i = 0; i < cells.length; i++) {
         const c = cells[i];
         c.x += c.vx;
@@ -1039,7 +1147,7 @@
             ctx.beginPath();
             ctx.moveTo(c.x, c.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = linkCol + ((1 - d / 165) * 0.13).toFixed(3) + ')';
+            ctx.strokeStyle = linkCol + ((1 - d / 165) * 0.14).toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -1066,12 +1174,18 @@
 
     return {
       setAccent(hex) {
-        try { rgb = hexToRgb(hex); } catch (e) { /* keep */ }
+        try { targetRgb = hexToRgb(hex); } catch (e) { /* keep */ }
+      },
+      setScene(hex, bpm, scene) {
+        try { targetRgb = hexToRgb(hex); } catch (e) { /* keep */ }
+        targetBpm = bpm || 76;
+        targetCrimson = (scene === 'oncology-alert' || scene === 'oncology-cover' || scene === 'calibration-risk') ? 1.45 : 0.92;
       }
     };
   })();
 
   /* ------------------------------------------------------------------ INIT */
+  slides.forEach(s => s.classList.remove('is-active', 'is-out-next', 'is-out-prev'));
   buildOverview();
   const fromHash = /#(\d+)/.exec(location.hash);
   const startIndex = fromHash ? Math.max(0, Math.min(total - 1, Number(fromHash[1]) - 1)) : 0;
