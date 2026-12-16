@@ -1,7 +1,7 @@
 /* ==========================================================================
-   WEGHA CCS · Clinical Cancer Screening — Presentation Controller
-   Generates 10 member intro + contribution slides, medical visuals,
-   navigation, effects, and accent-reactive ambient bio-network canvas.
+   WEGHA CCS · Breast Cancer Diagnostic Intelligence — Presentation Engine
+   Builds bio-telemetry visuals, interactive clinical widgets, all 10 team
+   profile & contribution slides, navigation, 3D tilt, and ambient canvas.
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,233 +10,421 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const pad = n => String(n).padStart(2, '0');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   const deck = $('#deck');
   const stage = $('#stage');
   const thanksSlide = $('.s-thanks');
 
-  /* ------------------------------------------------------------- team data */
+  /* ------------------------------------------------------------------ TEAM DATA (10 MEMBERS) */
   const MEMBERS = [
     {
-      slot: '01', name: 'Ismail Ahmed', short: 'Ismail', id: '4241627',
-      role: 'Team Lead & ML System Architecture', accent: '#27d7e8',
+      slot: '01',
+      name: 'Ismail Ahmed',
+      short: 'Ismail',
+      id: '4241627',
+      isLead: true,
+      track: 'Leadership & Integration · القيادة والتكامل',
+      role: 'Team Leader · Project & Integration Lead',
+      accent: '#38e0a5',
       photo: 'assets/team/ismail-ahmed.jpg',
-      tags: ['Architecture', 'Browser ML', 'Release'],
-      quote: 'Clinical AI should be fast, transparent, and verified to the last decimal.',
+      tags: ['Project Lead', 'ML Protocol', 'Parity Audit', 'GitHub Pages'],
+      quote: 'Every number on screen must trace back to a verified notebook cell.',
       contributions: [
-        'Architected the end-to-end WEGHA CCS pipeline connecting BreastCancer_NaiveBayes.ipynb directly to a zero-server web workspace.',
-        'Designed the bit-exact model export bridge (Yeo-Johnson, Gaussian NB, Platt, LogReg) achieving max error 1.21e-13 vs scikit-learn.',
-        'Unified seven diagnostic views into one offline-capable web app and published the live GitHub Pages deployment.',
-        'Coordinated integration, code reviews, and final end-to-end clinical verification across all ten tracks.'
+        'Architected the 5-track project roadmap, milestone gates, and delivery schedule across all 10 specialists.',
+        'Defined oncology evaluation criteria (Precision / Recall for malignancy) and enforced zero-leakage nested CV standards.',
+        'Reviewed every track’s code, equations, and outputs to guarantee 100% numerical parity between the notebook and web app.',
+        'Directed cross-track integration, final acceptance sign-off, GitHub repository governance, and live GitHub Pages deployment.'
       ],
-      modules: ['wegha_ccs.html', 'index.html', 'README.md'],
-      metric: { value: '1.2e-13', label: 'max parity error vs Python' },
-      notesId: 'قدّم إسماعيل كقائد الفريق ومهندس النظام. هو اللي صمم معمارية WEGHA CCS وربط النوتبوك مباشرة بواجهة الويب بدون سيرفر، بدقة مطابقة رياضية 1.2e-13 مع Python.',
-      notesWork: 'اشرح كيف تم تصدير أوزان النماذج المدربة مباشرة للمتصفح وتوحيد الـ 7 صفحات ونشر المشروع أونلاين على GitHub Pages.'
+      modules: ['wegha_ccs.html', 'GitHub Pages', 'roadmap'],
+      metric: { value: '5 / 5', label: 'clinical tracks unified & verified' },
+      notesId: 'نقدم إسماعيل أحمد — قائد الفريق (Team Leader) ومهندس التكامل. هو المسؤول عن تخطيط المهام عبر المحاور الخمسة، اعتماد المنهجية ومعايير النجاح الطبية، ومراجعة الكود وتطابق كل الأرقام مع النوتبوك حتى النشر النهائي على GitHub Pages.',
+      notesWork: 'ملخص مساهمة إسماعيل: قيادة الفريق وإزالة العقبات، وضع بوابات القبول الستة، المراجعة النهائية لتطابق الأرقام (569 عينة، 96.0%، 95.1%، 0.9867)، وإدارة الدمج والنشر العام للمستودع والموقع الحي.'
     },
     {
-      slot: '02', name: 'Omar Taha', short: 'Omar Taha', id: '4241324',
-      role: 'Data Acquisition & Clinical EDA', accent: '#38e0a5',
+      slot: '02',
+      name: 'Omar Taha',
+      short: 'Omar Taha',
+      id: '4241324',
+      track: 'Data & Analysis · البيانات والتحليل',
+      role: 'Data Engineering & Quality',
+      accent: '#27d7e8',
       photo: 'assets/team/omar-taha.jpg',
-      tags: ['Wisconsin FNA', 'Data Audit', 'EDA'],
-      quote: 'Clean clinical decisions begin with clean, audited biopsy data.',
+      tags: ['WDBC 569×30', 'Data QA', 'Dataset View', 'CSV Export'],
+      quote: 'Clean, audited biopsy cohorts are the foundation of trustworthy clinical AI.',
       contributions: [
-        'Built the dual-source loader supporting both Kaggle data.csv and scikit-learn Wisconsin Diagnostic fallback.',
-        'Audited dataset integrity across all 569 FNA biopsies confirming 0 missing values and 0 duplicate records.',
-        'Mapped the clinical target encoding (Malignant = 1: 212 cases / 37.3%, Benign = 0: 357 cases / 62.7%).',
-        'Profiled all 30 cell-nucleus features across Mean, Standard Error, and Worst morphological groups.'
+        'Engineered the load_data() pipeline ingesting Breast Cancer Wisconsin Diagnostic (data.csv / load_breast_cancer) and dropping id & Unnamed: 32.',
+        'Encoded binary oncology targets (y = 1 malignant, y = 0 benign) and audited the 357 vs 212 (62.7% / 37.3%) class imbalance.',
+        'Executed automated cohort integrity audits verifying 569 × 30 shape, 0 missing cells, and 0 duplicate biopsy rows.',
+        'Built the Dataset workspace view with full 30-feature X.head() & X.describe().T statistics, live group filtering (mean/error/worst), and CSV export.'
       ],
-      modules: ['load_data()', 'Cell 04–06'],
-      metric: { value: '569', label: 'audited FNA biopsies' },
-      notesId: 'عمر طه مسؤول عن تجهيز البيانات والتحليل الاستكشافي السريري لبيانات سرطان الثدي (Wisconsin Diagnostic — 569 خزعة و30 خاصية خلوية).',
-      notesWork: 'ركّز على نظافة البيانات: صفر قيم مفقودة وصفر تكرارات، وتقسيم الحالات (212 خبيث و357 حميد) وتنظيم الـ 30 خاصية في 3 عائلات.'
+      modules: ['Dataset', 'data.js', 'notebook §2–§3'],
+      metric: { value: '569×30', label: 'clean biopsies · 0 missing · 0 dup' },
+      notesId: 'عمر طه — مسؤول هندسة وجودة البيانات. هو الذي جهّز مجموعة بيانات سرطان الثدي (569 عينة × 30 خاصية) وتأكد من خلوها تماماً من القيم الناقصة والتكرارات، وبنى صفحة Dataset بالكامل.',
+      notesWork: 'مساهمة عمر طه: تحميل وتوحيد البيانات، تعريف الفئة الموجبة (خبيث = 1)، فحوصات الجودة الشاملة، وعرض جدول الإحصاءات الوصفية للـ 30 خاصية مع البحث والفلترة وتصدير CSV.'
     },
     {
-      slot: '03', name: 'Mohamed Elsayed Kedis', short: 'Mohamed Kedis', id: '4241028',
-      role: 'Feature Engineering & Normality Analysis', accent: '#f5b942',
-      photo: 'assets/team/mohamed-elsayed-kedis.jpg',
-      tags: ['Cohen’s d', 'RMSD', 'Yeo-Johnson'],
-      quote: 'Fixing the distribution fixes the assumptions before touching the classifier.',
-      contributions: [
-        'Ranked all 30 morphological features by pooled Cohen’s d, identifying worst concave points (d = 2.60) and worst perimeter (d = 2.37) as top discriminators.',
-        'Implemented the empirical CDF vs Normal CDF RMSD diagnostic to quantify Gaussian assumption violations.',
-        'Integrated in-fold Yeo-Johnson PowerTransformer, cutting mean departure from normality by 52% (0.0478 → 0.0229).',
-        'Demonstrated how normalizing skewed cell-area and concavity tails lifts both F1 and probability calibration.'
-      ],
-      modules: ['normal_rmsd()', 'PowerTransformer'],
-      metric: { value: '−52%', label: 'normality RMSD reduction' },
-      notesId: 'محمد السيد قديس مسؤول عن تحليل قوة الخصائص (Cohen’s d) وفحص التوزيع الطبيعي وتحويل Yeo-Johnson PowerTransformer.',
-      notesWork: 'اذكر الرقم الأقوى: worst concave points فصلُه 2.60، وتحويل Power قلل انحراف التوزيع الطبيعي من 0.0478 إلى 0.0229 (تحسن 52%).'
-    },
-    {
-      slot: '04', name: 'Fares Ahmed', short: 'Fares', id: '4241131',
-      role: 'Gaussian Naive Bayes Core Implementation', accent: '#9b8cff',
-      photo: 'assets/team/fares-ahmed.jpg',
-      tags: ['From Scratch', 'Log-Odds', 'NumPy'],
-      quote: 'When you build the math from scratch, nothing stays a black box.',
-      contributions: [
-        'Implemented GaussianNaiveBayes from scratch in pure NumPy with in-fold PowerTransformer fitting to prevent leakage.',
-        'Formulated additive per-feature log-likelihood ratios via evidence(X), separating malignant vs benign votes.',
-        'Added variance stabilization (+1e-12) and log-odds clipping (±500) to eliminate floating-point underflow.',
-        'Lifted Naive Bayes diagnostic F1 from 90.8% (raw) to 93.1% (NB + Power) with 94.2% precision and 92.1% recall.'
-      ],
-      modules: ['GaussianNaiveBayes', 'evidence()'],
-      metric: { value: '93.1%', label: 'NB + Power F1-Score' },
-      notesId: 'فارس أحمد بنى خوارزمية Gaussian Naive Bayes من الصفر بـ NumPy مع دالة evidence() لحساب مساهمة كل خاصية في Log-Odds.',
-      notesWork: 'ركّز إن البناء من الصفر سمح باستخراج مساهمة كل خاصية على حدة وبمنع التسريب عبر عمل fit للـ PowerTransformer داخل التدريب فقط.'
-    },
-    {
-      slot: '05', name: 'Mohamed Khafagy', short: 'Mohamed Khafagy', id: '4241567',
-      role: 'Nested Cross-Validation & Verification', accent: '#ff6b85',
+      slot: '03',
+      name: 'Mohamed Khafagy',
+      short: 'Khafagy',
+      id: '4241567',
+      track: 'Data & Analysis · البيانات والتحليل',
+      role: 'EDA & Feature Analysis',
+      accent: '#f5b942',
       photo: 'assets/team/mohamed-khafagy.jpg',
-      tags: ['Nested CV', '10 Seeds', 'Zero Leakage'],
-      quote: 'A metric only counts if the threshold never saw the test fold.',
+      tags: ["Cohen's d", 'RMSD Normality', 'Histograms', 'Features View'],
+      quote: 'Let cellular morphology prove its signal before fitting a single weight.',
       contributions: [
-        'Engineered the 10-seed × 5-fold Nested Stratified CV harness (50 evaluation folds) reporting mean ± std.',
-        'Built inner-CV log-odds threshold selection across four clinical rules: t = 0.5, best F1, recall ≥ 0.90, and recall ≥ 0.95.',
-        'Verified recall ≥ 0.90 rule achieves 96.0% ± 0.6% precision and 89.8% ± 0.6% recall out-of-fold.',
-        'Generated the 4-panel confusion matrix suite confirming exact out-of-fold counts across all 569 biopsies.'
+        'Computed univariate Cohen’s d across all 30 morphological biomarkers, ranking top 10 discriminators led by worst concave points (d = 2.60).',
+        'Generated class-conditional Benign vs Malignant distribution histograms for the top 6 biomarkers (all exceeding |d| > 2.0).',
+        'Quantified Gaussian CDF normality via RMSD before and after Yeo-Johnson transformation, proving a 52.1% global drop (0.0478 → 0.0229).',
+        'Authored the exploratory conclusions and integrated all biomarker separation charts into the interactive Features page.'
       ],
-      modules: ['nested_cv()', 'pick_threshold()'],
-      metric: { value: '50', label: 'nested stratified folds' },
-      notesId: 'محمد خفاجي مسؤول عن التحقق المنهجي والـ Nested Cross-Validation على 10 بذور × 5 طيات (50 تجربة) بدون أي تسريب في اختيار العتبة.',
-      notesWork: 'وضّح أهمية اختيار العتبة من inner CV على التدريب فقط، مع عرض الأربعة قواعد: 0.5 و best F1 و recall ≥ 0.90 و recall ≥ 0.95.'
+      modules: ['Features', 'fig_histograms', 'notebook §4–§5'],
+      metric: { value: '−52.1%', label: 'mean RMSD drop (d = 2.60 max)' },
+      notesId: 'محمد خفاجي — مسؤول التحليل الاستكشافي وهندسة الخصائص (EDA). حسب قوة الفصل الأحادي Cohen\'s d لكل خاصية، وفحص الطبيعية بمؤشر RMSD قبل وبعد التحويل الأسي Yeo-Johnson.',
+      notesWork: 'مساهمة محمد خفاجي: اكتشاف أن 6 خصائص تتجاوز |d| = 2.0 على رأسها worst concave points (2.60)، إنتاج رسومات التوزيعات الشرطية، وإثبات انخفاض الانحراف عن الطبيعية بنسبة 52.1% في صفحة Features.'
     },
     {
-      slot: '06', name: 'Mohamed Elgawiesh', short: 'Mohamed Elgawiesh', id: '4241177',
-      role: 'Comparative Modeling (LogReg & RBF SVM)', accent: '#27d7e8',
+      slot: '04',
+      name: 'Mohamed Elsayed Kedis',
+      short: 'Kedis',
+      id: '4241028',
+      track: 'Modeling & Validation · النمذجة والتحقق',
+      role: 'Naive Bayes Modeling',
+      accent: '#9b8cff',
+      photo: 'assets/team/mohamed-elsayed-kedis.jpg',
+      tags: ['Gaussian NB', 'Yeo-Johnson', 'Log-Odds Math', 'Weight Export'],
+      quote: 'Write the probabilistic engine from scratch to own every log-likelihood.',
+      contributions: [
+        'Implemented GaussianNaiveBayes completely from scratch (fit, evidence, log_odds, predict_proba) with 1e-12 numerical variance smoothing.',
+        'Integrated Yeo-Johnson PowerTransformer + StandardScaler strictly inside each training fold to eliminate feature-scaling leakage.',
+        'Verified closed-form Gaussian log-likelihoods, class log-priors, and sigmoid posterior probabilities against analytical derivations.',
+        'Exported final model parameters (30 λ exponents, per-class μ/σ, priors) into data.js for exact zero-backend browser execution.'
+      ],
+      modules: ['GaussianNB', 'data.js', 'notebook §6–§7'],
+      metric: { value: '30', label: 'biomarker likelihoods · Δ ≤ 1.21e-13' },
+      notesId: 'محمد السيد قديس — مهندس نمذجة Gaussian Naive Bayes. بنى الخوارزمية بالكامل من الصفر (fit و evidence و log_odds و predict_proba) ودمج محوّل Yeo-Johnson داخل التدريب فقط لمنع التسريب.',
+      notesWork: 'مساهمة محمد السيد: تنفيذ المعادلات الرياضية بدقة عالية مع تنعيم تباين 1e-12، دمج PowerTransformer، والتحقق من دقة المعاملات المصدّرة لملف data.js لتشغيل المحاكي الحي في المتصفح.'
+    },
+    {
+      slot: '05',
+      name: 'Mohamed Elgawiesh',
+      short: 'Elgawiesh',
+      id: '4241177',
+      track: 'Modeling & Validation · النمذجة والتحقق',
+      role: 'Validation & Metrics',
+      accent: '#ff6b85',
       photo: 'assets/team/mohamed-elgawiesh.jpg',
-      tags: ['Logistic Reg', 'RBF SVM', 'Benchmarks'],
-      quote: 'Every model needs strong baselines to prove where its real ceiling lies.',
+      tags: ['10×5 Nested CV', 'OOF Thresholds', 'Confusion Matrix', 'Evaluation'],
+      quote: 'Leak-free nested folds separate real diagnostic signal from lucky splits.',
       contributions: [
-        'Benchmarked StandardScaler + Logistic Regression and RBF-kernel SVM on the exact same 50 stratified folds.',
-        'Achieved peak diagnostic performance with Logistic Regression: 98.3% precision, 96.3% recall, 97.3% F1, and 0.9940 PR-AUC.',
-        'Validated RBF SVM closely behind at 97.6% precision, 96.2% recall, 96.9% F1, and 0.9936 PR-AUC.',
-        'Quantified the exact accuracy vs interpretability trade-off between generative Naive Bayes and discriminative models.'
+        'Designed and executed the 10 seeds × 5-fold StratifiedKFold validation protocol (50 stratified evaluations) for rock-solid variance bounds.',
+        'Implemented leak-free nested threshold selection using training-only Out-Of-Fold (OOF) log-odds before scoring held-out folds.',
+        'Evaluated 8 full configurations (NB vs NB + power across threshold 0.5, best F1, recall ≥ 0.90, and recall ≥ 0.95) with Mean ± Std.',
+        'Built the Evaluation view featuring the 8-row metrics table, Seed-0 Confusion Matrix explorer (TN/FP/FN/TP), and Accuracy/Specificity readouts.'
       ],
-      modules: ['LogisticRegression', 'SVC (RBF)'],
-      metric: { value: '99.4%', label: 'Logistic Reg PR-AUC' },
-      notesId: 'محمد الجاويش مسؤول عن مقارنة النماذج المرجعية القوية (Logistic Regression و SVM بنواة RBF) على نفس الطيات بالضبط.',
-      notesWork: 'اعرض القفزة في الأداء: Logistic Regression وصلت لـ 98.3% Precision و 96.3% Recall و 97.3% F1، وده بيحدد السقف الحقيقي للبيانات.'
+      modules: ['Evaluation', 'fig_confusion', 'notebook §8 & §10'],
+      metric: { value: '50', label: 'stratified folds · 95.1% peak recall' },
+      notesId: 'محمد الجاويش — مسؤول التحقق والمقاييس (Validation & Metrics). صمّم بروتوكول التقييم المتقاطع المتداخل (10 تكرارات × 5 طيات = 50 طية) مع اختيار العتبة من OOF log-odds على التدريب فقط.',
+      notesWork: 'مساهمة محمد الجاويش: تقييم التكوينات الثمانية بمتوسط ± انحراف معياري (أفضل Precision 96.0% وأفضل Recall 95.1% وأفضل F1 93.1%)، وتجهيز مصفوفات الارتباك ومستكشف صفحة Evaluation.'
     },
     {
-      slot: '07', name: 'Mahmoud Elshafey', short: 'Mahmoud', id: '4241396',
-      role: 'UI/UX & Clinical Workspace Design', accent: '#f5b942',
-      photo: 'assets/team/mahmoud-elshafey.jpg',
-      tags: ['Clinical UI', 'Design System', 'Responsive'],
-      quote: 'Clarity in a clinical interface is a safety feature, not decoration.',
-      contributions: [
-        'Designed the dark clinical glass workspace of WEGHA CCS across 7 cohesive views and responsive breakpoints.',
-        'Organized 30 intimidating cellular inputs into 4 clean tabs (Top 10 Cohen’s d, Mean, Error, Worst) with valid range hints.',
-        'Crafted the calibrated risk rail with live decision-threshold markers and unmistakable Malignant / Borderline / Benign badges.',
-        'Unified typography, tabular numerals, and motion cues across both the live web app and this presentation deck.'
-      ],
-      modules: ['wegha_ccs.html', 'presentation.css'],
-      metric: { value: '7', label: 'clinical workspace views' },
-      notesId: 'محمود الشافعي مسؤول عن تصميم الواجهة وتجربة المستخدم (UI/UX) لـ WEGHA CCS وتبسيط إدخال الـ 30 خاصية طبية في 4 تبويبات واضحة.',
-      notesWork: 'ركّز إن التصميم السريري يبرز الاحتمال المعاير وعتبة القرار ومستوى الخطورة بوضوح فوري على كل أحجام الشاشات.'
-    },
-    {
-      slot: '08', name: 'Omar Talaat', short: 'Omar Talaat', id: '4241210',
-      role: 'Probability Calibration & Bayes Cost Theory', accent: '#38e0a5',
-      photo: 'assets/team/omar-talaat.jpg',
-      tags: ['Platt Scaling', 'Brier Score', 'Bayes Risk'],
-      quote: 'A calibrated 80% means eight in ten — anything else misleads the clinician.',
-      contributions: [
-        'Implemented nested out-of-fold Platt Scaling (logistic regression on raw log-odds) to cure Naive Bayes overconfidence.',
-        'Reduced Brier Score from 0.0632 (raw NB) down to 0.0411 (calibrated NB + Power) across all 10 CV repeats.',
-        'Operationalized Bayes minimum-risk thresholds t = 1/(1 + r) for clinical cost ratios r = 1, 3, 5, and 10.',
-        'Demonstrated cutting missed malignancies (FN) from 20 down to 5 (97.6% recall) when FN costs 10× a false alarm.'
-      ],
-      modules: ['fit_platt()', 'Bayes Cost Lab'],
-      metric: { value: '0.0411', label: 'calibrated Brier score' },
-      notesId: 'عمر طلعت مسؤول عن معايرة الاحتمالات (Platt Scaling) ونظرية القرار المبني على تكلفة الخطأ الطبي (Bayes Risk).',
-      notesWork: 'اشرح كيف خفّضت المعايرة الـ Brier Score إلى 0.0411، وكيف خفضت عتبة r=10 الحالات الخبيثة الفائتة من 20 إلى 5 فقط (Recall 97.6%).'
-    },
-    {
-      slot: '09', name: 'Mohamed Wagde', short: 'Mohamed Wagde', id: '4241027',
-      role: 'Explainable AI & Diagnostic Visualizations', accent: '#9b8cff',
+      slot: '06',
+      name: 'Mohamed Wagde',
+      short: 'Wagde',
+      id: '4241027',
+      track: 'Calibration & Analysis · المعايرة والتحليل',
+      role: 'Calibration & Cost Analysis',
+      accent: '#38e0a5',
       photo: 'assets/team/mohamed-wagde.jpg',
-      tags: ['Explainability', 'PR / Cal SVG', 'Case #385'],
-      quote: 'Doctors don’t just ask what the model predicts — they ask why.',
+      tags: ['Platt Scaling', 'Brier 0.0411', 'Bayes Cost', 'Insights View'],
+      quote: 'In oncology triage, calibrated probability quality is as vital as ranking.',
       contributions: [
-        'Designed the diverging Top-10 Log-Odds Evidence Waterfall exposing malignant-pushing vs benign-pushing cell features.',
-        'Analyzed the cohort’s hardest borderline case (Case #385, true Malignant) showing why compactness vs texture split Naive Bayes.',
-        'Built interactive SVG Precision–Recall and Reliability Calibration curves with a live threshold tracker dot.',
-        'Added the 4-model consensus panel comparing NB+Power, Raw NB, and Logistic Regression side-by-side on any biopsy.'
+        'Applied Platt scaling (LogisticRegression fitted inside training folds on log-odds) to recalibrate extreme Naive Bayes posteriors.',
+        'Evaluated discrimination & probability quality: ROC-AUC (0.9867 / 0.9859), PR-AUC (0.9810), and Raw vs Calibrated Brier (0.0493 → 0.0411).',
+        'Formulated the clinical Bayes cost-sensitive decision table t*(r) = 1/(1+r) for r ∈ {1, 3, 5, 10}, balancing Cost = FP + r·FN.',
+        'Produced the Precision-Recall & Platt Calibration plots and built the Insights analytics view.'
       ],
-      modules: ['Case #385 Waterfall', 'PR/Cal SVGs'],
-      metric: { value: '30', label: 'explainable cell markers' },
-      notesId: 'محمد وجدي مسؤول عن قابلية التفسير (Explainable AI) وبناء شلال الأدلة السريرية ومنحنيات PR و Calibration التفاعلية.',
-      notesWork: 'اضرب مثال الحالة #385 (الأكثر حيرة في البيانات): شلال الأدلة بيوضح فوراً إن الـ texture و concave points دفعوا نحو الخبيث بينما الـ compactness شد ناحية الحميد.'
+      modules: ['Insights', 'fig_pr_cal', 'notebook §9 & §11–§12'],
+      metric: { value: '0.0411', label: 'calibrated Brier · Cost 32 @ r=1' },
+      notesId: 'محمد وجدي — مسؤول المعايرة وتحليل التكلفة السريرية. طبّق معايرة Platt لتحويل log-odds إلى احتمالات موثوقة خفّضت Brier Score إلى 0.0411، وبنى جدول قرار بايز حسب تكلفة تفويت الحالة الخبيثة.',
+      notesWork: 'مساهمة محمد وجدي: قياس ROC-AUC و PR-AUC و Brier قبل وبعد المعايرة، حساب عتبة بايز 1/(r+1) لقيم التكلفة 1 و 3 و 5 و 10 (حتى Recall 97.6% عند r=10)، وإنتاج منحنيات صفحة Insights.'
     },
     {
-      slot: '10', name: 'Mohamed Ahmed', short: 'Mohamed Ahmed', id: '4231365',
-      role: 'Browser Inference Engine, Reports & QA', accent: '#ff6b85',
+      slot: '07',
+      name: 'Mohamed Ahmed',
+      short: 'Mohamed Ahmed',
+      id: '4231365',
+      track: 'Calibration & Analysis · المعايرة والتحليل',
+      role: 'Benchmarking & Case Study',
+      accent: '#27d7e8',
       photo: 'assets/team/mohamed-ahmed.jpg',
-      tags: ['Client JS ML', 'CSV / PDF', 'QA Audit'],
-      quote: 'Zero servers, zero syntax errors, zero approximations.',
+      tags: ['LR & RBF-SVM', 'Case #385 XAI', 'Evidence Bars', 'Assessment'],
+      quote: 'Benchmark against strong baselines, then explain the hardest borderline case.',
       contributions: [
-        'Ported Yeo-Johnson PowerTransformer, Gaussian NB, Platt Calibration, and Logistic Regression into zero-dependency browser JS.',
-        'Verified numerical parity across real biopsy cases against Python scikit-learn with automated Node.js test suites.',
-        'Validated 114 DOM bindings, zero JS syntax errors, and zero stale dataset leftovers before production release.',
-        'Built one-click CSV exports (CV tables, cost analysis, biopsy registry) and printable PDF clinical summary reports.'
+        'Benchmarked NB & NB + power head-to-head against Logistic Regression (F1 0.973) and SVM-RBF (F1 0.969) on identical 10×5 folds.',
+        'Trained the final reference GaussianNaiveBayes(power=True) model on all 569 biopsies strictly for explainability and case inspection.',
+        'Identified and dissected Borderline Case #385 — the closest sample to the decision boundary (log-odds = +0.2593, P = 0.564, true malignant).',
+        'Mapped the top 10 positive & negative biomarker evidence bars (−1.808 mean compactness vs +1.084 worst texture) for the Assessment page.'
       ],
-      modules: ['yeoJohnson()', 'Reports & QA'],
-      metric: { value: '100%', label: 'offline browser inference' },
-      notesId: 'محمد أحمد مسؤول عن تحويل المعادلات الرياضية لـ JavaScript شغالة أوفلاين في المتصفح وبناء التقارير (CSV/PDF) وفحص الجودة.',
-      notesWork: 'أكد إن المتصفح بيحسب Yeo-Johnson و Naive Bayes و Platt و Logistic Regression لحظياً محلياً بدون سيرفر، مع فحص آلي لصفر أخطاء.'
+      modules: ['Assessment', 'fig_evidence', 'notebook §13–§14'],
+      metric: { value: '0.564', label: 'Case #385 P(malignant) · Top 10 XAI' },
+      notesId: 'محمد أحمد — مسؤول المقارنة المرجعية ودراسة الحالة التوضيحية. قارن نموذجنا مع Logistic Regression و SVM على نفس الطيات، وحلّل أصعب حالة في الداتا (الحالة 385) لتفسير قرار النموذج خاصية بخاصية.',
+      notesWork: 'مساهمة محمد أحمد: جدول مقارنة النماذج الأربعة، اعتماد النموذج النهائي للعرض والتفسير، واستخراج أقوى 10 مساهمات في قرار الحالة 385 (موجب يدفع للخبيث وسالب للحميد) وشرحها في صفحة Assessment.'
+    },
+    {
+      slot: '08',
+      name: 'Fares Ahmed',
+      short: 'Fares',
+      id: '4241131',
+      track: 'Product & Quality · المنتج والجودة',
+      role: 'Frontend & Visualization',
+      accent: '#f5b942',
+      photo: 'assets/team/fares-ahmed.jpg',
+      tags: ['Cardioscope UI', 'SVG Charts', 'Lightbox', 'Responsive SPA'],
+      quote: 'Medical intelligence deserves an interface as clear as a diagnostic monitor.',
+      contributions: [
+        'Crafted the dark Cardioscope-inspired clinical shell (index.html, styles.css): sticky sidebar, KPI tiles, glass panels, Lightbox, and Toast alerts.',
+        'Built crisp custom SVG data visualizations (grouped metrics bar chart with 90% reference line, cohort donut, Cohen’s d & evidence bars).',
+        'Wired all 8 interactive SPA views with #hash routing (#dashboard…#settings) and localStorage state persistence without external frameworks.',
+        'Engineered responsive mobile breakpoints (< 650px) and full prefers-reduced-motion accessibility support.'
+      ],
+      modules: ['index.html', 'styles.css', 'app.js'],
+      metric: { value: '8', label: 'interactive clinical views · 0 CDN' },
+      notesId: 'فارس أحمد — مهندس الواجهة والتصوير البياني (Frontend & Visualization). صمّم ونفّذ الواجهة الداكنة المستوحاة من Cardioscope والرسوم التفاعلية SVG بدون أي مكتبات خارجية أو CDN.',
+      notesWork: 'مساهمة فارس أحمد: بناء الصفحات الثمانية المترابطة عبر hash routing، نظام الـ Lightbox والـ Toast، بطاقات KPI والرسوم البيانية التفاعلية، والتجاوب الكامل مع الشاشات الصغيرة وإعدادات الوصول.'
+    },
+    {
+      slot: '09',
+      name: 'Mahmoud Elshafey',
+      short: 'Elshafey',
+      id: '4241396',
+      track: 'Product & Quality · المنتج والجودة',
+      role: 'Live Inference Engine & Simulator',
+      accent: '#9b8cff',
+      photo: 'assets/team/mahmoud-elshafey.jpg',
+      tags: ['Client-Side ML', '30D Simulator', 'Case #385 Replay', 'Offline Math'],
+      quote: 'Zero-server ML means anyone can replay a biopsy instantly, anywhere.',
+      contributions: [
+        'Ported Yeo-Johnson power transformation, StandardScaler, and Gaussian Naive Bayes log-odds inference to pure client-side JavaScript.',
+        'Engineered the 30-biomarker live Assessment simulator computing real-time per-feature evidence waterfalls and risk probabilities on every keystroke.',
+        'Built one-click clinical presets (Borderline Case #385, Benign & Malignant cohort means) reproducing exact P(malignant) = 0.564 locally.',
+        'Verified numerical parity between the browser ML engine and Python scikit-learn outputs within 1.21e-13 maximum floating-point delta.'
+      ],
+      modules: ['Assessment', 'app.js', 'data.js'],
+      metric: { value: '30D', label: 'live browser ML · 0ms server' },
+      notesId: 'محمود الشافعي — مهندس محرك الاستدلال الحي والمحاكي السريري. نقل معادلات Yeo-Johnson و Gaussian Naive Bayes لتعمل لحظياً داخل المتصفح بـ JavaScript صافي بدون أي خادم خلفي.',
+      notesWork: 'مساهمة محمود الشافعي: بناء محاكي الـ 30 خاصية الحي في صفحة Assessment، أزرار تحميل الحالة 385 ومتوسطات الفئات، وتحديث أشرطة الـ Evidence لحظياً بدقة مطابقة لـ scikit-learn حتى 1.21e-13.'
+    },
+    {
+      slot: '10',
+      name: 'Omar Talaat',
+      short: 'Omar Talaat',
+      id: '4241210',
+      track: 'Product & Quality · المنتج والجودة',
+      role: 'QA, Reports & Clean Notebook',
+      accent: '#ff6b85',
+      photo: 'assets/team/omar-talaat.jpg',
+      tags: ['E2E QA', '9 UTF-8 CSVs', 'Clean .ipynb', 'Documentation'],
+      quote: 'Reproducibility is proven when every CSV, cell, and live route passes audit.',
+      contributions: [
+        'Executed full end-to-end QA across all 8 views, search/filters, Lightbox previews, and audited every rendered metric against notebook outputs.',
+        'Built the Reports export hub generating 9 Excel-ready UTF-8 CSV datasets plus a complete printable HTML clinical summary (9 tables).',
+        'Produced the clean downloadable wegha_ccs_notebook.ipynb (29 cells: 14 code + 15 markdown, 0 code comments) with Python token-parity verification.',
+        'Authored README.md documentation and verified HTTP 200 status for every asset and route after GitHub Pages publication.'
+      ],
+      modules: ['Reports', 'wegha_ccs_notebook.ipynb', 'README.md'],
+      metric: { value: '9 CSVs', label: '+ 29-cell token-verified .ipynb' },
+      notesId: 'عمر طلعت — مسؤول ضمان الجودة والتقارير والتوثيق (QA & Reports). اختبر كل الصفحات والأزرار وطابق كل رقم بالنوتبوك، وجهّز 9 ملفات CSV والتقرير المطبوع والنسخة النظيفة من النوتبوك.',
+      notesWork: 'مساهمة عمر طلعت: فحص شامل للجودة (0 أخطاء Console)، توليد 9 ملفات CSV بترميز UTF-8 وتقرير HTML للطباعة، تنظيف النوتبوك (29 خلية / 0 كومنتات مع تطابق الـ tokens)، وتوثيق README وفحص روابط GitHub Pages.'
     }
   ];
 
-  /* --------------------------------------------------- build medical visuals */
-  function buildBioWheel() {
-    const outer = $('#wheelOuter'), inner = $('#wheelInner');
+  /* ------------------------------------------------------------------ BUILD SLIDE VISUALS */
+  function buildBioCore() {
+    const outer = $('#bioOuter'), inner = $('#bioInner');
     if (!outer || !inner) return;
-    const outerTokens = [
-      'N = 569', 'PR-AUC 0.994', 'CONCAVE PTS', 'YEO-JOHNSON',
-      'PLATT CAL', 'BRIER 0.041', '30 FEATURES', 'RECALL 97.6%',
-      'COHEN d 2.60', 'LOG-ODDS', 'BAYES RISK', 'F1 97.3%'
+    const outerItems = [
+      'CONCAVE PTS', 'WORST PERIM', 'WORST RAD', 'MEAN AREA',
+      'COMPACTNESS', 'TEXTURE', 'SYMMETRY', 'FRACTAL DIM',
+      'YEO-JOHNSON', 'PLATT CAL', 'BAYES COST', 'LOG-ODDS'
     ];
-    const innerTokens = [
-      'RADIUS', 'TEXTURE', 'PERIMETER', 'AREA', 'SMOOTHNESS',
-      'COMPACT', 'CONCAVITY', 'SYMMETRY', 'FRACTAL', 'NESTED CV'
+    const innerItems = [
+      'ROC .9867', 'PR .9810', 'F1 93.1%', 'REC 95.1%',
+      'PREC 96.0%', 'BRIER .0411', 'N=569', 'D=30',
+      '10×5 CV', 'CASE #385'
     ];
-    outerTokens.forEach((txt, i) => {
-      const span = document.createElement('span');
-      span.textContent = txt;
-      span.style.transform = 'rotate(' + (i * (360 / outerTokens.length)) + 'deg) translateY(-238px)';
-      outer.appendChild(span);
-    });
-    innerTokens.forEach((txt, i) => {
-      const span = document.createElement('span');
-      span.textContent = txt;
-      span.style.transform = 'rotate(' + (i * (360 / innerTokens.length) + 18) + 'deg) translateY(-168px)';
-      inner.appendChild(span);
+    const make = (ring, items, radius) => {
+      items.forEach((txt, i) => {
+        const span = document.createElement('span');
+        span.textContent = txt;
+        const deg = (i * (360 / items.length)).toFixed(2);
+        span.style.transform = `rotate(${deg}deg) translateY(-${radius}px)`;
+        ring.appendChild(span);
+      });
+    };
+    make(outer, outerItems, 238);
+    make(inner, innerItems, 178);
+  }
+
+  function buildCohenBars() {
+    const wrap = $('#cohenBars');
+    if (!wrap) return;
+    const data = [
+      ['1. worst concave points', 2.60],
+      ['2. worst perimeter', 2.37],
+      ['3. mean concave points', 2.33],
+      ['4. worst radius', 2.32],
+      ['5. mean perimeter', 2.12],
+      ['6. mean radius', 2.05],
+      ['7. worst area', 1.97],
+      ['8. mean concavity', 1.87],
+      ['9. mean area', 1.86],
+      ['10. worst concavity', 1.75]
+    ];
+    data.forEach(([label, d], i) => {
+      const row = document.createElement('div');
+      row.className = 'bar-row';
+      const w = (d / 2.65).toFixed(3);
+      row.innerHTML =
+        `<span style="color:${i < 6 ? '#eaf4fb' : '#9eb8cb'}">${label}</span>` +
+        `<div class="bar-track"><span class="bar-fill" style="--w:${w};--bd:${(0.18 + i * 0.055).toFixed(2)}s"></span></div>` +
+        `<b style="text-align:right;color:${i < 3 ? 'var(--rose)' : 'var(--cyan)'}">d = ${d.toFixed(2)}</b>`;
+      wrap.appendChild(row);
     });
   }
 
-  function buildFiftyDots() {
-    const wrap = $('#verifyDots');
+  function buildCvDots() {
+    const wrap = $('#cvDots');
     if (!wrap) return;
     for (let i = 0; i < 50; i++) {
       const d = document.createElement('span');
       d.className = 'vdot';
       d.style.setProperty('--i', i);
-      d.title = 'Seed ' + Math.floor(i / 5) + ' · Fold ' + ((i % 5) + 1);
       wrap.appendChild(d);
     }
   }
 
-  /* ------------------------------------------------------- build members */
+  function bindConfusionExplorer() {
+    const tabs = $$('#cmTabs .cm-tab');
+    if (!tabs.length) return;
+    const rules = {
+      t05: {
+        tn: 345, fp: 12, fn: 16, tp: 196,
+        note: '<b style="color:var(--emerald)">Balanced Default (threshold 0.5):</b> Highest overall F1 (0.931 ± 0.002) with minimal variance across all 10 seeds.'
+      },
+      bestf1: {
+        tn: 347, fp: 10, fn: 20, tp: 192,
+        note: '<b style="color:var(--cyan)">OOF Best F1:</b> Raises Precision to 94.7% while keeping Specificity high at 97.2% (only 10 false alarms).'
+      },
+      rec90: {
+        tn: 349, fp: 8, fn: 24, tp: 188,
+        note: '<b style="color:var(--gold)">Low-Alarm Mode (recall ≥ 0.90):</b> Peak Precision (96.0%) with just 8 FP — ideal when follow-up biopsies are costly.'
+      },
+      rec95: {
+        tn: 323, fp: 34, fn: 10, tp: 202,
+        note: '<b style="color:var(--rose)">High-Safety Screening (recall ≥ 0.95):</b> Cuts missed cancers down to 10 FN (95.3% Sensitivity on Seed 0).'
+      }
+    };
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const r = rules[btn.dataset.rule];
+        if (!r) return;
+        $('#cmTN').textContent = r.tn;
+        $('#cmFP').textContent = r.fp;
+        $('#cmFN').textContent = r.fn;
+        $('#cmTP').textContent = r.tp;
+        const tot = r.tn + r.fp + r.fn + r.tp;
+        $('#cmAcc').textContent = (((r.tn + r.tp) / tot) * 100).toFixed(1) + '%';
+        $('#cmSens').textContent = ((r.tp / (r.tp + r.fn)) * 100).toFixed(1) + '%';
+        $('#cmSpec').textContent = ((r.tn / (r.tn + r.fp)) * 100).toFixed(1) + '%';
+        $('#cmNote').innerHTML = r.note;
+      });
+    });
+  }
+
+  function bindCostTable() {
+    const rows = $$('#costTable .cost-row');
+    const out = $('#costCallout');
+    if (!rows.length || !out) return;
+    const copy = {
+      '1': '<b>r = 1 (Balanced Optimum):</b> Minimum total cost of <b>32</b> (12 FP + 20 FN) with 94.1% Precision and 90.6% Recall — default operating row.',
+      '3': '<b>r = 3 (Moderate Oncology Priority):</b> Threshold drops to <b>0.250</b>, cutting False Negatives in half (20 → 10) while lifting Recall to 95.3%.',
+      '5': '<b>r = 5 (High Screening Sensitivity):</b> Threshold drops to <b>0.167</b>, catching 206 of 212 malignancies (97.2% Recall) with only 6 FN.',
+      '10': '<b>r = 10 (Maximum Safety Protocol):</b> Threshold drops to <b>0.091</b>, detecting <b>207 of 212</b> cancers (97.6% Recall, only 5 FN) at 59 FP.'
+    };
+    rows.forEach(tr => {
+      tr.addEventListener('click', () => {
+        rows.forEach(r => r.classList.remove('selected'));
+        tr.classList.add('selected');
+        out.innerHTML = copy[tr.dataset.r] || '';
+      });
+    });
+  }
+
+  function buildBenchmarks() {
+    const wrap = $('#benchList');
+    if (!wrap) return;
+    const items = [
+      { name: 'Logistic Regression (StandardScaler)', rank: '#1 · ROC 0.9951', prec: 0.983, rec: 0.963, f1: 0.973, color: '#38e0a5', hl: false },
+      { name: 'SVM (RBF Kernel + StandardScaler)', rank: '#2 · ROC 0.9948', prec: 0.976, rec: 0.962, f1: 0.969, color: '#27d7e8', hl: false },
+      { name: 'Gaussian NB + PowerTransform (Our XAI Model)', rank: '#3 · +2.3% F1', prec: 0.942, rec: 0.921, f1: 0.931, color: '#9b8cff', hl: true },
+      { name: 'Gaussian NB (Raw Baseline)', rank: '#4 · Baseline', prec: 0.920, rec: 0.897, f1: 0.908, color: '#f5b942', hl: false }
+    ];
+    items.forEach((m, i) => {
+      const el = document.createElement('div');
+      el.className = 'bench-item' + (m.hl ? ' highlight' : '');
+      const bar = (lbl, val, delay) =>
+        `<div class="b-metric"><span>${lbl}<b>${val.toFixed(3)}</b></span>` +
+        `<div class="b-track"><span class="b-fill" style="--w:${val};--bc:${m.color};--bd:${delay}s"></span></div></div>`;
+      el.innerHTML =
+        `<div class="bench-head"><strong>${m.name}</strong><em style="color:${m.color}">${m.rank}</em></div>` +
+        `<div class="bench-bars">${bar('Precision', m.prec, (0.18 + i * 0.08).toFixed(2))}${bar('Recall', m.rec, (0.24 + i * 0.08).toFixed(2))}${bar('F1-Score', m.f1, (0.30 + i * 0.08).toFixed(2))}</div>`;
+      wrap.appendChild(el);
+    });
+  }
+
+  function buildCaseWaterfall() {
+    const wrap = $('#caseWaterfall');
+    if (!wrap) return;
+    const features = [
+      ['mean compactness', -1.808],
+      ['worst compactness', -1.440],
+      ['worst texture', +1.084],
+      ['mean texture', +0.966],
+      ['concave points error', +0.916],
+      ['worst concave points', +0.907],
+      ['worst symmetry', -0.777],
+      ['mean concave points', +0.753],
+      ['worst fractal dim', -0.687],
+      ['mean smoothness', -0.675]
+    ];
+    const maxAbs = 1.9;
+    features.forEach(([name, val], i) => {
+      const pos = val > 0;
+      const pct = Math.min(48, (Math.abs(val) / maxAbs) * 48).toFixed(1);
+      const row = document.createElement('div');
+      row.className = 'wf-item';
+      row.innerHTML =
+        `<span style="color:#d5e7f2">${name}</span>` +
+        `<div class="wf-track"><span class="wf-mid"></span><span class="wf-bar ${pos ? 'pos' : 'neg'}" style="width:${pct}%;--bd:${(0.16 + i * 0.055).toFixed(2)}s"></span></div>` +
+        `<b style="text-align:right;color:${pos ? 'var(--rose)' : 'var(--emerald)'}">${pos ? '+' : ''}${val.toFixed(3)}</b>`;
+      wrap.appendChild(row);
+    });
+  }
+
+  /* ------------------------------------------------------------------ BUILD 10 MEMBER SLIDES */
   const memberSlides = [];
-  const TOTAL_MEMBERS = pad(MEMBERS.length);
+  const totalMembers = pad(MEMBERS.length);
 
   function nameSpans(name) {
     let idx = 0;
     return name.split(' ').map(word =>
-      '<span class="word">' + Array.from(word).map(ch =>
-        '<span class="ch" style="--i:' + (idx++) + '">' + ch + '</span>'
-      ).join('') + '</span>'
+      '<span class="word">' +
+      Array.from(word).map(ch => `<span class="ch" style="--i:${idx++}">${ch}</span>`).join('') +
+      '</span>'
     ).join(' ');
   }
 
@@ -248,28 +436,31 @@
     el.dataset.title = m.name;
     el.dataset.section = 'PROFILE ' + m.slot;
     el.dataset.notes = m.notesId;
+
+    const leadTag = m.isLead ? '<span class="lead-pill">★ TEAM LEADER</span>' : '';
+
     el.innerHTML =
-      '<div class="m-ghost">' + m.slot + '</div>' +
-      '<div class="member-grid">' +
-        '<div class="portrait-wrap">' +
-          '<div class="portrait-frame"><img src="' + m.photo + '" alt="' + m.name + '" />' +
-            '<span class="portrait-scan"></span></div>' +
-          '<div class="portrait-label"><span>' + m.slot + '</span><b>' + m.role + '</b></div>' +
-        '</div>' +
-        '<div class="member-copy">' +
-          '<div class="kicker reveal" style="--d:120ms">WEGHA CCS TEAM · ' + m.slot + ' / ' + TOTAL_MEMBERS + '</div>' +
-          '<h1 class="member-name">' + nameSpans(m.name) + '</h1>' +
-          '<div class="member-role reveal" style="--d:420ms">' + m.role + '</div>' +
-          '<div class="member-meta reveal" style="--d:500ms">' +
-            '<span class="id-chip">ID ' + m.id + '</span>' +
-            '<span>WEGHA CCS · Breast Cancer Diagnostic AI</span>' +
-          '</div>' +
-          '<p class="member-quote reveal" style="--d:580ms">“' + m.quote + '”</p>' +
-          '<div class="tagrow reveal" style="--d:660ms">' +
-            m.tags.map(t => '<span class="tag">' + t + '</span>').join('') +
-          '</div>' +
-        '</div>' +
-      '</div>';
+      `<div class="m-ghost">${m.slot}</div>` +
+      `<div class="member-grid">` +
+        `<div class="portrait-wrap">` +
+          `<div class="portrait-frame"><img src="${m.photo}" alt="${m.name}" /><span class="portrait-scan"></span></div>` +
+          `<div class="portrait-label"><span>${m.slot}</span><b>${m.role}</b></div>` +
+        `</div>` +
+        `<div class="member-copy">` +
+          `<div class="kicker reveal" style="--d:120ms">TEAM PROFILE · ${m.slot} / ${totalMembers}</div>` +
+          `<h1 class="member-name">${nameSpans(m.name)}</h1>` +
+          `<div class="member-role reveal" style="--d:420ms">${m.role}</div>` +
+          `<div class="member-meta reveal" style="--d:500ms">` +
+            `<span class="id-chip">ID ${m.id}</span>` +
+            leadTag +
+            `<span>${m.track}</span>` +
+          `</div>` +
+          `<p class="member-quote reveal" style="--d:580ms">“${m.quote}”</p>` +
+          `<div class="tagrow reveal" style="--d:660ms">` +
+            m.tags.map(t => `<span class="tag">${t}</span>`).join('') +
+          `</div>` +
+        `</div>` +
+      `</div>`;
     return el;
   }
 
@@ -281,34 +472,35 @@
     el.dataset.title = m.name + ' — Contribution';
     el.dataset.section = 'CONTRIBUTION ' + m.slot;
     el.dataset.notes = m.notesWork;
+
     const icons = ['◈', '⚙', '✦', '◎'];
     el.innerHTML =
-      '<header class="s-head compact">' +
-        '<span class="kicker">CONTRIBUTION · ' + m.slot + ' / ' + TOTAL_MEMBERS + '</span>' +
-        '<h2 class="s-title work-title">' + m.short + '’s <span>contribution</span></h2>' +
-        '<p class="s-lead">' + m.role + '</p>' +
-      '</header>' +
-      '<div class="work-grid">' +
-        '<ul class="work-list">' +
+      `<header class="s-head compact">` +
+        `<span class="kicker">CONTRIBUTION · ${m.slot} / ${totalMembers}</span>` +
+        `<h2 class="s-title work-title">${m.short}’s <span>contribution</span></h2>` +
+        `<p class="s-lead">${m.role} · ID ${m.id}</p>` +
+      `</header>` +
+      `<div class="work-grid">` +
+        `<ul class="work-list">` +
           m.contributions.map((c, i) =>
-            '<li class="reveal" style="--d:' + (120 + i * 90) + 'ms">' +
-              '<span class="w-ico">' + (icons[i] || '•') + '</span><p>' + c + '</p></li>'
+            `<li class="reveal" style="--d:${120 + i * 90}ms"><span class="w-ico">${icons[i] || '•'}</span><p>${c}</p></li>`
           ).join('') +
-        '</ul>' +
-        '<aside class="work-side">' +
-          '<div class="metric-card reveal" style="--d:180ms">' +
-            '<span class="metric-value">' + m.metric.value + '</span>' +
-            '<span class="metric-label">' + m.metric.label + '</span></div>' +
-          '<div class="side-block reveal" style="--d:280ms">' +
-            '<div class="side-label">FOCUS MODULES</div>' +
-            '<div class="tagrow">' + m.modules.map(x => '<span class="tag mono">' + x + '</span>').join('') + '</div>' +
-          '</div>' +
-          '<div class="terminal reveal" style="--d:380ms">' +
-            '<div class="term-bar"><i></i><i></i><i></i><span>' + m.modules[0] + '</span></div>' +
-            '<pre>owner  : ' + m.name + ' (' + m.id + ')\nrole   : ' + m.role + '\nstatus : verified · 10x5 CV\nmetric : ' + m.metric.value + ' ' + m.metric.label + '</pre>' +
-          '</div>' +
-        '</aside>' +
-      '</div>';
+        `</ul>` +
+        `<aside class="work-side">` +
+          `<div class="metric-card reveal" style="--d:180ms">` +
+            `<span class="metric-value">${m.metric.value}</span>` +
+            `<span class="metric-label">${m.metric.label}</span>` +
+          `</div>` +
+          `<div class="side-block reveal" style="--d:280ms">` +
+            `<div class="side-label">FOCUS MODULES</div>` +
+            `<div class="tagrow">${m.modules.map(x => `<span class="tag mono">${x}</span>`).join('')}</div>` +
+          `</div>` +
+          `<div class="terminal reveal" style="--d:380ms">` +
+            `<div class="term-bar"><i></i><i></i><i></i><span>${m.modules[0]}</span></div>` +
+            `<pre>owner  : ${m.name}\nid     : ${m.id}\nrole   : ${m.role}\nstatus : verified ✓\nmetric : ${m.metric.value} ${m.metric.label}</pre>` +
+          `</div>` +
+        `</aside>` +
+      `</div>`;
     return el;
   }
 
@@ -329,16 +521,16 @@
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'team-card reveal';
-      card.style.setProperty('--d', (100 + i * 55) + 'ms');
+      card.style.setProperty('--d', (100 + i * 60) + 'ms');
       card.style.setProperty('--ac', m.accent);
       card.dataset.member = String(i);
       card.innerHTML =
-        '<span class="tc-slot">' + m.slot + '</span>' +
-        '<span class="tc-id">' + m.id + '</span>' +
-        '<img src="' + m.photo + '" alt="' + m.name + '" loading="lazy" />' +
-        '<strong>' + m.name + '</strong>' +
-        '<span class="tc-role">' + m.role + '</span>' +
-        '<span class="tc-arrow">→</span>';
+        `<span class="tc-slot">${m.slot}</span>` +
+        `<span class="tc-id">${m.id}</span>` +
+        `<img src="${m.photo}" alt="${m.name}" loading="lazy" />` +
+        `<strong>${m.name}</strong>` +
+        `<span class="tc-role">${m.role}</span>` +
+        `<span class="tc-arrow">View Profile →</span>`;
       row.appendChild(card);
     });
   }
@@ -346,16 +538,21 @@
   function buildThanksTeam() {
     const wrap = $('#thanksTeam');
     if (!wrap) return;
-    wrap.innerHTML = MEMBERS.map(m => '<span>' + m.short + '</span>').join('');
+    wrap.innerHTML = MEMBERS.map(m => `<span>${m.short}</span>`).join('');
   }
 
-  buildBioWheel();
-  buildFiftyDots();
+  buildBioCore();
+  buildCohenBars();
+  buildCvDots();
+  bindConfusionExplorer();
+  bindCostTable();
+  buildBenchmarks();
+  buildCaseWaterfall();
   buildMembers();
   buildTeam();
   buildThanksTeam();
 
-  /* ------------------------------------------------------------- slides */
+  /* ------------------------------------------------------------------ SLIDE ENGINE */
   const slides = $$('.slide', deck);
   const total = slides.length;
   let current = -1;
@@ -366,49 +563,29 @@
   $$('.team-card').forEach(card => {
     card.addEventListener('click', () => {
       const i = Number(card.dataset.member);
-      if (memberIndex.has(i)) show(memberIndex.get(i));
+      if (memberIndex.has(i)) show(memberIndex.get(i), 'next');
     });
   });
 
-  /* ------------------------------------------------------------- helpers */
   function animateCount(el) {
     const target = parseFloat(el.dataset.count || '0');
-    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
     const suffix = el.dataset.suffix || '';
     const prefix = el.dataset.prefix || '';
-    const fmt = v => dec > 0 ? v.toFixed(dec) : String(Math.round(v));
-    if (reduce.matches) { el.textContent = prefix + fmt(target) + suffix; return; }
+    const format = v => prefix + (decimals > 0 ? v.toFixed(decimals) : Math.round(v)) + suffix;
+    if (reduce.matches) {
+      el.textContent = format(target);
+      return;
+    }
     const start = performance.now();
     const dur = 980;
     function step(now) {
       const p = Math.min(1, (now - start) / dur);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + fmt(target * eased) + suffix;
+      el.textContent = format(target * eased);
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
-  }
-
-  function scramble(el) {
-    const final = el.dataset.scramble || el.textContent;
-    if (reduce.matches) { el.textContent = final; return; }
-    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%+-=.';
-    const frames = 30;
-    let frame = 0;
-    if (el._raf) cancelAnimationFrame(el._raf);
-    (function tick() {
-      frame++;
-      const reveal = Math.floor((frame / frames) * final.length);
-      let out = '';
-      for (let i = 0; i < final.length; i++) {
-        const c = final[i];
-        if (c === ' ') { out += ' '; continue; }
-        out += i < reveal ? c : glyphs[Math.floor(Math.random() * glyphs.length)];
-      }
-      el.textContent = out;
-      if (frame < frames) el._raf = requestAnimationFrame(tick);
-      else { el.textContent = final; el._raf = null; }
-    })();
   }
 
   function updateNotes(slide) {
@@ -424,7 +601,10 @@
 
   function show(index, forcedDir) {
     index = Math.max(0, Math.min(total - 1, index));
-    if (index === current) { updateNotes(slides[current]); return; }
+    if (index === current) {
+      updateNotes(slides[current]);
+      return;
+    }
     const dir = forcedDir || (index >= current ? 'next' : 'prev');
     stage.dataset.dir = dir;
 
@@ -441,26 +621,22 @@
     void slide.offsetWidth;
     slide.classList.add('is-active');
 
-    const accent = slide.dataset.accent || '#38e0a5';
-    document.documentElement.style.setProperty('--ac', accent);
     $('#sectionLabel').textContent = slide.dataset.section || '';
     $('#slideCounter').textContent = pad(current + 1) + ' / ' + pad(total);
-    $('#progressBar').style.width = ((current + 1) / total * 100).toFixed(2) + '%';
+    $('#progressBar').style.width = (((current + 1) / total) * 100).toFixed(2) + '%';
 
     $$('[data-count]', slide).forEach(animateCount);
-    $$('[data-scramble]', slide).forEach(scramble);
-
-    ambient.setAccent(accent);
+    ambient.setAccent(slide.dataset.accent || '#38e0a5');
     updateNotes(slide);
     updateOverview();
 
-    try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) {}
+    try { history.replaceState(null, '', '#' + (current + 1)); } catch (e) { /* file:// */ }
   }
 
   function next() { if (current < total - 1) show(current + 1, 'next'); }
   function prev() { if (current > 0) show(current - 1, 'prev'); }
 
-  /* --------------------------------------------------------- overview UI */
+  /* ------------------------------------------------------------------ OVERLAYS & CHROME */
   function buildOverview() {
     const grid = $('#ovGrid');
     if (!grid) return;
@@ -471,19 +647,26 @@
       card.dataset.index = String(i);
       card.style.setProperty('--ac', slide.dataset.accent || '#38e0a5');
       card.innerHTML =
-        '<span class="ov-num">' + pad(i + 1) + '</span>' +
-        '<div class="ov-title">' + (slide.dataset.title || 'Slide ' + (i + 1)) + '</div>' +
-        '<div class="ov-sec">' + (slide.dataset.section || '') + '</div>';
+        `<span class="ov-num">${pad(i + 1)}</span>` +
+        `<div class="ov-title">${slide.dataset.title || 'Slide ' + (i + 1)}</div>` +
+        `<div class="ov-sec">${slide.dataset.section || ''}</div>`;
       card.addEventListener('click', () => { closeAll(); show(i); });
       grid.appendChild(card);
     });
   }
 
-  function openOverview() { closeAll(); $('#overview').classList.add('open'); updateOverview(); }
-  function toggleOverview() { $('#overview').classList.contains('open') ? closeAll() : openOverview(); }
+  function closeAll() { ['#overview', '#notes', '#help'].forEach(s => $(s).classList.remove('open')); }
+  function toggleOverview() {
+    const ov = $('#overview');
+    if (ov.classList.contains('open')) closeAll();
+    else { closeAll(); ov.classList.add('open'); updateOverview(); }
+  }
   function toggleNotes() { $('#notes').classList.toggle('open'); }
   function toggleHelp() { closeAll(); $('#help').classList.add('open'); }
-  function closeAll() { ['#overview', '#notes', '#help'].forEach(s => $(s).classList.remove('open')); }
+  function toggleFull() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  }
 
   $$('#chrome [data-act]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -497,12 +680,7 @@
   $$('[data-close]').forEach(btn => btn.addEventListener('click', closeAll));
   $$('.overlay').forEach(ov => ov.addEventListener('click', e => { if (e.target === ov) closeAll(); }));
 
-  function toggleFull() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-    else document.exitFullscreen?.().catch(() => {});
-  }
-
-  /* --------------------------------------------------------- keyboard */
+  /* ------------------------------------------------------------------ KEYBOARD & TOUCH */
   document.addEventListener('keydown', e => {
     const open = ['#overview', '#notes', '#help'].some(s => $(s).classList.contains('open'));
     if (e.key === 'Escape') { closeAll(); return; }
@@ -510,9 +688,9 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     switch (e.key) {
       case 'ArrowRight': case 'PageDown': case ' ': case 'Spacebar':
+        if (e.target.matches('button, a') && e.key === ' ') return;
         e.preventDefault(); next(); break;
-      case 'ArrowLeft': case 'PageUp':
-        e.preventDefault(); prev(); break;
+      case 'ArrowLeft': case 'PageUp': e.preventDefault(); prev(); break;
       case 'Home': e.preventDefault(); show(0, 'prev'); break;
       case 'End': e.preventDefault(); show(total - 1, 'next'); break;
       case 'o': case 'O': e.preventDefault(); toggleOverview(); break;
@@ -523,10 +701,10 @@
     }
   });
 
-  /* ------------------------------------------------------------- touch */
   let tx = 0, ty = 0;
   document.addEventListener('touchstart', e => {
-    tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY;
+    tx = e.changedTouches[0].clientX;
+    ty = e.changedTouches[0].clientY;
   }, { passive: true });
   document.addEventListener('touchend', e => {
     if ($('#overview').classList.contains('open') || $('#help').classList.contains('open')) return;
@@ -535,11 +713,11 @@
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
   }, { passive: true });
 
-  /* --------------------------------------------------------- stage scale */
+  /* ------------------------------------------------------------------ STAGE FIT & 3D TILT */
   const W = 1600, H = 900;
   function fit() {
     const s = Math.min(window.innerWidth / W, window.innerHeight / H);
-    stage.style.transform = 'scale(' + s + ')';
+    stage.style.transform = `scale(${s})`;
     stage.style.left = ((window.innerWidth - W * s) / 2) + 'px';
     stage.style.top = ((window.innerHeight - H * s) / 2) + 'px';
   }
@@ -547,7 +725,6 @@
   document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
   fit();
 
-  /* ------------------------------------------------------- portrait tilt */
   function bindTilt() {
     if (reduce.matches) return;
     $$('.portrait-frame').forEach(frame => {
@@ -555,14 +732,13 @@
         const r = frame.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        frame.style.transform = 'perspective(900px) rotateY(' + (x * 9).toFixed(2) + 'deg) rotateX(' + (-y * 9).toFixed(2) + 'deg) translateZ(0)';
+        frame.style.transform = `perspective(900px) rotateY(${(x * 9).toFixed(2)}deg) rotateX(${(-y * 9).toFixed(2)}deg) translateZ(0)`;
       });
       frame.addEventListener('mouseleave', () => { frame.style.transform = ''; });
     });
   }
   bindTilt();
 
-  /* ----------------------------------------------------------- spotlight */
   if (!reduce.matches) {
     document.addEventListener('pointermove', e => {
       document.documentElement.style.setProperty('--mx', e.clientX + 'px');
@@ -570,13 +746,18 @@
     }, { passive: true });
   }
 
-  /* ------------------------------------------------------ ambient canvas */
+  /* ------------------------------------------------------------------ LIVE MEDICAL ONCOLOGY + WDBC + GAUSSIAN NB CANVAS */
   const ambient = (function () {
     const canvas = $('#ambient');
     if (!canvas) return { setAccent() {} };
     const ctx = canvas.getContext('2d');
-    let w = 0, h = 0, dpr = 1, parts = [], rgb = [56, 224, 165];
+    let w = 0, h = 0, dpr = 1;
+    let cells = [], glyphs = [], rgb = [88, 201, 167];
     const pointer = { x: -9999, y: -9999 };
+    const GLYPH_POOL = [
+      'WDBC·569', 'N(μ,σ²)', 'P(M|x)=σ(z)', 'd = 2.60',
+      'Yeo-Johnson λ', 'ROC 0.9867', 'Brier 0.0411', 'Cost=FP+r·FN', 'log-odds'
+    ];
 
     function hexToRgb(hex) {
       const v = hex.replace('#', '');
@@ -586,71 +767,311 @@
 
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth; h = window.innerHeight;
+      w = window.innerWidth;
+      h = window.innerHeight;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(84, Math.max(30, Math.floor((w * h) / 24000)));
-      parts = Array.from({ length: count }, () => ({
-        x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
-        r: Math.random() * 1.6 + 0.5
+
+      // 26 digitized FNA nuclei preserving WDBC class ratio (~63% benign, ~37% malignant)
+      const count = Math.min(30, Math.max(18, Math.floor((w * h) / 48000)));
+      cells = Array.from({ length: count }, (_, idx) => {
+        const malignant = idx / count >= 0.627;
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.18,
+          r: malignant ? 11 + Math.random() * 12 : 8 + Math.random() * 9,
+          malignant,
+          phase: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.004,
+          lobes: 4 + Math.floor(Math.random() * 3),
+          depth: 0.45 + Math.random() * 0.55
+        };
+      });
+
+      glyphs = GLYPH_POOL.map((text, i) => ({
+        text,
+        x: ((i + 0.5) / GLYPH_POOL.length) * w + (Math.random() - 0.5) * 80,
+        y: h * (0.14 + (i % 4) * 0.22) + (Math.random() - 0.5) * 40,
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: -0.06 - Math.random() * 0.08,
+        phase: Math.random() * Math.PI * 2
       }));
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      const c = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20;
-        if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20;
+    // Layer 1: Breathing Gaussian Naive Bayes class densities + Bayes decision boundary
+    function drawGaussianDensities(t) {
+      const baseY = h * 0.89;
+      const amp = Math.min(155, h * 0.18);
+      const mu0 = w * (0.31 + Math.sin(t * 0.00035) * 0.015);
+      const mu1 = w * (0.69 + Math.cos(t * 0.00032) * 0.015);
+      const s0 = w * 0.125;
+      const s1 = w * 0.14;
 
-        const dxm = p.x - pointer.x, dym = p.y - pointer.y;
-        const dm = Math.hypot(dxm, dym);
-        if (dm < 120) { p.x += (dxm / (dm || 1)) * 0.4; p.y += (dym / (dm || 1)) * 0.4; }
-
+      const drawBell = (mu, sigma, strokeCol, fillTop) => {
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = c + '0.55)';
+        ctx.moveTo(0, baseY);
+        for (let x = 0; x <= w; x += 14) {
+          const z = (x - mu) / sigma;
+          const y = baseY - Math.exp(-0.5 * z * z) * amp;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, baseY);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, baseY - amp, 0, baseY);
+        grad.addColorStop(0, fillTop);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
         ctx.fill();
 
-        for (let j = i + 1; j < parts.length; j++) {
-          const q = parts[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < 128) {
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 14) {
+          const z = (x - mu) / sigma;
+          const y = baseY - Math.exp(-0.5 * z * z) * amp;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      };
+
+      drawBell(mu0, s0, 'rgba(88,201,167,0.22)', 'rgba(88,201,167,0.065)');
+      drawBell(mu1, s1, 'rgba(255,107,133,0.22)', 'rgba(255,107,133,0.065)');
+
+      // Vertical Bayes Decision Boundary at curve intersection
+      const bx = (mu0 + mu1) * 0.5;
+      ctx.save();
+      ctx.setLineDash([5, 7]);
+      ctx.beginPath();
+      ctx.moveTo(bx, baseY - amp * 0.92);
+      ctx.lineTo(bx, baseY + 8);
+      ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.22)`;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Layer 2: Subtle rotating DNA double-helix on right periphery
+    function drawDnaHelix(t) {
+      const cx = w * 0.945;
+      const top = h * 0.14;
+      const span = h * 0.64;
+      const steps = 26;
+      const amp = 24;
+      const speed = t * 0.0011;
+
+      for (let i = 0; i <= steps; i++) {
+        const f = i / steps;
+        const y = top + f * span;
+        const a = f * Math.PI * 3.6 + speed;
+        const x1 = cx + Math.sin(a) * amp;
+        const x2 = cx - Math.sin(a) * amp;
+        const depth = (Math.cos(a) + 1) * 0.5;
+
+        // Base-pair rung
+        ctx.beginPath();
+        ctx.moveTo(x1, y);
+        ctx.lineTo(x2, y);
+        ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(0.05 + depth * 0.09).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Strand nodes (emerald + rose oncology pair)
+        ctx.beginPath();
+        ctx.arc(x1, y, 1.8 + depth * 1.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(88,201,167,${(0.14 + depth * 0.18).toFixed(3)})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(x2, y, 1.8 + (1 - depth) * 1.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,107,133,${(0.14 + (1 - depth) * 0.18).toFixed(3)})`;
+        ctx.fill();
+      }
+    }
+
+    // Layer 3: Digitized FNA Cellular Nuclei (Benign smooth vs Malignant concave-point irregular)
+    function drawCell(c, t) {
+      const alpha = 0.14 * c.depth;
+      const strokeA = 0.30 * c.depth;
+      ctx.save();
+      ctx.translate(c.x, c.y);
+
+      if (!c.malignant) {
+        // Benign nucleus: smooth uniform circle + centered nucleolus
+        ctx.beginPath();
+        ctx.arc(0, 0, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(88,201,167,${(alpha * 0.55).toFixed(3)})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(88,201,167,${strokeA.toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, c.r * 0.34, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(140,224,194,${(strokeA * 0.85).toFixed(3)})`;
+        ctx.fill();
+      } else {
+        // Malignant nucleus: irregular lobulated membrane with concave indentations (WDBC concave points)
+        const pts = 28;
+        ctx.beginPath();
+        for (let k = 0; k <= pts; k++) {
+          const ang = (k / pts) * Math.PI * 2;
+          const dent = 1 + 0.19 * Math.sin(c.lobes * ang + c.phase) + 0.11 * Math.cos((c.lobes + 2) * ang - c.phase * 1.3);
+          const rad = c.r * dent;
+          const px = Math.cos(ang) * rad;
+          const py = Math.sin(ang) * rad;
+          if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = `rgba(255,107,133,${(alpha * 0.62).toFixed(3)})`;
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255,107,133,${(strokeA * 1.05).toFixed(3)})`;
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+
+        // Off-center enlarged irregular nucleolus
+        ctx.beginPath();
+        ctx.arc(c.r * 0.14, -c.r * 0.08, c.r * 0.38, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,140,162,${(strokeA * 0.8).toFixed(3)})`;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Layer 4: Live Phosphor Oncology ECG Horizon Trace
+    function drawEcgSweep(t) {
+      const yBase = h - 54;
+      const headX = ((t * 0.13) % (w + 260)) - 130;
+      const trailLen = 360;
+
+      const ecgOffset = x => {
+        const m = ((x % 240) + 240) % 240;
+        if (m > 92 && m < 104) return -4 * Math.sin(((m - 92) / 12) * Math.PI);
+        if (m >= 112 && m < 118) return 5 * ((m - 112) / 6);
+        if (m >= 118 && m < 124) return 5 - 26 * ((m - 118) / 6);
+        if (m >= 124 && m < 130) return -21 + 31 * ((m - 124) / 6);
+        if (m >= 130 && m < 136) return 10 - 10 * ((m - 130) / 6);
+        if (m > 150 && m < 172) return -6 * Math.sin(((m - 150) / 22) * Math.PI);
+        return 0;
+      };
+
+      const startX = Math.max(0, headX - trailLen);
+      const endX = Math.min(w, headX);
+      if (endX <= startX) return;
+
+      const grad = ctx.createLinearGradient(startX, yBase, endX, yBase);
+      grad.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+      grad.addColorStop(0.7, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.22)`);
+      grad.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.62)`);
+
+      ctx.beginPath();
+      for (let x = startX; x <= endX; x += 3) {
+        const y = yBase + ecgOffset(x);
+        if (x === startX) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Glowing phosphor tip
+      if (headX >= 0 && headX <= w) {
+        const tipY = yBase + ecgOffset(headX);
+        ctx.beginPath();
+        ctx.arc(headX, tipY, 3, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.85)`;
+        ctx.fill();
+      }
+    }
+
+    // Layer 5: Whisper-quiet WDBC & Naive Bayes micro-telemetry formulas
+    function drawGlyphs(t) {
+      ctx.save();
+      ctx.font = '600 10.5px "JetBrains Mono", monospace';
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        g.x += g.vx;
+        g.y += g.vy;
+        if (g.y < -20) { g.y = h + 20; g.x = Math.random() * w; }
+        if (g.x < -80) g.x = w + 60;
+        if (g.x > w + 80) g.x = -60;
+        const pulse = 0.065 + 0.045 * Math.sin(t * 0.001 + g.phase);
+        ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${pulse.toFixed(3)})`;
+        ctx.fillText(g.text, g.x, g.y);
+      }
+      ctx.restore();
+    }
+
+    let raf = 0;
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+
+      drawGaussianDensities(t);
+      drawDnaHelix(t);
+      drawGlyphs(t);
+
+      // Update & link cells
+      const linkCol = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},`;
+      for (let i = 0; i < cells.length; i++) {
+        const c = cells[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.phase += c.rotSpeed;
+        if (c.x < -30) c.x = w + 30;
+        if (c.x > w + 30) c.x = -30;
+        if (c.y < -30) c.y = h + 30;
+        if (c.y > h + 30) c.y = -30;
+
+        const dxm = c.x - pointer.x, dym = c.y - pointer.y;
+        const dm = Math.hypot(dxm, dym);
+        if (dm < 140) {
+          c.x += (dxm / (dm || 1)) * 0.45;
+          c.y += (dym / (dm || 1)) * 0.45;
+        }
+
+        for (let j = i + 1; j < cells.length; j++) {
+          const q = cells[j];
+          const d = Math.hypot(c.x - q.x, c.y - q.y);
+          if (d < 165) {
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
+            ctx.moveTo(c.x, c.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = c + ((1 - d / 128) * 0.16).toFixed(3) + ')';
+            ctx.strokeStyle = linkCol + ((1 - d / 165) * 0.13).toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
+        drawCell(c, t);
       }
+
+      drawEcgSweep(t);
       raf = requestAnimationFrame(draw);
     }
 
-    let raf = 0;
-    function start() {
-      if (reduce.matches) return;
+    if (!reduce.matches) {
       resize();
-      cancelAnimationFrame(raf);
       raf = requestAnimationFrame(draw);
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', e => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+      }, { passive: true });
+    } else {
+      resize();
+      drawGaussianDensities(0);
     }
-    window.addEventListener('resize', () => { if (!reduce.matches) resize(); });
-    window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
-    start();
 
     return {
-      setAccent(hex) { try { rgb = hexToRgb(hex); } catch (e) {} }
+      setAccent(hex) {
+        try { rgb = hexToRgb(hex); } catch (e) { /* keep */ }
+      }
     };
   })();
 
-  /* --------------------------------------------------------------- init */
+  /* ------------------------------------------------------------------ INIT */
   buildOverview();
   const fromHash = /#(\d+)/.exec(location.hash);
   const startIndex = fromHash ? Math.max(0, Math.min(total - 1, Number(fromHash[1]) - 1)) : 0;

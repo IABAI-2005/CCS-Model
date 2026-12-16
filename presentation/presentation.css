@@ -21,25 +21,36 @@
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg2);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{
   background:
-    radial-gradient(1100px 700px at 78% -10%,rgba(56,224,165,.10),transparent 55%),
-    radial-gradient(900px 620px at 6% 108%,rgba(39,215,232,.10),transparent 55%),
-    linear-gradient(160deg,#06111e,#040a13 60%,#061523);
+    radial-gradient(1080px 680px at 80% -8%,rgba(88,201,167,.13),transparent 56%),
+    radial-gradient(860px 620px at 8% 106%,rgba(231,125,134,.10),transparent 54%),
+    radial-gradient(760px 540px at 52% 112%,rgba(174,152,238,.08),transparent 58%),
+    linear-gradient(160deg,#071014,#050a0d 55%,#07131a);
 }
 
-/* ---------- backdrop ---------- */
-#ambient{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+/* ---------- medical oncology + WDBC backdrop ---------- */
+#ambient{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.88}
 #grid{
-  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.46;
   background-image:
-    linear-gradient(rgba(126,190,230,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(126,190,230,.05) 1px,transparent 1px);
-  background-size:56px 56px;
-  mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 78%);
-  -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 78%);
+    linear-gradient(rgba(88,201,167,.065) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(88,201,167,.065) 1px,transparent 1px),
+    linear-gradient(rgba(126,190,230,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(126,190,230,.028) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  mask-image:radial-gradient(ellipse 84% 78% at 50% 48%,#000 0%,transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse 84% 78% at 50% 48%,#000 0%,transparent 82%);
 }
+#bioReticle{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+#bioReticle svg{width:100%;height:100%;display:block}
+.hud-ring-cw{transform-origin:50% 50%;animation:spin 140s linear infinite}
+.hud-ring-ccw{transform-origin:50% 50%;animation:spinRev 110s linear infinite}
+.ribbon-glow{animation:ribbonPulse 7s ease-in-out infinite}
+@keyframes ribbonPulse{0%,100%{opacity:.055}50%{opacity:.105}}
 #spotlight{
   position:fixed;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(560px circle at var(--mx) var(--my),rgba(56,224,165,.09),transparent 46%);
+  background:radial-gradient(560px circle at var(--mx) var(--my),rgba(88,201,167,.10),transparent 46%);
   mix-blend-mode:screen;
 }
 
@@ -731,7 +742,7 @@ kbd{
 }
 @media print{
   html,body{overflow:visible;background:#fff}
-  #ambient,#grid,#spotlight,#chrome,#progress,#footer,#overview,#notes,#help{display:none!important}
+  #ambient,#grid,#bioReticle,#spotlight,#chrome,#progress,#footer,#overview,#notes,#help{display:none!important}
   #stage{position:static;transform:none!important;width:auto;height:auto;perspective:none}
   .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;width:1600px;height:900px;page-break-after:always;break-after:page}
 }
