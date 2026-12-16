@@ -1,0 +1,6 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+cardioscope_interactive.html
+CCS_GUI_Prototype.html
+CCS_GUI_Preview.png

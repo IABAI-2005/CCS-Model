@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEGHA CCS | Breast Cancer Diagnostic Intelligence</title>
+<style>
+:root{
+  --bg:#080b0c;--panel:#121617;--panel2:#171d1e;--line:#293233;--muted:#849091;--text:#edf3ef;
+  --mint:#58c9a7;--mint2:#8ce0c2;--orange:#ed8954;--violet:#ae98ee;--blue:#669be7;--red:#e77d86;--yellow:#dfc36b;
+  --shadow:0 12px 30px #0005
+}
+*{box-sizing:border-box}
+body{margin:0;background:#050809;color:var(--text);font:13px/1.45 Inter,Segoe UI,Arial,sans-serif}
+.shell{min-height:100vh;padding:12px;background:linear-gradient(130deg,#46b9b7,#67d3ae 52%,#459d9e)}
+.app{min-height:calc(100vh - 24px);border:1px solid #2a3838;border-radius:28px;background:#080b0c;padding:11px;display:grid;grid-template-columns:204px minmax(0,1fr);gap:13px;box-shadow:var(--shadow)}
+aside{background:#101516;border:1px solid #202829;border-radius:22px;padding:17px 11px;display:flex;flex-direction:column;min-height:calc(100vh - 48px)}
+.brand{display:flex;align-items:center;gap:9px;padding:0 8px 20px}
+.brandmark{width:32px;height:32px;border-radius:10px;background:#e9f5ef;color:#10211d;display:grid;place-items:center;font-size:16px;font-weight:900;flex:none}
+.brand strong{font-size:12px;letter-spacing:1.4px;display:block}
+.brand small{display:block;color:#748181;font-size:7.5px;letter-spacing:1.0px;margin-top:2px}
+.navlabel{font-size:8px;letter-spacing:1.5px;color:#667374;text-transform:uppercase;padding:12px 9px 6px}
+.nav{border:0;background:transparent;color:#8b9898;width:100%;padding:10px 9px;border-radius:9px;display:flex;align-items:center;gap:10px;text-align:left;font:inherit;font-size:11px;cursor:pointer;margin:2px 0;transition:.18s}
+.nav:hover{background:#192222;color:#d9e7e0}
+.nav.active{background:#19372f;color:#79d9b6;position:relative}
+.nav.active:before{content:'';position:absolute;left:-12px;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--mint)}
+.nav .ico{width:15px;text-align:center;font-size:14px}
+.pill{margin-left:auto;background:#4c3429;color:#ffc49e;border-radius:12px;padding:2px 6px;font-size:8px}
+.pill.mint{background:#1b3b31;color:#8ce0c2}
+.profile{margin-top:auto;border-top:1px solid #293131;padding:14px 5px 2px;display:flex;align-items:center;gap:8px}
+.avatar{width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#58c9b4,#668fda);display:grid;place-items:center;font-size:9px;font-weight:800;color:#0b1715;flex:none}
+.profile b{display:block;font-size:10px}
+.profile small{color:#82908f;font-size:8px}
+main{min-width:0;padding:3px 3px 8px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:2px 3px 16px;flex-wrap:wrap}
+.greeting h1{font-size:17px;margin:0;font-weight:650}
+.greeting p{margin:3px 0 0;color:#788586;font-size:9.5px}
+.live{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:4px 9px;border:1px solid #28503e;background:#14271f;border-radius:20px;color:#7bdab1;font-size:8px;vertical-align:3px}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+.topactions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search{width:min(200px,22vw);background:#121819;border:1px solid #293233;border-radius:20px;padding:8px 12px;color:#aab5b1;outline:none;font-size:10px}
+.iconbtn,.btn{border:1px solid #303a3b;background:#171e1f;color:#dce7e1;border-radius:9px;padding:8px 11px;cursor:pointer;font:inherit;font-size:10px;transition:.18s}
+.iconbtn:hover,.btn:hover{border-color:#5eaa91;background:#1c2927}
+.btn.primary{background:#245b49;border-color:#347b62;color:#dffff1}
+.btn.primary:hover{background:#2c6e58}
+.btn.danger{background:#3c2225;border-color:#69373d;color:#ffb8bd}
+.btn.small{padding:6px 9px;font-size:9px}
+.btn.chip{padding:5px 8px;font-size:8.5px;border-radius:14px}
+.btn.chip.active{background:#1d483b;border-color:#4ab08f;color:#bdf5df}
+.page{display:none}.page.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 3px 13px;flex-wrap:wrap}
+.pagehead h2{font-size:17px;margin:0}
+.pagehead p{font-size:9.5px;color:var(--muted);margin:4px 0 0}
+.grid{display:grid;gap:10px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:10px}
+.panel{background:linear-gradient(145deg,#161c1d,#111617);border:1px solid #293233;border-radius:18px;box-shadow:0 5px 18px #0003}
+.kpi{padding:13px 15px;min-height:98px;position:relative;overflow:hidden}
+.kpi:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}
+.kpitop{display:flex;justify-content:space-between;color:#9aa6a3;font-size:9px;align-items:center}
+.kpiicon{width:23px;height:23px;border-radius:8px;display:grid;place-items:center;color:var(--accent);background:color-mix(in srgb,var(--accent) 17%,transparent)}
+.kpivalue{font-size:24px;font-weight:700;margin:5px 0 1px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+.kpifoot{font-size:8px;color:var(--accent)}
+.two{grid-template-columns:1.08fr 1fr;margin-bottom:10px}
+.three{grid-template-columns:1fr 1fr 1fr}
+.four{grid-template-columns:repeat(4,1fr)}
+.chartpanel{padding:14px 15px;min-height:235px}
+.panelhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+.ptitle{font-size:10.5px;font-weight:700}
+.psub{font-size:8.5px;color:#7f8c8b;margin-top:3px}
+.select,input,select,textarea{background:#111819;color:#dce6e1;border:1px solid #303a3b;border-radius:8px;padding:7px 9px;font:inherit;font-size:10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#57b99a;box-shadow:0 0 0 2px #57b99a20}
+input[type=range]{padding:0;accent-color:var(--mint);cursor:pointer;border:0;background:transparent}
+.select{font-size:9px;padding:6px 9px}
+.barplot{height:160px;display:flex;align-items:flex-end;gap:12px;padding:5px 10px 0 30px;position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 37px,#252d2e 38px,#252d2e 39px);border-bottom:1px solid #30393a}
+.ylabel{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;color:#788584;font-size:8px}
+.bargrp{height:100%;flex:1;display:flex;align-items:flex-end;gap:3px;position:relative}
+.bar{width:50%;border-radius:5px 5px 0 0;min-width:8px;transition:height .25s ease;position:relative}
+.bar.base{background:repeating-linear-gradient(135deg,#666b6a 0,#666b6a 2px,#343b3b 2px,#343b3b 4px)}
+.bar.target{background:linear-gradient(180deg,var(--mint),#388c75)}
+.bar .bval{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:7.5px;color:#b8ccc4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.barlabel{position:absolute;bottom:-19px;left:-7px;right:-7px;text-align:center;color:#899492;font-size:8px}
+.legend{display:flex;justify-content:center;gap:16px;margin-top:25px;color:#929e9b;font-size:8.5px;flex-wrap:wrap}
+.legend i{display:inline-block;width:9px;height:7px;border-radius:2px;margin-right:5px}
+.donutrow{display:flex;align-items:center;gap:20px;padding:5px 5px 10px}
+.donut{width:120px;height:120px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative}
+.donut:after{content:'';position:absolute;inset:17px;border-radius:50%;background:#141a1b}
+.donutcenter{z-index:1;text-align:center}
+.donutcenter b{display:block;font-size:19px}
+.donutcenter small{font-size:8px;color:#899694}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1}
+.keyitem{font-size:9px;color:#aeb9b5;white-space:nowrap}
+.keyitem i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px}
+.insight{padding:10px 11px;background:#1a2020;border:1px solid #2a3333;border-radius:10px;color:#94a19d;font-size:8.5px;line-height:1.6}
+.insight.good{background:#12241e;border-color:#264c3e;color:#a7d9c6}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{text-align:left;color:#81908d;font-size:8px;letter-spacing:.7px;padding:9px 8px;border-bottom:1px solid #2b3434;white-space:nowrap}
+td{padding:10px 8px;border-bottom:1px solid #252e2f;color:#d4dfd9;font-size:9.5px;font-variant-numeric:tabular-nums}
+tr:hover td{background:#192020}
+tr.highlight td{background:#142822}
+.muted{color:#82908d}
+.status{border-radius:12px;padding:3px 8px;font-size:8px;display:inline-block;white-space:nowrap;font-weight:600}
+.status.high{background:#48282b;color:#f08e94}
+.status.medium{background:#44391e;color:#e4c875}
+.status.low{background:#1c3b31;color:#7ed9b3}
+.status.info{background:#1b2d42;color:#8ebef2}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.toolbar input{min-width:170px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.field label{display:block;color:#9eaaa6;font-size:8.5px;margin:0 0 4px}
+.field input,.field select{width:100%}
+.formpanel{padding:16px}
+.resultbox{padding:15px;border:1px solid #2e4b40;border-radius:14px;background:#111d1a}
+.resultscore{font-size:32px;font-weight:750;color:var(--mint);font-variant-numeric:tabular-nums;line-height:1.1}
+.metricgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.metric{padding:12px}
+.metric small{color:#8b9894;font-size:8px}
+.metric b{display:block;font-size:19px;margin-top:3px;font-variant-numeric:tabular-nums}
+.confusion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:440px}
+.cmcell{padding:15px 10px;border-radius:11px;text-align:center;background:#1a2723;border:1px solid #31483d}
+.cmcell.bad{background:#302022;border-color:#503237}
+.cmcell b{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+.cmcell small{color:#a4b0aa;font-size:8.5px}
+.minicm{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.minicm div{padding:7px 4px;border-radius:7px;text-align:center;background:#192622;border:1px solid #2d4239;font-size:8px}
+.minicm div.bad{background:#2d1e20;border-color:#4d3034}
+.minicm b{display:block;font-size:14px;margin-top:2px}
+.progress{height:5px;background:#2a3333;border-radius:8px;overflow:hidden;margin-top:7px}
+.progress span{height:100%;display:block;background:var(--mint);transition:width .25s ease}
+.empty{padding:26px;text-align:center;color:#83908d;font-size:10px}
+.notice{padding:10px 12px;border-radius:10px;background:#1b2622;border:1px solid #2e4a40;color:#b2d9ca;font-size:8.5px;line-height:1.6}
+.notice.warn{background:#272317;border-color:#544729;color:#e6d39b}
+.railwrap{position:relative;margin:14px 0 8px}
+.rail{height:11px;border-radius:10px;background:linear-gradient(90deg,#245e4a 0%,#3c7b5c 32%,#b58932 52%,#9e3a42 100%);position:relative}
+.rail-dot{position:absolute;top:50%;width:15px;height:15px;border-radius:50%;background:#edf3ef;border:3px solid #101516;box-shadow:0 0 10px #000a;transform:translate(-50%,-50%);transition:left .25s ease;z-index:3}
+.rail-thr{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--yellow);z-index:2;transition:left .25s ease}
+.rail-thr:after{content:attr(data-label);position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:7.5px;color:var(--yellow);white-space:nowrap;font-weight:700}
+.rail-ticks{display:flex;justify-content:space-between;font-size:7.5px;color:#7e8c89;margin-top:5px}
+.consensus{display:grid;gap:6px;margin-top:10px}
+.cons-row{display:grid;grid-template-columns:152px 1fr 48px;align-items:center;gap:8px;font-size:8.5px}
+.cons-bar{height:7px;background:#222c2c;border-radius:6px;overflow:hidden}
+.cons-bar i{display:block;height:100%;border-radius:6px;transition:width .25s ease}
+.wf{display:grid;gap:5px;margin-top:8px}
+.wf-row{display:grid;grid-template-columns:140px 1fr 48px;align-items:center;gap:8px;font-size:8.5px}
+.wf-track{height:11px;background:#182021;border-radius:4px;position:relative;overflow:hidden}
+.wf-mid{position:absolute;left:50%;top:0;bottom:0;width:1px;background:#445252}
+.wf-fill{position:absolute;top:1px;bottom:1px;border-radius:3px}
+.wf-fill.pos{background:var(--red);left:50%}
+.wf-fill.neg{background:var(--mint);right:50%}
+.hbar-list{display:grid;gap:6px}
+.hbar-row{display:grid;grid-template-columns:168px 1fr 44px;align-items:center;gap:8px;font-size:8.5px}
+.hbar-track{height:10px;background:#1a2223;border-radius:5px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:5px;background:var(--mint)}
+.svgbox{width:100%;height:220px;display:block}
+.ftabs{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap}
+.fgrid-scroll{max-height:335px;overflow-y:auto;padding-right:4px}
+.modalback{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:20px;z-index:10}
+.modalback.show{display:grid}
+.modal{width:min(620px,100%);background:#111819;border:1px solid #344040;border-radius:18px;padding:18px;box-shadow:0 25px 70px #000b}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modalhead h3{margin:0;font-size:15px}
+.toast{position:fixed;right:24px;bottom:24px;padding:11px 15px;border-radius:10px;background:#1b382e;border:1px solid #39785f;color:#bff2d9;font-size:10px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:none}
+.footer{text-align:center;color:#596665;font-size:8px;padding:14px 0 2px;letter-spacing:.5px}
+.presetbar{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:1050px){.metricgrid{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:950px){.app{grid-template-columns:155px 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}}
+@media(max-width:650px){.shell{padding:0}.app{border:0;border-radius:0;padding:8px;grid-template-columns:1fr}.app aside{min-height:auto;padding:9px;border-radius:14px}.navlabel,.profile{display:none}aside nav{display:flex;overflow:auto;gap:4px}aside .nav{width:auto;white-space:nowrap;padding:8px;font-size:9px}.nav .ico{display:none}.nav.active:before{display:none}.metricgrid{grid-template-columns:repeat(2,1fr)}.four{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell"><div class="app">
+  <aside>
+    <div class="brand">
+      <div class="brandmark">W</div>
+      <div>
+        <strong>WEGHA CCS</strong>
+        <small>BREAST CANCER DIAGNOSTICS</small>
+      </div>
+    </div>
+    <div class="navlabel">Workspace</div>
+    <nav>
+      <button class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+      <button class="nav" data-page="patients"><span class="ico">♙</span>Biopsy Cases <span class="pill" id="patientCount">6</span></button>
+      <button class="nav" data-page="assessment"><span class="ico">✦</span>ML Assessment</button>
+      <button class="nav" data-page="evaluation"><span class="ico">◉</span>Model Evaluation</button>
+      <button class="nav" data-page="insights"><span class="ico">⌁</span>Notebook Results <span class="pill mint">10×5 CV</span></button>
+      <button class="nav" data-page="reports"><span class="ico">▤</span>Reports</button>
+    </nav>
+    <div class="navlabel">System</div>
+    <nav>
+      <button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button>
+    </nav>
+    <div class="profile">
+      <div class="avatar">WC</div>
+      <div>
+        <b id="sidebarWorkspace">WEGHA CCS</b>
+        <small>Wisconsin N=569 · 30 Feats</small>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="greeting">
+        <h1 id="greeting">WEGHA CCS · Breast Cancer Intelligence <span style="color:#e5c66e">✦</span><span class="live"><i></i> LIVE NOTEBOOK MODELS</span></h1>
+        <p>Connected to <b>BreastCancer_NaiveBayes.ipynb</b> · Wisconsin Diagnostic (569 Cases · 30 Features · 212 Malignant / 357 Benign) &nbsp;/&nbsp; <span id="today"></span></p>
+      </div>
+      <div class="topactions">
+        <select class="select" id="globalModelSelect" title="Active Model from BreastCancer_NaiveBayes.ipynb">
+          <option value="nb_power">★ NB + Power (Platt · PR-AUC 0.981)</option>
+          <option value="logistic_reg">Logistic Regression (F1 97.3% · PR-AUC 0.994)</option>
+          <option value="svm_rbf">SVM RBF Kernel (F1 96.9% · PR-AUC 0.994)</option>
+          <option value="nb_raw">Gaussian NB Raw (Baseline · PR-AUC 0.980)</option>
+        </select>
+        <input class="search" id="globalSearch" placeholder="⌕  Search cases...">
+        <button class="iconbtn" id="exportTop" title="Export cases CSV">⇩</button>
+      </div>
+    </header>
+
+    <!-- ===================== PAGE 1: DASHBOARD ===================== -->
+    <section class="page active" id="page-dashboard">
+      <div class="grid kpis">
+        <div class="panel kpi" style="--accent:var(--mint)">
+          <div class="kpitop">PR-AUC / ROC-AUC (10×5 CV) <span class="kpiicon">★</span></div>
+          <div class="kpivalue" id="kPrAuc">98.1%</div>
+          <div class="kpifoot" id="kPrAucFoot">● ROC-AUC 98.6% · NB + Power</div>
+        </div>
+        <div class="panel kpi" style="--accent:var(--yellow)">
+          <div class="kpitop">Precision (Malignant) <span class="kpiicon">◎</span></div>
+          <div class="kpivalue" id="kPrecision">94.1%</div>
+          <div class="kpifoot" id="kPrecFoot">● Threshold t = 0.500 (FP=12)</div>
+        </div>
+        <div class="panel kpi" style="--accent:var(--violet)">
+          <div class="kpitop">Recall / Sensitivity <span class="kpiicon">✳</span></div>
+          <div class="kpivalue" id="kRecall">90.6%</div>
+          <div class="kpifoot" id="kRecFoot">● 192 / 212 malignant detected (FN=20)</div>
+        </div>
+        <div class="panel kpi" style="--accent:var(--orange)">
+          <div class="kpitop">F1-Score &amp; Brier Calibrated <span class="kpiicon">◉</span></div>
+          <div class="kpivalue" id="kF1">92.3%</div>
+          <div class="kpifoot" id="kBrierFoot">● Brier 0.0411 (vs 0.0493 raw / 0.0632 NB)</div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel chartpanel">
+          <div class="panelhead">
+            <div>
+              <div class="ptitle">Active Model vs Raw Gaussian NB Baseline</div>
+              <div class="psub">Exact out-of-fold metrics from BreastCancer_NaiveBayes.ipynb (N=569)</div>
+            </div>
+            <button class="btn small" data-goto="evaluation">Tune threshold ↗</button>
+          </div>
+          <div class="barplot" id="metricBars"></div>
+          <div class="legend">
+            <span><i style="background:var(--mint)"></i><b id="legActiveName">NB + Power (t=0.50)</b></span>
+            <span><i style="background:#59605f"></i>Raw Gaussian NB (t=0.50)</span>
+          </div>
+        </div>
+
+        <div class="panel chartpanel">
+          <div class="panelhead">
+            <div>
+              <div class="ptitle">Wisconsin Cohort &amp; Normality Check</div>
+              <div class="psub">569 Fine-Needle Aspirate biopsies · 0 missing · 0 duplicates</div>
+            </div>
+            <button class="btn small" data-goto="insights">All CV tables ↗</button>
+          </div>
+          <div class="donutrow">
+            <div class="donut" id="cohortDonut"><div class="donutcenter"><b>569</b><small>biopsies</small></div></div>
+            <div class="key">
+              <div class="keyitem"><i style="background:var(--red)"></i>Malignant (1) <b>212 (37.3%)</b></div>
+              <div class="keyitem"><i style="background:var(--mint)"></i>Benign (0) <b>357 (62.7%)</b></div>
+              <div class="keyitem"><i style="background:var(--blue)"></i>Features <b>30 numeric</b></div>
+              <div class="keyitem"><i style="background:var(--yellow)"></i>Active t <b id="dashThrLegend">50%</b></div>
+            </div>
+          </div>
+          <div class="insight good">
+            ✓ <b>PowerTransformer (Yeo-Johnson)</b> cut average departure from Gaussian normality (RMSD) in half: <b>0.0478 → 0.0229</b> (Cell 10), boosting Naive Bayes F1 from <b>90.8% → 93.1%</b> and lowering calibrated Brier from <b>0.0632 → 0.0411</b>.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel chartpanel">
+          <div class="panelhead">
+            <div>
+              <div class="ptitle">4-Model Comparison (10 Seeds × 5-Fold CV · Cell 26)</div>
+              <div class="psub">Identical stratified folds at threshold 0.5</div>
+            </div>
+            <button class="btn small" data-goto="insights">Nested rules ↗</button>
+          </div>
+          <div class="tablewrap">
+            <table style="min-width:420px">
+              <thead><tr><th>MODEL</th><th>PRECISION</th><th>RECALL</th><th>F1</th><th>PR-AUC</th><th>BRIER (CAL)</th></tr></thead>
+              <tbody id="dashModelTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel chartpanel">
+          <div class="panelhead">
+            <div>
+              <div class="ptitle">Recent Biopsy Cases (Live ML Scored)</div>
+              <div class="psub">Includes Cell 28's exact borderline Case #385</div>
+            </div>
+            <button class="btn small primary" data-goto="assessment">＋ Live ML assessment</button>
+          </div>
+          <div class="tablewrap">
+            <table style="min-width:420px">
+              <thead><tr><th>CASE</th><th>TRUE</th><th>NB+POW</th><th>LOGREG</th><th>ACTION</th></tr></thead>
+              <tbody id="recentRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="footer">WEGHA CCS · BREAST CANCER DIAGNOSTICS · POWERED BY BREASTCANCER_NAIVEBAYES.IPYNB (WISCONSIN N=569)</div>
+    </section>
+
+    <!-- ===================== PAGE 2: BIOPSY CASES ===================== -->
+    <section class="page" id="page-patients">
+      <div class="pagehead">
+        <div>
+          <h2>Biopsy Cases Registry</h2>
+          <p>Wisconsin FNA cases scored live with NB + Power (Platt Calibrated) and Logistic Regression.</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" data-goto="assessment">✦ Assess new biopsy</button>
+          <button class="btn primary" id="addPatient">＋ Quick add case</button>
+        </div>
+      </div>
+      <div class="panel chartpanel">
+        <div class="toolbar" style="margin-bottom:13px">
+          <input id="patientSearch" placeholder="Search by case name or ID...">
+          <select id="riskFilter">
+            <option value="all">All screening flags</option>
+            <option>Malignant</option>
+            <option>Borderline</option>
+            <option>Benign</option>
+          </select>
+          <button class="btn" id="exportPatients">Export CSV ↓</button>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>CASE</th><th>ID</th><th>WORST CONCAVE PTS</th><th>WORST PERIMETER</th><th>NB+POW (CAL)</th><th>LOGREG</th><th>SCREEN FLAG</th><th>ACTIONS</th></tr></thead>
+            <tbody id="patientRows"></tbody>
+          </table>
+        </div>
+        <div id="patientEmpty" class="empty" hidden>No matching biopsy cases.</div>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 3: LIVE ML ASSESSMENT ===================== -->
+    <section class="page" id="page-assessment">
+      <div class="pagehead">
+        <div>
+          <h2>Live ML Biopsy Assessment (30 Cell-Nucleus Features)</h2>
+          <p>Bit-exact browser inference matching BreastCancer_NaiveBayes.ipynb (Yeo-Johnson PowerTransformer + Gaussian NB + Platt + Logistic Regression).</p>
+        </div>
+        <span class="status low" id="assessModelBadge">LIVE ML · NB + POWER (PLATT CALIBRATED)</span>
+      </div>
+
+      <div class="grid two">
+        <div class="panel formpanel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+            <span class="ptitle">FNA Biopsy Measurements</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" class="btn chip" id="presetMal">Malignant #000</button>
+              <button type="button" class="btn chip active" id="preset385">★ Borderline #385 (Cell 28)</button>
+              <button type="button" class="btn chip" id="presetBen">Benign #019</button>
+            </div>
+          </div>
+
+          <form id="assessmentForm">
+            <div class="formgrid" style="margin-bottom:10px">
+              <div class="field"><label>Case Name / Label</label><input id="aName" required value="Case #385 (Borderline · Cell 28)"></div>
+              <div class="field"><label>Case ID</label><input id="aId" value="WC-5385" placeholder="Auto-generated if empty"></div>
+            </div>
+
+            <div class="ftabs" id="featTabs">
+              <button type="button" class="btn chip active" data-ftab="top">Top 10 Features (Cohen's d)</button>
+              <button type="button" class="btn chip" data-ftab="mean">Mean (10)</button>
+              <button type="button" class="btn chip" data-ftab="error">Error (10)</button>
+              <button type="button" class="btn chip" data-ftab="worst">Worst (10)</button>
+            </div>
+
+            <div class="fgrid-scroll">
+              <div class="formgrid" id="featureInputsGrid"></div>
+            </div>
+
+            <div style="margin-top:12px;padding:10px 11px;border-radius:10px;background:#101718;border:1px solid #263132">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:5px">
+                <span style="font-size:9px;color:#9eb0aa">Bayes Decision Threshold <b id="assessThrLabel" style="color:var(--yellow)">t = 0.500 (r=1)</b></span>
+                <div style="display:flex;gap:4px">
+                  <button type="button" class="btn chip active" data-athr="0.500">r=1 (0.50)</button>
+                  <button type="button" class="btn chip" data-athr="0.250">r=3 (0.25)</button>
+                  <button type="button" class="btn chip" data-athr="0.167">r=5 (0.167)</button>
+                  <button type="button" class="btn chip" data-athr="0.091">r=10 (0.091)</button>
+                </div>
+              </div>
+              <input id="assessThrSlider" type="range" min="0.05" max="0.90" step="0.005" value="0.500" style="width:100%">
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <button class="btn primary" type="submit">Run ML Prediction &amp; Save</button>
+              <button class="btn" type="button" id="previewBtn">Predict live</button>
+              <button class="btn" type="button" id="resetMedians">Fill dataset medians</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel formpanel">
+          <div class="panelhead" style="margin-bottom:10px">
+            <div>
+              <div class="ptitle">Diagnostic Probability &amp; Evidence Balance (Cell 28)</div>
+              <div class="psub">Platt-calibrated P(Malignant) + Top-10 Log-Odds Feature Contributions</div>
+            </div>
+          </div>
+          <div id="assessmentResult" class="empty">Click a case preset or Run ML Prediction.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 4: MODEL EVALUATION ===================== -->
+    <section class="page" id="page-evaluation">
+      <div class="pagehead">
+        <div>
+          <h2>Model Evaluation, Curves &amp; Cost Lab</h2>
+          <p>Exact 569-case Out-Of-Fold predictions from BreastCancer_NaiveBayes.ipynb (Cells 18–24).</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select class="select" id="evalModelSelect">
+            <option value="nb_power">NB + Power (Platt · PR-AUC 0.9810)</option>
+            <option value="logistic_reg">Logistic Regression (PR-AUC 0.9940)</option>
+            <option value="svm_rbf">SVM RBF Kernel (PR-AUC 0.9936)</option>
+            <option value="nb_raw">Gaussian NB Raw (PR-AUC 0.9802)</option>
+          </select>
+          <button class="btn" id="syncOofBtn">Sync from OOF</button>
+        </div>
+      </div>
+
+      <!-- Threshold & Cost Ratio Control -->
+      <div class="panel formpanel" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <div class="ptitle">Bayes Cost-Sensitive Threshold Control: t = 1 / (1 + r)</div>
+            <div class="psub">Matches Cell 24 exactly (r = cost of False Negative vs False Positive)</div>
+          </div>
+          <div class="presetbar" id="thrPresets">
+            <button class="btn chip" data-preset="best_f1">★ Max F1</button>
+            <button class="btn chip active" data-preset="r1">r=1 (t=0.500)</button>
+            <button class="btn chip" data-preset="r3">r=3 (t=0.250)</button>
+            <button class="btn chip" data-preset="r5">r=5 (t=0.167)</button>
+            <button class="btn chip" data-preset="r10">r=10 (t=0.091)</button>
+            <button class="btn chip" data-preset="rec95">Recall ≥ 95%</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 165px;gap:14px;align-items:center">
+          <div>
+            <input id="evalThrSlider" type="range" min="0.02" max="0.95" step="0.005" value="0.500" style="width:100%">
+            <div style="display:flex;justify-content:space-between;font-size:8px;color:#7f8c8b;margin-top:2px">
+              <span>0.02 (Max Recall)</span><span>0.091 (r=10)</span><span>0.167 (r=5)</span><span>0.250 (r=3)</span><span>0.500 (r=1)</span><span>0.95 (Max Prec)</span>
+            </div>
+          </div>
+          <div style="background:#101718;border:1px solid #2b3838;border-radius:10px;padding:8px 11px;text-align:center">
+            <div style="font-size:8px;color:#889794">ACTIVE THRESHOLD</div>
+            <div style="font-size:18px;font-weight:750;color:var(--mint)" id="evalThrDisplay">0.500</div>
+            <div style="font-size:8px;color:var(--yellow)" id="evalCostRDisplay">Implied r = 1.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="panel formpanel">
+          <div class="ptitle" style="margin-bottom:4px">Confusion Matrix (N = 569: 212 Malignant, 357 Benign)</div>
+          <div class="psub" style="margin-bottom:12px">Synced from notebook OOF predictions (also editable manually).</div>
+          <div class="formgrid" style="grid-template-columns:1fr 1fr">
+            <div class="field"><label>True Positive (Malignant Detected)</label><input id="tp" type="number" min="0" value="192"></div>
+            <div class="field"><label>False Positive (False Alarm)</label><input id="fp" type="number" min="0" value="12"></div>
+            <div class="field"><label>False Negative (Missed Malignant)</label><input id="fn" type="number" min="0" value="20"></div>
+            <div class="field"><label>True Negative (Benign Cleared)</label><input id="tn" type="number" min="0" value="345"></div>
+          </div>
+          <div class="confusion" style="margin-top:12px;max-width:100%">
+            <div class="cmcell"><small>True Positive (Malignant)</small><b id="cmTP">192</b></div>
+            <div class="cmcell bad"><small>False Positive</small><b id="cmFP">12</b></div>
+            <div class="cmcell bad"><small>False Negative (Missed)</small><b id="cmFN">20</b></div>
+            <div class="cmcell"><small>True Negative (Benign)</small><b id="cmTN">345</b></div>
+          </div>
+        </div>
+
+        <div class="panel formpanel">
+          <div class="panelhead" style="margin-bottom:6px">
+            <div>
+              <div class="ptitle">Precision–Recall Curve (Cell 22 · Live Threshold Marker)</div>
+              <div class="psub">Active Model vs Raw Gaussian NB Baseline</div>
+            </div>
+            <span class="status info" id="prAucBadge">PR-AUC 0.9810</span>
+          </div>
+          <svg id="prCurveSvg" class="svgbox" viewBox="0 0 460 225"></svg>
+          <div class="legend" style="margin-top:6px">
+            <span><i style="background:var(--mint)"></i>Active Model</span>
+            <span><i style="background:var(--red)"></i>Gaussian NB (Raw)</span>
+            <span><i style="background:var(--yellow)"></i>Current Threshold</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid metricgrid" style="margin-top:10px">
+        <div class="panel metric"><small>Precision</small><b id="mPrecision">94.1%</b><div class="progress"><span id="pPrecision"></span></div></div>
+        <div class="panel metric"><small>Recall / Sensitivity</small><b id="mRecall">90.6%</b><div class="progress"><span id="pRecall"></span></div></div>
+        <div class="panel metric"><small>F1-Score</small><b id="mF1">92.3%</b><div class="progress"><span id="pF1"></span></div></div>
+        <div class="panel metric"><small>F2-Score (Clinical)</small><b id="mF2">91.3%</b><div class="progress"><span id="pF2"></span></div></div>
+        <div class="panel metric"><small>Specificity</small><b id="mSpecificity">96.6%</b><div class="progress"><span id="pSpecificity"></span></div></div>
+        <div class="panel metric"><small>Accuracy</small><b id="mAccuracy">94.4%</b><div class="progress"><span id="pAccuracy"></span></div></div>
+        <div class="panel metric"><small>NPV</small><b id="mNPV">94.5%</b><div class="progress"><span id="pNPV"></span></div></div>
+        <div class="panel metric"><small>Balanced Accuracy</small><b id="mBalanced">93.6%</b><div class="progress"><span id="pBalanced"></span></div></div>
+        <div class="panel metric"><small>PR-AUC / ROC-AUC</small><b id="mAucs">0.981 / 0.986</b><div class="psub">10-Seed Mean</div></div>
+        <div class="panel metric"><small>Brier (Cal / Raw)</small><b id="mBrier" style="color:var(--mint)">0.0411</b><div class="psub" id="mBrierRaw">Raw: 0.0493</div></div>
+      </div>
+
+      <div class="grid two" style="margin-top:10px">
+        <div class="panel formpanel">
+          <div class="panelhead" style="margin-bottom:6px">
+            <div>
+              <div class="ptitle">Calibration Diagram (Cell 22 · Platt Scaling)</div>
+              <div class="psub">Calibrated vs Raw uncalibrated probabilities</div>
+            </div>
+            <span class="status low" id="calBrierBadge">Brier 0.0411</span>
+          </div>
+          <svg id="calCurveSvg" class="svgbox" viewBox="0 0 460 225"></svg>
+          <div class="legend" style="margin-top:6px">
+            <span><i style="background:#7a8887"></i>Perfect Diagonal</span>
+            <span><i style="background:var(--mint)"></i>Calibrated (Platt)</span>
+            <span><i style="background:var(--orange)"></i>Raw Uncalibrated</span>
+          </div>
+        </div>
+
+        <div class="panel formpanel">
+          <div class="panelhead" style="margin-bottom:8px">
+            <div>
+              <div class="ptitle">Cost-Sensitive Decision Table (Cell 24 · r = 1, 3, 5, 10)</div>
+              <div class="psub">Active Model vs Raw NB on calibrated threshold t = 1/(1+r)</div>
+            </div>
+          </div>
+          <div class="tablewrap">
+            <table style="min-width:410px">
+              <thead><tr><th>r</th><th>t</th><th>FN</th><th>FP</th><th>PRECISION</th><th>RECALL</th><th>COST (FP+r·FN)</th></tr></thead>
+              <tbody id="costTableRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exact Cell 20: 4 Nested-CV Rule Confusion Matrices (Seed 0, NB + power) -->
+      <div class="panel formpanel" style="margin-top:10px">
+        <div class="panelhead" style="margin-bottom:8px">
+          <div>
+            <div class="ptitle">Cell 20 · Confusion Matrices Across All 4 Threshold Rules (NB + Power, Seed 0)</div>
+            <div class="psub">Threshold picked strictly inside inner training CV (zero leakage)</div>
+          </div>
+        </div>
+        <div class="grid four" id="ruleCmsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 5: NOTEBOOK RESULTS & INSIGHTS ===================== -->
+    <section class="page" id="page-insights">
+      <div class="pagehead">
+        <div>
+          <h2>Notebook Results &amp; Feature Analysis</h2>
+          <p>Exact 10-seed × 5-fold Nested CV tables, 4-model benchmark, and Cohen's d effect sizes from BreastCancer_NaiveBayes.ipynb.</p>
+        </div>
+        <button class="btn primary" id="addExperiment">＋ Log custom experiment</button>
+      </div>
+
+      <div class="grid two">
+        <div class="panel formpanel">
+          <div class="ptitle">Cell 16 · Nested CV Results Across 4 Threshold Rules (10 Seeds Mean ± Std)</div>
+          <div class="psub" style="margin:3px 0 11px">Inner CV selects log-odds threshold on training folds only</div>
+          <div class="tablewrap">
+            <table style="min-width:420px">
+              <thead><tr><th>MODEL</th><th>RULE</th><th>PRECISION</th><th>RECALL</th><th>F1-SCORE</th></tr></thead>
+              <tbody id="nestedRulesRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel formpanel">
+          <div class="ptitle">Cell 8 · Top 12 Discriminative Features (Cohen's d Effect Size)</div>
+          <div class="psub" style="margin:3px 0 11px">Separation power between Malignant (212) and Benign (357) biopsies</div>
+          <div class="hbar-list" id="cohenBars"></div>
+        </div>
+      </div>
+
+      <div class="panel formpanel" style="margin-bottom:10px">
+        <div class="ptitle">Cells 18 &amp; 26 · Full 4-Model Comparison (10 Seeds × 5-Fold Stratified CV)</div>
+        <div class="psub" style="margin:3px 0 11px">Same 50 folds across all models at default threshold 0.5</div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>#</th><th>MODEL</th><th>FAMILY</th><th>PRECISION</th><th>RECALL</th><th>F1-SCORE</th><th>ROC-AUC</th><th>PR-AUC</th><th>BRIER RAW</th><th>BRIER CAL</th></tr></thead>
+            <tbody id="fullCompareRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel formpanel">
+        <div class="ptitle">Custom Experiment Log</div>
+        <div class="psub" style="margin:3px 0 10px">Snapshot any threshold or model configuration locally in this browser.</div>
+        <div class="tablewrap">
+          <table style="min-width:400px">
+            <thead><tr><th>EXPERIMENT</th><th>MODEL</th><th>PRECISION</th><th>RECALL</th><th>F1</th><th>NOTES</th></tr></thead>
+            <tbody id="experimentRows"></tbody>
+          </table>
+        </div>
+        <div id="experimentEmpty" class="empty">No custom experiments logged yet.</div>
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 6: REPORTS ===================== -->
+    <section class="page" id="page-reports">
+      <div class="pagehead">
+        <div>
+          <h2>Reports &amp; Data Exports</h2>
+          <p>Export real BreastCancer_NaiveBayes.ipynb tables, active evaluation metrics, and biopsy cases.</p>
+        </div>
+      </div>
+      <div class="grid three">
+        <div class="panel formpanel">
+          <div class="kpiicon" style="--accent:var(--mint)">★</div>
+          <h3 style="font-size:12px">Notebook CV Results CSV</h3>
+          <p class="psub" style="line-height:1.7">Exports Cell 16 (Nested CV rules), Cell 18 (AUC/Brier), and Cell 26 (4-Model comparison).</p>
+          <button class="btn primary" id="downloadBenchmark">Download CSV ↓</button>
+        </div>
+        <div class="panel formpanel">
+          <div class="kpiicon" style="--accent:var(--blue)">▤</div>
+          <h3 style="font-size:12px">Active Evaluation &amp; Cost CSV</h3>
+          <p class="psub" style="line-height:1.7">Confusion matrix, all 10 metrics at the active threshold, and cost table (r=1,3,5,10).</p>
+          <button class="btn primary" id="downloadMetrics">Download CSV ↓</button>
+        </div>
+        <div class="panel formpanel">
+          <div class="kpiicon" style="--accent:var(--orange)">♙</div>
+          <h3 style="font-size:12px">Biopsy Cases CSV</h3>
+          <p class="psub" style="line-height:1.7">All saved biopsy records with calibrated NB+Power &amp; Logistic Regression probabilities.</p>
+          <button class="btn primary" id="downloadRegistry">Download CSV ↓</button>
+        </div>
+      </div>
+      <div class="panel formpanel" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <div class="ptitle">Printable Executive Summary (WEGHA CCS Report)</div>
+          <div class="psub">Clean printable PDF summary with active metrics, 4-model comparison, Nested CV rules, and biopsy registry.</div>
+        </div>
+        <button class="btn primary" id="printReport">Print / Save PDF ↗</button>
+      </div>
+      <div class="notice warn" style="margin-top:12px">
+        Research Prototype Disclaimer: WEGHA CCS executes exact trained models from BreastCancer_NaiveBayes.ipynb on the Wisconsin Diagnostic dataset (N=569). Not cleared for clinical diagnosis.
+      </div>
+    </section>
+
+    <!-- ===================== PAGE 7: SETTINGS ===================== -->
+    <section class="page" id="page-settings">
+      <div class="pagehead">
+        <div>
+          <h2>WEGHA CCS Settings</h2>
+          <p>Configure default diagnostic model, threshold, and local browser storage.</p>
+        </div>
+      </div>
+      <div class="panel formpanel" style="max-width:680px">
+        <div class="formgrid">
+          <div class="field"><label>Project / Workspace Name</label><input id="workspaceName" value="WEGHA CCS"></div>
+          <div class="field"><label>Positive Class Label</label><input id="positiveLabel" value="Malignant"></div>
+          <div class="field">
+            <label>Default Model</label>
+            <select id="defaultModelSetting">
+              <option value="nb_power">NB + Power (Platt Calibrated)</option>
+              <option value="logistic_reg">Logistic Regression (F1 97.3%)</option>
+              <option value="svm_rbf">SVM RBF Kernel (F1 96.9%)</option>
+              <option value="nb_raw">Gaussian NB (Raw)</option>
+            </select>
+          </div>
+          <div class="field"><label>Default Threshold (t)</label><input id="defaultThrSetting" type="number" min="0.02" max="0.95" step="0.01" value="0.50"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn primary" id="saveSettings">Save settings</button>
+          <button class="btn" id="restoreSeed">Restore 6 Wisconsin sample cases</button>
+          <button class="btn danger" id="clearData">Clear local records</button>
+        </div>
+        <p class="psub" style="margin-top:13px">All inference runs 100% locally in your browser from exact weights exported from <code>BreastCancer_NaiveBayes.ipynb</code> (verified max error = 1.2e-13 vs Python).</p>
+      </div>
+    </section>
+  </main>
+</div></div>
+
+<!-- Quick Add/Edit Case Modal -->
+<div class="modalback" id="modal">
+  <div class="modal">
+    <div class="modalhead"><h3 id="modalTitle">Add biopsy case</h3><button class="iconbtn" id="closeModal">✕</button></div>
+    <form id="patientForm">
+      <div class="formgrid">
+        <div class="field"><label>Case Name</label><input id="pName" required></div>
+        <div class="field"><label>Case ID</label><input id="pId" placeholder="Auto-generated"></div>
+        <div class="field"><label>True / Reference Label</label><select id="pTrue"><option>Unknown</option><option>Malignant</option><option>Benign</option></select></div>
+        <div class="field"><label>Screening Flag</label><select id="pRisk"><option>Benign</option><option>Borderline</option><option>Malignant</option></select></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn primary" type="submit">Save case</button>
+        <button class="btn" type="button" id="cancelModal">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// =========================================================================
+// EMBEDDED EXACT DATA & TRAINED WEIGHTS FROM BreastCancer_NaiveBayes.ipynb
+// Dataset: Breast Cancer Wisconsin (Diagnostic) — N=569, 30 Features
+// Verified bit-exact against Python scikit-learn (max error = 1.21e-13)
+// =========================================================================
+const BUNDLE = {"dataset":{"name":"Breast Cancer Wisconsin (Diagnostic)","n_samples":569,"n_features":30,"n_malignant":212,"n_benign":357,"missing":0,"duplicates":0,"rmsd_raw":0.0478,"rmsd_power":0.0229},"cohen_d":[{"feature":"worst concave points","d":2.604},{"feature":"worst perimeter","d":2.372},{"feature":"mean concave points","d":2.325},{"feature":"worst radius","d":2.324},{"feature":"mean perimeter","d":2.123},{"feature":"mean radius","d":2.051},{"feature":"worst area","d":1.97},{"feature":"mean concavity","d":1.871},{"feature":"mean area","d":1.862},{"feature":"worst concavity","d":1.753},{"feature":"mean compactness","d":1.446},{"feature":"worst compactness","d":1.403}],"nested_rules":[{"model":"NB","rule":"threshold 0.5","prec_mean":0.9202,"prec_std":0.0054,"rec_mean":0.8967,"rec_std":0.0033,"f1_mean":0.9083,"f1_std":0.0033},{"model":"NB","rule":"best F1","prec_mean":0.8948,"prec_std":0.0173,"rec_mean":0.9203,"rec_std":0.02,"f1_mean":0.907,"f1_std":0.0037},{"model":"NB","rule":"recall >= 0.90","prec_mean":0.9202,"prec_std":0.0089,"rec_mean":0.8967,"rec_std":0.0061,"f1_mean":0.9083,"f1_std":0.005},{"model":"NB","rule":"recall >= 0.95","prec_mean":0.885,"prec_std":0.0059,"rec_mean":0.9509,"rec_std":0.0031,"f1_mean":0.9168,"f1_std":0.0033},{"model":"NB + power","rule":"threshold 0.5","prec_mean":0.9416,"prec_std":0.0013,"rec_mean":0.9208,"rec_std":0.0035,"f1_mean":0.9311,"f1_std":0.0018},{"model":"NB + power","rule":"best F1","prec_mean":0.9471,"prec_std":0.0058,"rec_mean":0.9028,"rec_std":0.0067,"f1_mean":0.9244,"f1_std":0.0037},{"model":"NB + power","rule":"recall >= 0.90","prec_mean":0.9602,"prec_std":0.0056,"rec_mean":0.8981,"rec_std":0.006,"f1_mean":0.9281,"f1_std":0.0047},{"model":"NB + power","rule":"recall >= 0.95","prec_mean":0.8642,"prec_std":0.0092,"rec_mean":0.9505,"rec_std":0.0048,"f1_mean":0.9052,"f1_std":0.0033}],"rule_cms_seed0":{"threshold 0.5":{"tp":196,"fp":12,"fn":16,"tn":345},"best F1":{"tp":192,"fp":10,"fn":20,"tn":347},"recall >= 0.90":{"tp":188,"fp":8,"fn":24,"tn":349},"recall >= 0.95":{"tp":202,"fp":34,"fn":10,"tn":323}},"model_comparison":[{"key":"logistic_reg","rank":1,"name":"Logistic Regression (StandardScaler)","family":"Linear","precision":0.9827,"recall":0.9627,"f1":0.9726,"roc_auc":0.9951,"pr_auc":0.994,"brier_raw":0.0192,"brier_cal":0.0192},{"key":"svm_rbf","rank":2,"name":"SVM (RBF Kernel + StandardScaler)","family":"Kernel","precision":0.9761,"recall":0.9618,"f1":0.9689,"roc_auc":0.9948,"pr_auc":0.9936,"brier_raw":0.0209,"brier_cal":0.0209},{"key":"nb_power","rank":3,"name":"Gaussian NB + PowerTransform (Platt)","family":"Bayesian","precision":0.9416,"recall":0.9208,"f1":0.9311,"roc_auc":0.9859,"pr_auc":0.981,"brier_raw":0.0493,"brier_cal":0.0411},{"key":"nb_raw","rank":4,"name":"Gaussian NB (Raw Baseline)","family":"Bayesian","precision":0.9202,"recall":0.8967,"f1":0.9083,"roc_auc":0.9867,"pr_auc":0.9802,"brier_raw":0.0632,"brier_cal":0.0447}],"y_true":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,1,0,0,0,0,0,1,1,0,1,1,0,0,0,0,1,0,1,1,0,0,0,0,1,0,1,1,0,1,0,1,1,0,0,0,1,1,0,1,1,1,0,0,0,1,0,0,1,1,0,0,0,1,1,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,1,1,1,0,1,1,0,0,0,1,1,0,1,0,1,1,0,1,1,0,0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,1,0,0,1,1,0,0,1,1,0,0,0,0,1,0,0,1,1,1,0,1,0,1,0,0,0,1,0,0,1,1,0,1,1,1,1,0,1,1,1,0,1,0,1,0,0,1,0,1,1,1,1,0,0,1,1,0,0,0,1,0,0,0,0,0,1,1,0,0,1,0,0,1,1,0,1,0,0,0,0,1,0,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,1,1,1,0,0,0,0,1,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,0,1,1,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,1,0,0,0,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0,1,0,0,1,0,1,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0],"oof":{"nb_power":{"label":"Gaussian NB + Power (Platt Calibrated)","probs":[0.99976,0.99132,0.99932,0.98712,0.99444,0.87464,0.98286,0.91897,0.96031,0.9735,0.27071,0.98313,0.99904,0.71224,0.96059,0.98842,0.75748,0.99864,0.9991,0.11136,0.01974,7e-05,0.99094,0.99795,0.99884,0.99938,0.98204,0.99095,0.99755,0.95691,0.99981,0.92506,0.9971,0.99945,0.98219,0.98772,0.82554,0.00062,0.04591,0.59664,0.01592,0.09232,0.99982,0.83137,0.23804,0.99896,0.0,0.81259,0.0168,0.05591,0.00058,0.0035,0.00079,0.99524,0.40623,0.00088,0.99843,0.97171,0.00029,0.0,0.00012,6e-05,0.99206,0.0003,0.88921,0.92169,0.00029,0.00065,0.07679,0.00185,0.99585,0.00031,0.99857,0.39961,0.00681,0.94268,0.03006,0.99888,0.99996,0.01733,0.00681,0.51378,0.99997,0.9984,0.00929,0.9927,0.71038,0.99631,0.07412,0.80707,0.07762,0.71177,0.02114,0.02427,0.98969,0.99822,0.0031,5e-05,0.00235,0.75829,0.49536,0.0,0.0003,0.00156,0.00047,0.93772,0.05607,0.00154,1.0,0.00334,0.00036,0.19815,0.89887,0.00257,0.00027,0.01286,0.00023,0.99128,0.99707,0.87867,0.00096,0.9929,0.99995,0.16825,0.0122,0.00305,0.1995,0.97631,0.8061,0.99807,0.00827,0.94155,0.93653,0.34064,0.97955,0.02158,0.00821,0.00069,0.97809,0.00262,0.0,0.93736,0.00314,0.03146,0.00012,0.01901,0.7235,0.5122,0.39862,0.00699,0.02658,0.0012,0.24819,5e-05,0.13089,0.00349,0.99596,0.40112,0.00042,1e-05,0.08295,0.98852,0.99953,0.02143,0.99931,0.00416,3e-05,0.9599,0.99948,0.03543,0.00239,0.30866,0.96739,0.00026,1e-05,0.0,0.04418,0.98852,3e-05,0.00038,0.99995,0.99993,0.88398,0.00216,0.29101,1e-05,0.76854,0.00482,0.00029,0.00081,0.98207,0.01463,0.0,0.81649,0.94552,0.00525,0.93541,0.91612,0.99429,0.83672,0.0539,0.96586,0.99989,0.99472,0.17455,0.48607,3e-05,0.83517,0.26662,0.06094,0.99853,0.00211,0.9998,0.94405,0.93935,0.72895,0.10449,0.00136,0.99879,0.9972,0.01311,0.12147,0.00032,0.9402,0.02264,0.26911,5e-05,0.36667,0.05902,0.90151,0.9942,4e-05,8e-05,0.99521,3e-05,0.0131,0.99991,0.98891,0.30626,0.98959,0.03143,3e-05,0.21537,0.04939,0.99586,0.00263,0.00134,0.36946,0.00068,0.00579,0.9999,0.00259,0.99962,0.93621,0.99646,0.68572,0.99956,0.99743,0.99945,0.98313,0.99476,0.33265,0.98815,0.0491,0.95894,0.99903,0.00896,0.03164,0.00653,0.02186,0.00011,0.00072,0.99977,5e-05,0.79363,0.02588,3e-05,0.77972,0.00191,0.03879,0.99893,0.00436,0.99648,0.97732,0.08171,8e-05,0.0973,0.00014,0.05224,0.00096,0.82286,0.39391,0.01921,0.00207,0.00051,0.00111,2e-05,0.00451,0.01028,0.0003,0.99955,0.0509,0.99963,3e-05,0.00259,0.00087,4e-05,0.0,0.00011,0.00013,0.00023,0.00413,0.01351,4e-05,0.0,5e-05,3e-05,0.98651,0.02063,0.00049,0.00971,0.97303,0.0254,0.99979,0.00238,0.00253,0.00346,5e-05,0.98627,0.93943,0.94702,0.18239,0.0002,4e-05,5e-05,0.99673,0.00331,0.99797,0.00013,0.99982,0.6679,0.00203,0.00191,0.99888,0.00727,0.00022,0.00048,0.16493,0.00052,0.00115,0.00027,0.99816,0.99999,0.95923,0.00047,0.07089,0.33337,0.00289,0.00023,0.00075,0.00012,0.00893,0.00545,0.40049,0.00175,0.9898,0.99938,0.017,0.99819,0.99994,0.99773,0.00962,0.99342,0.99645,0.00587,0.28264,0.02145,0.00153,0.01705,0.6234,0.03036,0.0008,0.00997,0.13444,0.00998,0.47239,0.01175,0.00098,0.01291,0.99613,3e-05,1e-05,0.996,0.99986,0.01067,0.00511,0.31655,0.03442,0.00026,0.00211,0.99945,0.00105,0.01673,0.00341,0.00033,0.00846,0.17418,0.03912,0.98938,0.01798,0.00073,0.0007,1e-05,0.6177,0.18444,0.00974,7e-05,0.99874,0.00198,0.0004,0.00924,0.90853,0.02177,0.29831,0.00045,1e-05,0.00899,0.00231,0.0,0.00073,0.98653,0.04348,0.99908,0.99772,0.0312,0.67657,0.01002,0.03508,0.00839,0.0018,0.0662,0.98064,0.00196,6e-05,0.9103,0.03918,0.99201,0.03745,0.18949,0.9985,0.02908,0.98717,0.0051,0.12547,0.00428,0.02213,0.02781,0.00562,0.00236,3e-05,0.99245,0.99999,0.01384,0.00072,0.01497,0.55997,0.34391,1e-05,0.99848,0.29912,0.00111,0.01092,0.11515,0.00013,0.00303,0.0201,0.37937,0.00095,0.00304,0.9896,0.00236,0.02594,0.03703,0.01349,0.34429,0.64204,0.03685,0.99875,0.02257,0.23166,0.00101,0.15032,0.99074,0.0001,0.00368,0.11731,0.26066,0.00498,0.99575,0.99922,0.43998,0.95841,0.02845,0.99968,0.01874,0.02052,0.01099,0.00362,0.16015,0.98607,0.00539,0.01142,0.94096,0.23278,0.46526,0.00512,0.98845,0.99511,0.24824,0.057,0.00147,0.99998,1e-05,0.20889,0.00038,1e-05,0.0782,0.00067,0.22382,0.00498,0.02979,0.01392,0.00674,0.99892,0.00132,0.99967,0.58297,0.07107,0.0,9e-05,0.00473,0.74239,0.12715,0.00884,0.05313,0.04055,4e-05,0.00047,3e-05,0.00064,0.0,0.00404,0.00257,7e-05,0.0161,0.00145,2e-05,0.0,0.35555,0.04737,0.24282,2e-05,0.99443,0.99986,0.99956,0.9963,0.92378,0.99995,0.0],"raw_probs":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.00159,1.0,1.0,0.99991,1.0,1.0,0.99999,1.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.99084,0.0,0.0,1.0,1.0,0.00028,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,0.15145,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.14044,0.0,1.0,0.0,1.0,1.0,0.0,0.0,0.86865,1.0,1.0,0.0,1.0,0.99986,1.0,0.0,1.0,0.0,0.99962,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.99994,0.8203,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,4e-05,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1.0,1.0,2e-05,0.0,0.0,0.00011,1.0,1.0,1.0,0.0,1.0,1.0,0.017,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.99995,0.9263,0.13146,0.0,0.0,0.0,0.00045,0.0,0.0,0.0,1.0,0.20585,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.00579,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,0.0,0.00255,0.0,0.99999,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,1e-05,0.7494,0.0,1.0,0.00093,0.0,1.0,0.0,1.0,1.0,1.0,0.99994,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.00122,0.0,0.06862,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.00526,1.0,0.0,0.0,0.00012,0.0,1.0,0.0,0.0,0.05384,0.0,0.0,1.0,0.0,1.0,1.0,1.0,0.99986,1.0,1.0,1.0,1.0,1.0,0.01472,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.99999,0.0,0.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.10434,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,2e-05,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.99826,0.0,0.0,1.0,0.0,0.0,0.0,1e-05,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.01835,0.0,0.0,0.0,0.0,0.0,0.0,0.13821,0.0,1.0,1.0,0.0,1.0,1.0,1.0,0.0,1.0,1.0,0.0,0.00182,0.0,0.0,0.0,0.99639,0.0,0.0,0.0,0.0,0.0,0.5851,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.00807,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,3e-05,0.0,1.0,0.0,0.0,0.0,0.0,0.99121,2e-05,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.00383,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,0.0,0.99964,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,2e-05,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.97622,0.03031,0.0,1.0,0.00573,0.0,0.0,0.0,0.0,0.0,0.0,0.10534,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.03074,0.99832,0.0,1.0,0.0,0.00026,0.0,1e-05,1.0,0.0,0.0,0.0,0.00085,0.0,1.0,1.0,0.39181,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1e-05,1.0,0.0,0.0,1.0,0.00022,0.62199,0.0,1.0,1.0,0.00045,0.0,0.0,1.0,0.0,7e-05,0.0,0.0,0.0,0.0,0.00014,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.98912,0.0,0.0,0.0,0.0,0.99997,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.029,0.0,0.00035,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0],"pr_auc":0.981,"roc_auc":0.9859,"brier":0.0411,"brier_raw":0.0493},"nb_raw":{"label":"Gaussian NB (Raw, Platt Calibrated)","probs":[1.0,1.0,1.0,1.0,1.0,0.89297,0.99824,0.8831,0.99142,1.0,0.41409,0.99681,1.0,0.35145,0.99699,0.99565,0.58051,0.99999,1.0,0.05339,0.03386,0.00873,0.99961,1.0,1.0,1.0,0.9969,1.0,0.99995,0.99541,1.0,0.95026,0.99989,1.0,0.99502,0.99748,0.49352,0.00954,0.99997,0.53956,0.01931,0.13934,1.0,0.58491,0.21672,1.0,0.00377,0.77244,0.01938,0.03017,0.00616,0.01479,0.00817,1.0,0.31147,0.00451,1.0,0.96437,0.00636,0.01414,0.022,0.02547,0.99917,0.02316,0.72748,0.81117,0.02285,0.0061,0.76641,0.01271,1.0,0.00135,0.99999,0.18757,0.01086,0.99126,0.04549,1.0,1.0,0.01701,0.00881,0.5251,1.0,1.0,0.02705,0.99995,0.32294,0.99999,0.02778,0.49175,0.06103,0.41992,0.02722,0.01353,0.99543,1.0,0.0155,0.01089,0.01302,0.36051,0.21205,0.00835,0.00408,0.0311,0.00819,0.96658,0.04558,0.01795,1.0,0.0093,0.00487,0.09419,0.92163,0.01675,0.04519,0.02267,0.02855,0.99734,0.99968,0.9895,0.01324,0.99994,1.0,0.06876,0.01381,0.01577,0.15196,0.99997,0.66269,0.99998,0.02846,0.91107,0.92184,0.22926,0.99922,0.03194,0.02418,0.00806,1.0,0.00842,0.00557,0.99419,0.013,0.0324,0.00649,0.0329,0.93347,0.20934,0.14955,0.02183,0.04586,0.36461,0.24053,0.00185,0.06481,0.00657,1.0,0.47549,0.00953,0.00083,0.05661,1.0,1.0,0.01298,1.0,0.02462,0.00682,0.99756,1.0,0.0426,0.00566,0.18445,0.98979,0.01198,0.00586,0.00681,0.04895,0.99548,0.00951,0.00978,1.0,1.0,0.88678,0.00858,0.30357,0.00139,0.93934,0.01512,0.00781,0.00251,0.99989,0.16966,0.00364,0.6546,0.92112,0.01654,0.91872,0.99705,0.99994,0.94684,0.0378,0.96404,1.0,0.99927,0.05925,0.32781,0.00718,0.98034,0.29337,0.09851,1.0,0.0133,1.0,0.71353,0.86404,0.53098,0.08163,0.01593,1.0,1.0,0.02889,0.06757,0.01225,0.91411,0.02919,0.24559,0.0073,0.20855,0.05682,0.85826,0.99981,0.00676,0.01718,0.99999,0.00926,0.03604,1.0,0.99999,0.13165,0.99808,0.02455,0.00435,0.47732,0.03653,0.99995,0.02565,0.01006,0.50539,0.01392,0.01581,1.0,0.01127,1.0,0.95049,1.0,0.31485,1.0,0.99998,1.0,0.99125,1.0,0.73459,0.99999,0.10433,0.98722,1.0,0.01926,0.02845,0.01588,0.04156,0.01395,0.01004,1.0,0.00974,0.96362,0.17045,0.00653,0.94539,0.01059,0.03317,1.0,0.03029,0.9999,0.98414,0.05006,0.00365,0.06245,0.00386,0.14537,0.01403,0.94285,0.17975,0.01856,0.01636,0.00638,0.00964,0.004,0.03551,0.03411,0.01467,1.0,0.03564,1.0,0.00406,0.0093,0.01468,0.00209,0.00122,0.00849,0.00261,0.00918,0.02175,0.0116,0.00523,0.04032,0.00839,0.00243,0.99976,0.49499,0.01181,0.03984,0.99989,0.0309,1.0,0.01228,0.01386,0.0148,0.00652,0.9928,0.90093,0.93689,0.0801,0.0174,0.00637,0.00241,1.0,0.01786,1.0,0.00376,1.0,0.26844,0.0411,0.0115,1.0,0.02124,0.00578,0.00618,0.10024,0.01055,0.00665,0.00754,1.0,1.0,0.97824,0.00321,0.02452,0.09894,0.0185,0.02585,0.01664,0.00809,0.01337,0.01357,0.37648,0.01121,0.99998,1.0,0.02727,1.0,1.0,0.99993,0.02758,0.99996,1.0,0.01949,0.33225,0.27486,0.01546,0.03955,0.99871,0.05786,0.01341,0.04247,0.07796,0.00962,0.16602,0.0124,0.00425,0.0075,0.99999,0.00221,0.01337,0.99938,1.0,0.01419,0.02093,0.14177,0.0127,0.00911,0.00409,1.0,0.00572,0.02332,0.01699,0.00249,0.02311,0.18423,0.02732,0.99889,0.01987,0.00621,0.00928,0.01451,0.27549,0.25762,0.0271,0.00405,1.0,0.01238,0.01229,0.02068,0.91487,0.03904,0.11351,0.0763,0.00854,0.02268,0.00742,0.00147,0.0095,0.9996,0.04165,1.0,1.0,0.03707,0.45085,0.02459,0.03084,0.01733,0.00627,0.09519,0.99113,0.0156,0.01118,0.96691,0.04866,0.99888,0.04489,0.08505,1.0,0.04377,0.99981,0.02669,0.07224,0.02335,0.03364,0.03129,0.02117,0.01868,0.0151,1.0,1.0,0.03607,0.00498,0.02949,0.44857,0.14063,0.00193,1.0,0.12118,0.02146,0.05577,0.07059,0.01568,0.03709,0.03977,0.17489,0.00561,0.01266,0.99707,0.01354,0.03476,0.06102,0.012,0.40773,0.55515,0.04036,1.0,0.0256,0.60606,0.00521,0.88192,0.99999,0.00274,0.0096,0.07711,0.15555,0.01702,1.0,1.0,0.211,0.91725,0.03239,1.0,0.41733,0.43706,0.02349,0.03889,0.2234,0.98814,0.02273,0.02537,0.89308,0.09289,0.20359,0.02315,0.99931,0.99992,0.12038,0.04692,0.07598,1.0,0.00456,0.07241,0.01057,0.01492,0.07435,0.01165,0.18514,0.01706,0.01788,0.04049,0.02275,1.0,0.01227,1.0,0.28276,0.07882,0.01703,0.11477,0.01215,0.43504,0.08462,0.02091,0.03511,0.0339,0.00863,0.02234,0.00246,0.00787,0.00092,0.02175,0.02229,0.01236,0.02637,0.03141,0.00396,0.00296,0.15964,0.06334,0.10278,0.00724,0.99995,1.0,1.0,1.0,0.88196,1.0,0.00967],"raw_probs":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.66389,1.0,1.0,0.44851,1.0,1.0,0.99991,1.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.99677,0.0,1.0,0.96578,0.0,0.0,1.0,0.99736,0.0009,1.0,0.0,0.99999,0.0,0.0,0.0,0.0,0.0,1.0,0.01105,0.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,4e-05,0.0,1.0,0.0,1.0,1.0,0.0,0.0,0.94592,1.0,1.0,0.0,1.0,0.01698,1.0,0.0,0.99653,0.0,0.25698,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.05734,0.00068,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,2e-05,1.0,0.99986,1.0,0.0,1.0,1.0,0.00035,1.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0001,2e-05,0.0,0.0,0.19475,0.00353,0.0,0.0,0.0,1.0,0.96046,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.00012,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,0.0,0.00816,0.0,1.0,0.0,0.0,0.0,1.0,2e-05,0.0,0.99642,1.0,0.0,1.0,1.0,1.0,1.0,0.0,1.0,1.0,1.0,0.0,0.02771,0.0,1.0,0.00548,0.0,1.0,0.0,1.0,0.99946,1.0,0.95504,0.0,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.00077,0.0,9e-05,0.0,1.0,1.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.96317,0.0,1.0,0.0,0.0,0.95514,0.0,0.0,1.0,0.0,1.0,1.0,1.0,0.02512,1.0,1.0,1.0,1.0,1.0,0.99999,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1e-05,0.0,1.0,0.0,0.0,1.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,3e-05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.7398,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.0,1.0,0.00307,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.08927,0.0,1.0,1.0,0.0,1.0,1.0,1.0,0.0,1.0,1.0,0.0,0.02387,0.0026,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,4e-05,0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.00011,0.0,1.0,0.0,0.0,0.0,0.0,0.00392,0.00126,0.0,0.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,1.0,1.0,0.0,0.98199,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.0,0.0,0.0,0.98027,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1e-05,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.60245,0.99221,0.0,1.0,0.0,0.9998,0.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.00013,1.0,0.0,1.0,0.69317,0.64596,0.0,0.0,0.00025,1.0,0.0,0.0,1.0,0.0,0.0004,0.0,1.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,4e-05,0.0,0.0,0.0,0.0,1.0,0.0,1.0,0.03146,0.0,0.0,0.0,0.0,0.62905,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1e-05,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0],"pr_auc":0.9802,"roc_auc":0.9867,"brier":0.0447,"brier_raw":0.0632},"logistic_reg":{"label":"Logistic Regression (StandardScaler)","probs":[1.0,0.99997,1.0,0.99903,0.99987,0.92331,0.99993,0.95054,0.99853,0.99973,0.93994,0.99845,0.99955,0.52731,0.94353,0.99991,0.99567,1.0,1.0,0.05008,0.0021,2e-05,0.99434,1.0,1.0,1.0,0.99955,0.99991,1.0,0.95443,1.0,0.99667,1.0,1.0,0.99911,0.99992,0.95998,8e-05,0.5964,0.87219,0.06205,0.73198,1.0,0.94778,0.89802,1.0,0.0,0.98893,0.00666,0.08946,0.00163,0.00066,0.00057,0.99982,0.94345,0.00141,1.0,0.99597,0.00049,1e-05,5e-05,0.00012,0.99882,0.0,0.9974,0.99297,0.00089,0.00198,0.68315,0.00063,1.0,0.0,1.0,0.06031,0.00268,0.99966,0.00155,0.99998,1.0,0.00683,0.01796,0.36572,1.0,0.99963,0.00528,0.99999,0.72437,1.0,0.03154,0.31902,0.05342,0.59544,0.01907,0.02316,0.99796,0.99999,0.0003,4e-05,0.00066,0.68144,0.95271,0.0,0.00203,0.00177,0.0001,0.98234,0.09366,0.00289,1.0,0.04959,7e-05,0.00909,0.03801,7e-05,0.00038,0.01028,0.0,0.99989,0.99999,0.9972,0.00052,0.99995,1.0,0.02756,0.00016,0.00134,0.95756,0.99839,0.09627,1.0,0.00036,0.99812,0.99656,0.21142,0.99998,0.11533,0.00293,0.00055,0.99982,4e-05,0.0,0.98998,0.0007,0.01442,2e-05,7e-05,0.39592,0.00438,0.09397,0.00122,0.01653,0.00059,0.00311,4e-05,0.10313,0.00196,0.99967,0.33969,0.00018,2e-05,0.02901,0.99987,1.0,0.00358,1.0,0.01045,1e-05,0.98955,1.0,0.01723,0.00059,0.9126,0.98799,1e-05,1e-05,0.0,1e-05,0.99608,0.00018,0.0001,1.0,1.0,0.99621,5e-05,0.6637,0.00016,0.99362,0.00399,0.00128,6e-05,0.20496,0.0042,0.0,0.99169,0.77485,0.00127,0.99765,0.78673,0.99989,0.99915,0.07204,0.99744,1.0,1.0,0.12368,0.56755,0.0002,0.99017,0.27474,0.03465,1.0,0.00102,1.0,0.32987,0.98942,0.54838,0.00973,9e-05,1.0,1.0,0.00096,0.00785,0.00017,0.9971,0.03287,0.35042,3e-05,0.03655,0.10605,0.98281,0.99995,0.00078,0.00779,1.0,0.0001,0.01785,1.0,0.99995,0.43675,1.0,0.01071,0.00017,0.03225,0.01572,0.99994,0.00878,0.00232,0.01066,0.03404,0.00182,1.0,0.00298,1.0,0.99707,1.0,0.4872,1.0,0.99962,1.0,1.0,1.0,0.90714,0.99816,0.27849,0.99991,1.0,0.00047,0.00571,0.00399,0.00031,0.00018,0.00015,1.0,9e-05,0.99626,0.05598,2e-05,0.9739,0.00489,0.0124,1.0,0.00176,0.99999,0.95078,0.00132,0.00014,0.00135,6e-05,0.00037,0.00024,0.0002,0.43178,0.00777,0.00262,0.00019,0.00026,0.0,0.0024,0.01076,0.00011,1.0,0.00119,1.0,5e-05,0.00012,0.00043,0.0001,0.0,6e-05,0.0001,0.00154,0.00609,0.00072,1e-05,0.0,4e-05,2e-05,0.99976,0.00016,3e-05,0.0001,0.99983,0.00293,1.0,0.00093,0.00093,0.00057,6e-05,0.99971,0.85028,0.96394,0.02117,0.00026,7e-05,0.00029,1.0,5e-05,1.0,0.00024,1.0,0.261,0.00024,0.00069,1.0,0.00377,1e-05,0.0026,0.0773,0.00072,0.00012,0.00018,0.99951,1.0,0.99939,0.0,0.00059,0.01831,0.00285,3e-05,0.00137,0.00014,0.0073,0.00376,0.5244,0.00202,0.99997,1.0,0.02021,1.0,1.0,0.99999,0.00198,0.99919,1.0,0.00212,0.06065,0.00031,0.05001,0.0048,0.98845,0.01302,0.00014,0.00017,0.00325,0.00065,0.75076,0.00057,0.00014,0.0,0.99992,1e-05,2e-05,0.99999,1.0,0.00865,0.00191,0.22552,0.00015,0.00011,0.00095,1.0,0.00097,0.00048,0.00289,7e-05,0.00353,0.1209,0.00162,0.99936,0.03022,0.02209,0.00241,1e-05,0.46317,0.92544,0.00371,0.00085,1.0,0.00041,0.00098,0.00355,0.14217,0.00289,0.07316,0.00167,6e-05,0.00074,0.00499,0.0,0.00032,0.99449,0.00052,1.0,0.99999,0.01015,0.97374,0.01005,0.01743,0.01738,0.00027,0.01962,0.99957,0.00042,2e-05,0.95389,0.0381,1.0,0.0652,0.1332,1.0,0.00011,0.99993,0.01108,0.02216,0.0082,0.43427,0.32841,0.05882,0.0139,0.00054,1.0,1.0,0.03093,0.00119,0.01211,0.19284,0.1893,0.00011,0.99987,0.1687,0.00118,0.08096,0.02048,0.0012,8e-05,0.00607,0.09578,0.00033,0.00071,0.97245,0.00128,0.04109,0.01126,0.00708,0.13639,0.00805,0.0392,1.0,0.01372,0.7686,0.01161,0.18062,0.9998,2e-05,0.00492,0.06759,0.07333,0.01013,0.99977,1.0,0.01544,0.995,0.01099,1.0,8e-05,0.00014,0.00297,0.00041,0.07532,0.99869,6e-05,0.00244,0.99447,0.07459,0.62483,0.00355,0.99993,0.99996,0.07349,0.01467,0.00038,1.0,0.00011,0.07752,9e-05,6e-05,0.48073,0.00217,0.01336,0.00115,0.01624,0.02209,0.00406,1.0,0.00019,1.0,0.73678,0.0798,4e-05,0.00015,7e-05,0.58416,0.35425,0.08854,0.0027,0.03833,6e-05,6e-05,3e-05,0.00387,1e-05,0.00042,0.02872,3e-05,0.08464,0.00356,2e-05,0.00012,0.0224,0.03555,0.17721,0.00013,1.0,1.0,1.0,1.0,0.98492,1.0,2e-05],"raw_probs":[1.0,0.99997,1.0,0.99903,0.99987,0.92331,0.99993,0.95054,0.99853,0.99973,0.93994,0.99845,0.99955,0.52731,0.94353,0.99991,0.99567,1.0,1.0,0.05008,0.0021,2e-05,0.99434,1.0,1.0,1.0,0.99955,0.99991,1.0,0.95443,1.0,0.99667,1.0,1.0,0.99911,0.99992,0.95998,8e-05,0.5964,0.87219,0.06205,0.73198,1.0,0.94778,0.89802,1.0,0.0,0.98893,0.00666,0.08946,0.00163,0.00066,0.00057,0.99982,0.94345,0.00141,1.0,0.99597,0.00049,1e-05,5e-05,0.00012,0.99882,0.0,0.9974,0.99297,0.00089,0.00198,0.68315,0.00063,1.0,0.0,1.0,0.06031,0.00268,0.99966,0.00155,0.99998,1.0,0.00683,0.01796,0.36572,1.0,0.99963,0.00528,0.99999,0.72437,1.0,0.03154,0.31902,0.05342,0.59544,0.01907,0.02316,0.99796,0.99999,0.0003,4e-05,0.00066,0.68144,0.95271,0.0,0.00203,0.00177,0.0001,0.98234,0.09366,0.00289,1.0,0.04959,7e-05,0.00909,0.03801,7e-05,0.00038,0.01028,0.0,0.99989,0.99999,0.9972,0.00052,0.99995,1.0,0.02756,0.00016,0.00134,0.95756,0.99839,0.09627,1.0,0.00036,0.99812,0.99656,0.21142,0.99998,0.11533,0.00293,0.00055,0.99982,4e-05,0.0,0.98998,0.0007,0.01442,2e-05,7e-05,0.39592,0.00438,0.09397,0.00122,0.01653,0.00059,0.00311,4e-05,0.10313,0.00196,0.99967,0.33969,0.00018,2e-05,0.02901,0.99987,1.0,0.00358,1.0,0.01045,1e-05,0.98955,1.0,0.01723,0.00059,0.9126,0.98799,1e-05,1e-05,0.0,1e-05,0.99608,0.00018,0.0001,1.0,1.0,0.99621,5e-05,0.6637,0.00016,0.99362,0.00399,0.00128,6e-05,0.20496,0.0042,0.0,0.99169,0.77485,0.00127,0.99765,0.78673,0.99989,0.99915,0.07204,0.99744,1.0,1.0,0.12368,0.56755,0.0002,0.99017,0.27474,0.03465,1.0,0.00102,1.0,0.32987,0.98942,0.54838,0.00973,9e-05,1.0,1.0,0.00096,0.00785,0.00017,0.9971,0.03287,0.35042,3e-05,0.03655,0.10605,0.98281,0.99995,0.00078,0.00779,1.0,0.0001,0.01785,1.0,0.99995,0.43675,1.0,0.01071,0.00017,0.03225,0.01572,0.99994,0.00878,0.00232,0.01066,0.03404,0.00182,1.0,0.00298,1.0,0.99707,1.0,0.4872,1.0,0.99962,1.0,1.0,1.0,0.90714,0.99816,0.27849,0.99991,1.0,0.00047,0.00571,0.00399,0.00031,0.00018,0.00015,1.0,9e-05,0.99626,0.05598,2e-05,0.9739,0.00489,0.0124,1.0,0.00176,0.99999,0.95078,0.00132,0.00014,0.00135,6e-05,0.00037,0.00024,0.0002,0.43178,0.00777,0.00262,0.00019,0.00026,0.0,0.0024,0.01076,0.00011,1.0,0.00119,1.0,5e-05,0.00012,0.00043,0.0001,0.0,6e-05,0.0001,0.00154,0.00609,0.00072,1e-05,0.0,4e-05,2e-05,0.99976,0.00016,3e-05,0.0001,0.99983,0.00293,1.0,0.00093,0.00093,0.00057,6e-05,0.99971,0.85028,0.96394,0.02117,0.00026,7e-05,0.00029,1.0,5e-05,1.0,0.00024,1.0,0.261,0.00024,0.00069,1.0,0.00377,1e-05,0.0026,0.0773,0.00072,0.00012,0.00018,0.99951,1.0,0.99939,0.0,0.00059,0.01831,0.00285,3e-05,0.00137,0.00014,0.0073,0.00376,0.5244,0.00202,0.99997,1.0,0.02021,1.0,1.0,0.99999,0.00198,0.99919,1.0,0.00212,0.06065,0.00031,0.05001,0.0048,0.98845,0.01302,0.00014,0.00017,0.00325,0.00065,0.75076,0.00057,0.00014,0.0,0.99992,1e-05,2e-05,0.99999,1.0,0.00865,0.00191,0.22552,0.00015,0.00011,0.00095,1.0,0.00097,0.00048,0.00289,7e-05,0.00353,0.1209,0.00162,0.99936,0.03022,0.02209,0.00241,1e-05,0.46317,0.92544,0.00371,0.00085,1.0,0.00041,0.00098,0.00355,0.14217,0.00289,0.07316,0.00167,6e-05,0.00074,0.00499,0.0,0.00032,0.99449,0.00052,1.0,0.99999,0.01015,0.97374,0.01005,0.01743,0.01738,0.00027,0.01962,0.99957,0.00042,2e-05,0.95389,0.0381,1.0,0.0652,0.1332,1.0,0.00011,0.99993,0.01108,0.02216,0.0082,0.43427,0.32841,0.05882,0.0139,0.00054,1.0,1.0,0.03093,0.00119,0.01211,0.19284,0.1893,0.00011,0.99987,0.1687,0.00118,0.08096,0.02048,0.0012,8e-05,0.00607,0.09578,0.00033,0.00071,0.97245,0.00128,0.04109,0.01126,0.00708,0.13639,0.00805,0.0392,1.0,0.01372,0.7686,0.01161,0.18062,0.9998,2e-05,0.00492,0.06759,0.07333,0.01013,0.99977,1.0,0.01544,0.995,0.01099,1.0,8e-05,0.00014,0.00297,0.00041,0.07532,0.99869,6e-05,0.00244,0.99447,0.07459,0.62483,0.00355,0.99993,0.99996,0.07349,0.01467,0.00038,1.0,0.00011,0.07752,9e-05,6e-05,0.48073,0.00217,0.01336,0.00115,0.01624,0.02209,0.00406,1.0,0.00019,1.0,0.73678,0.0798,4e-05,0.00015,7e-05,0.58416,0.35425,0.08854,0.0027,0.03833,6e-05,6e-05,3e-05,0.00387,1e-05,0.00042,0.02872,3e-05,0.08464,0.00356,2e-05,0.00012,0.0224,0.03555,0.17721,0.00013,1.0,1.0,1.0,1.0,0.98492,1.0,2e-05],"pr_auc":0.994,"roc_auc":0.9951,"brier":0.0192,"brier_raw":0.0192},"svm_rbf":{"label":"SVM (RBF Kernel + StandardScaler)","probs":[0.9608,1.0,1.0,0.87456,0.99513,0.97024,1.0,0.90489,1.0,0.90544,0.93182,0.99998,0.83164,0.80015,0.98049,1.0,0.99386,1.0,1.0,0.00608,0.00152,0.00025,0.98662,1.0,1.0,0.97613,1.0,1.0,1.0,0.76722,1.0,0.99108,1.0,1.0,1.0,1.0,0.97885,0.00106,0.66322,0.89025,0.09741,0.70114,0.97208,0.98016,0.95366,1.0,0.00026,0.99276,0.00255,0.04368,0.00281,0.00117,0.00095,1.0,0.95239,0.00154,1.0,0.99999,0.00468,0.00824,0.02418,0.00385,0.98632,0.00402,1.0,1.0,0.00078,0.00291,0.74718,0.00105,1.0,0.15003,1.0,0.05235,0.00112,1.0,0.00475,0.99393,0.90253,0.00207,0.00944,0.52115,0.97077,0.98758,0.00209,1.0,0.65648,1.0,0.00581,0.11821,0.02413,0.62539,0.02132,0.0056,0.99999,1.0,0.00037,0.00122,0.00097,0.65512,0.82594,0.01526,0.00339,0.0011,0.00041,0.9686,0.0359,0.00391,0.95653,0.03594,0.0005,0.00659,0.19429,0.00037,0.00333,0.00401,0.0213,1.0,1.0,0.97596,0.00132,1.0,0.83431,0.0027,0.00035,0.0019,0.9792,0.99664,0.09247,1.0,0.00029,1.0,0.99999,0.05108,1.0,0.042,0.01324,0.00049,0.93941,0.00015,0.00434,0.97619,0.00036,0.00504,0.00077,0.00087,0.8411,0.01783,0.01695,0.00299,0.02562,0.1067,0.75977,0.0002,0.02723,0.00084,1.0,0.61581,0.00079,0.00152,0.01323,0.98483,1.0,0.00125,1.0,0.02255,0.00362,0.99468,1.0,0.00849,0.00018,0.78704,0.93852,0.00142,0.00366,0.00505,0.03362,0.99999,0.03011,0.00145,0.9669,0.98942,0.99998,0.00077,0.86358,0.00579,0.99593,0.00218,0.00274,0.00017,0.88093,0.01888,0.4039,0.95662,0.93668,0.00107,0.96276,0.72117,1.0,1.0,0.01241,1.0,0.99355,0.99999,0.01821,0.44782,0.0008,0.96981,0.58922,0.0358,0.99999,0.00075,0.81538,0.71136,0.97551,0.70537,0.00413,0.00047,1.0,0.99734,0.00203,0.00196,0.00022,1.0,0.00772,0.05659,0.00035,0.02553,0.05218,0.99554,1.0,0.01508,0.02728,1.0,0.0012,0.00634,0.99434,1.0,0.08688,0.99999,0.00324,0.00401,0.06089,0.02139,1.0,0.01888,0.00372,0.01879,0.03137,0.00054,1.0,0.00184,0.99708,0.99999,1.0,0.28031,1.0,0.99199,0.96855,0.99999,1.0,0.80411,0.99357,0.5,1.0,0.96166,0.00025,0.00226,0.00411,0.00046,0.0121,0.00032,0.99613,0.00189,0.99661,0.07887,0.00151,0.93442,0.01286,0.00358,1.0,0.00529,1.0,0.98992,0.00364,0.00166,0.00029,0.00336,0.36297,0.00169,0.34434,0.28925,0.00183,0.00191,0.00048,0.00081,0.00096,0.00306,0.02826,0.00115,1.0,0.00037,0.99999,0.00021,0.00014,0.00333,0.00211,0.00134,0.0075,0.00311,0.00276,0.01113,0.00036,0.00129,0.49082,0.00395,0.00236,1.0,0.03488,0.00654,7e-05,0.99999,0.00175,0.99452,0.00078,0.0008,0.00122,0.0033,1.0,0.91001,0.95775,0.00918,0.01941,0.001,0.00079,1.0,0.00033,1.0,0.00028,0.99484,0.10708,0.00039,0.00029,1.0,0.00061,0.0036,0.00297,0.0201,0.00109,0.00049,0.00284,0.99308,0.97282,0.99998,0.00028,0.00079,0.00944,0.00189,0.00089,0.00197,0.01082,0.00462,0.00116,0.48914,0.00469,1.0,1.0,0.00593,0.97527,1.0,1.0,0.00332,0.99705,1.0,0.00316,0.05973,0.02705,0.0632,0.00522,0.97976,0.0094,0.0003,0.00178,0.00209,0.0005,0.65762,0.00039,0.00248,0.00077,0.99613,0.00012,0.01167,1.0,0.99999,0.00362,0.00115,0.21211,0.00017,0.00168,0.00052,1.0,0.00228,0.00087,0.00245,0.00059,0.00048,0.04939,0.00201,1.0,0.01134,0.0272,0.00202,0.00074,0.4297,0.81707,0.00138,0.00736,0.99635,0.00106,0.00093,0.00088,0.20162,0.00045,0.01571,0.01165,0.00222,0.00033,0.00216,0.00018,0.00223,0.97542,0.00024,1.0,1.0,0.00518,0.99098,0.00331,0.00409,0.01023,0.00089,0.0055,1.0,0.0038,0.00502,0.91981,0.0037,1.0,0.05558,0.06688,1.0,0.00103,1.0,0.00322,0.00385,0.0053,0.08668,0.15593,0.0298,0.01698,0.00212,1.0,0.84395,0.08547,0.00108,0.01281,0.08026,0.09426,0.00097,0.96284,0.12272,0.00073,0.06059,0.01934,0.04518,0.00055,0.00269,0.05234,0.00411,0.00061,0.98403,0.00105,0.03067,0.00617,0.00246,0.13283,0.01268,0.03667,1.0,0.00207,0.87886,0.01417,0.40649,1.0,0.00231,0.00458,0.0284,0.09031,0.00646,0.99998,1.0,0.00844,0.99218,0.00304,0.98078,0.24458,0.08226,0.00268,0.00295,0.03971,0.99999,0.00018,0.00293,0.99624,0.00956,0.34113,0.0009,1.0,1.0,0.0372,0.00268,0.03402,0.99632,0.00183,0.01584,0.00023,0.00321,0.57038,0.00433,0.0426,0.00063,0.00227,0.03462,0.00605,1.0,0.00012,1.0,0.69267,0.17523,0.01798,0.00735,0.0002,0.71079,0.24652,0.03311,0.00101,0.01316,0.00046,0.00011,0.00011,0.00381,0.00197,0.00052,0.02093,0.00104,0.03571,0.0055,0.00076,0.01006,0.01675,0.01025,0.06725,0.04982,0.98708,0.99646,0.99532,1.0,0.9925,0.98133,0.03026],"raw_probs":[0.9608,1.0,1.0,0.87456,0.99513,0.97024,1.0,0.90489,1.0,0.90544,0.93182,0.99998,0.83164,0.80015,0.98049,1.0,0.99386,1.0,1.0,0.00608,0.00152,0.00025,0.98662,1.0,1.0,0.97613,1.0,1.0,1.0,0.76722,1.0,0.99108,1.0,1.0,1.0,1.0,0.97885,0.00106,0.66322,0.89025,0.09741,0.70114,0.97208,0.98016,0.95366,1.0,0.00026,0.99276,0.00255,0.04368,0.00281,0.00117,0.00095,1.0,0.95239,0.00154,1.0,0.99999,0.00468,0.00824,0.02418,0.00385,0.98632,0.00402,1.0,1.0,0.00078,0.00291,0.74718,0.00105,1.0,0.15003,1.0,0.05235,0.00112,1.0,0.00475,0.99393,0.90253,0.00207,0.00944,0.52115,0.97077,0.98758,0.00209,1.0,0.65648,1.0,0.00581,0.11821,0.02413,0.62539,0.02132,0.0056,0.99999,1.0,0.00037,0.00122,0.00097,0.65512,0.82594,0.01526,0.00339,0.0011,0.00041,0.9686,0.0359,0.00391,0.95653,0.03594,0.0005,0.00659,0.19429,0.00037,0.00333,0.00401,0.0213,1.0,1.0,0.97596,0.00132,1.0,0.83431,0.0027,0.00035,0.0019,0.9792,0.99664,0.09247,1.0,0.00029,1.0,0.99999,0.05108,1.0,0.042,0.01324,0.00049,0.93941,0.00015,0.00434,0.97619,0.00036,0.00504,0.00077,0.00087,0.8411,0.01783,0.01695,0.00299,0.02562,0.1067,0.75977,0.0002,0.02723,0.00084,1.0,0.61581,0.00079,0.00152,0.01323,0.98483,1.0,0.00125,1.0,0.02255,0.00362,0.99468,1.0,0.00849,0.00018,0.78704,0.93852,0.00142,0.00366,0.00505,0.03362,0.99999,0.03011,0.00145,0.9669,0.98942,0.99998,0.00077,0.86358,0.00579,0.99593,0.00218,0.00274,0.00017,0.88093,0.01888,0.4039,0.95662,0.93668,0.00107,0.96276,0.72117,1.0,1.0,0.01241,1.0,0.99355,0.99999,0.01821,0.44782,0.0008,0.96981,0.58922,0.0358,0.99999,0.00075,0.81538,0.71136,0.97551,0.70537,0.00413,0.00047,1.0,0.99734,0.00203,0.00196,0.00022,1.0,0.00772,0.05659,0.00035,0.02553,0.05218,0.99554,1.0,0.01508,0.02728,1.0,0.0012,0.00634,0.99434,1.0,0.08688,0.99999,0.00324,0.00401,0.06089,0.02139,1.0,0.01888,0.00372,0.01879,0.03137,0.00054,1.0,0.00184,0.99708,0.99999,1.0,0.28031,1.0,0.99199,0.96855,0.99999,1.0,0.80411,0.99357,0.5,1.0,0.96166,0.00025,0.00226,0.00411,0.00046,0.0121,0.00032,0.99613,0.00189,0.99661,0.07887,0.00151,0.93442,0.01286,0.00358,1.0,0.00529,1.0,0.98992,0.00364,0.00166,0.00029,0.00336,0.36297,0.00169,0.34434,0.28925,0.00183,0.00191,0.00048,0.00081,0.00096,0.00306,0.02826,0.00115,1.0,0.00037,0.99999,0.00021,0.00014,0.00333,0.00211,0.00134,0.0075,0.00311,0.00276,0.01113,0.00036,0.00129,0.49082,0.00395,0.00236,1.0,0.03488,0.00654,7e-05,0.99999,0.00175,0.99452,0.00078,0.0008,0.00122,0.0033,1.0,0.91001,0.95775,0.00918,0.01941,0.001,0.00079,1.0,0.00033,1.0,0.00028,0.99484,0.10708,0.00039,0.00029,1.0,0.00061,0.0036,0.00297,0.0201,0.00109,0.00049,0.00284,0.99308,0.97282,0.99998,0.00028,0.00079,0.00944,0.00189,0.00089,0.00197,0.01082,0.00462,0.00116,0.48914,0.00469,1.0,1.0,0.00593,0.97527,1.0,1.0,0.00332,0.99705,1.0,0.00316,0.05973,0.02705,0.0632,0.00522,0.97976,0.0094,0.0003,0.00178,0.00209,0.0005,0.65762,0.00039,0.00248,0.00077,0.99613,0.00012,0.01167,1.0,0.99999,0.00362,0.00115,0.21211,0.00017,0.00168,0.00052,1.0,0.00228,0.00087,0.00245,0.00059,0.00048,0.04939,0.00201,1.0,0.01134,0.0272,0.00202,0.00074,0.4297,0.81707,0.00138,0.00736,0.99635,0.00106,0.00093,0.00088,0.20162,0.00045,0.01571,0.01165,0.00222,0.00033,0.00216,0.00018,0.00223,0.97542,0.00024,1.0,1.0,0.00518,0.99098,0.00331,0.00409,0.01023,0.00089,0.0055,1.0,0.0038,0.00502,0.91981,0.0037,1.0,0.05558,0.06688,1.0,0.00103,1.0,0.00322,0.00385,0.0053,0.08668,0.15593,0.0298,0.01698,0.00212,1.0,0.84395,0.08547,0.00108,0.01281,0.08026,0.09426,0.00097,0.96284,0.12272,0.00073,0.06059,0.01934,0.04518,0.00055,0.00269,0.05234,0.00411,0.00061,0.98403,0.00105,0.03067,0.00617,0.00246,0.13283,0.01268,0.03667,1.0,0.00207,0.87886,0.01417,0.40649,1.0,0.00231,0.00458,0.0284,0.09031,0.00646,0.99998,1.0,0.00844,0.99218,0.00304,0.98078,0.24458,0.08226,0.00268,0.00295,0.03971,0.99999,0.00018,0.00293,0.99624,0.00956,0.34113,0.0009,1.0,1.0,0.0372,0.00268,0.03402,0.99632,0.00183,0.01584,0.00023,0.00321,0.57038,0.00433,0.0426,0.00063,0.00227,0.03462,0.00605,1.0,0.00012,1.0,0.69267,0.17523,0.01798,0.00735,0.0002,0.71079,0.24652,0.03311,0.00101,0.01316,0.00046,0.00011,0.00011,0.00381,0.00197,0.00052,0.02093,0.00104,0.03571,0.0055,0.00076,0.01006,0.01675,0.01025,0.06725,0.04982,0.98708,0.99646,0.99532,1.0,0.9925,0.98133,0.03026],"pr_auc":0.9936,"roc_auc":0.9948,"brier":0.0209,"brier_raw":0.0209}},"models":{"feature_names":["mean radius","mean texture","mean perimeter","mean area","mean smoothness","mean compactness","mean concavity","mean concave points","mean symmetry","mean fractal dimension","radius error","texture error","perimeter error","area error","smoothness error","compactness error","concavity error","concave points error","symmetry error","fractal dimension error","worst radius","worst texture","worst perimeter","worst area","worst smoothness","worst compactness","worst concavity","worst concave points","worst symmetry","worst fractal dimension"],"feature_stats":{"mean radius":{"min":6.981,"max":28.11,"median":13.37,"mean":14.12729},"mean texture":{"min":9.71,"max":39.28,"median":18.84,"mean":19.28965},"mean perimeter":{"min":43.79,"max":188.5,"median":86.24,"mean":91.96903},"mean area":{"min":143.5,"max":2501.0,"median":551.1,"mean":654.8891},"mean smoothness":{"min":0.05263,"max":0.1634,"median":0.09587,"mean":0.09636},"mean compactness":{"min":0.01938,"max":0.3454,"median":0.09263,"mean":0.10434},"mean concavity":{"min":0.0,"max":0.4268,"median":0.06154,"mean":0.0888},"mean concave points":{"min":0.0,"max":0.2012,"median":0.0335,"mean":0.04892},"mean symmetry":{"min":0.106,"max":0.304,"median":0.1792,"mean":0.18116},"mean fractal dimension":{"min":0.04996,"max":0.09744,"median":0.06154,"mean":0.0628},"radius error":{"min":0.1115,"max":2.873,"median":0.3242,"mean":0.40517},"texture error":{"min":0.3602,"max":4.885,"median":1.108,"mean":1.21685},"perimeter error":{"min":0.757,"max":21.98,"median":2.287,"mean":2.86606},"area error":{"min":6.802,"max":542.2,"median":24.53,"mean":40.33708},"smoothness error":{"min":0.00171,"max":0.03113,"median":0.00638,"mean":0.00704},"compactness error":{"min":0.00225,"max":0.1354,"median":0.02045,"mean":0.02548},"concavity error":{"min":0.0,"max":0.396,"median":0.02589,"mean":0.03189},"concave points error":{"min":0.0,"max":0.05279,"median":0.01093,"mean":0.0118},"symmetry error":{"min":0.00788,"max":0.07895,"median":0.01873,"mean":0.02054},"fractal dimension error":{"min":0.00089,"max":0.02984,"median":0.00319,"mean":0.00379},"worst radius":{"min":7.93,"max":36.04,"median":14.97,"mean":16.26919},"worst texture":{"min":12.02,"max":49.54,"median":25.41,"mean":25.67722},"worst perimeter":{"min":50.41,"max":251.2,"median":97.66,"mean":107.26121},"worst area":{"min":185.2,"max":4254.0,"median":686.5,"mean":880.58313},"worst smoothness":{"min":0.07117,"max":0.2226,"median":0.1313,"mean":0.13237},"worst compactness":{"min":0.02729,"max":1.058,"median":0.2119,"mean":0.25427},"worst concavity":{"min":0.0,"max":1.252,"median":0.2267,"mean":0.27219},"worst concave points":{"min":0.0,"max":0.291,"median":0.09993,"mean":0.11461},"worst symmetry":{"min":0.1565,"max":0.6638,"median":0.2822,"mean":0.29008},"worst fractal dimension":{"min":0.05504,"max":0.2075,"median":0.08004,"mean":0.08395}},"nb_raw":{"mu0":[12.14652380952381,17.914761904761892,78.07540616246497,462.79019607843145,0.09247764705882354,0.08008462184873952,0.04605762100840336,0.025717406162464995,0.1741859943977591,0.06286739495798319,0.28408235294117645,1.2203801120448172,2.0003212885154085,21.135148459383736,0.007195901960784316,0.02143824649859945,0.025996735574229688,0.009857652661064427,0.020583806722689082,0.0036360512605041998,13.379801120448189,23.515070028011202,87.00593837535018,558.8994397759104,0.12495949579831929,0.18267254901960778,0.1662377226890756,0.07444434453781515,0.27024593837535016,0.07944207282913167],"mu1":[17.46283018867925,21.60490566037735,115.36537735849062,978.3764150943397,0.10289849056603775,0.14518778301886787,0.1607747169811321,0.08799000000000004,0.19290896226415097,0.0626800943396226,0.6090825471698114,1.210914622641509,4.323929245283021,72.67240566037735,0.006780094339622643,0.03228116509433961,0.04182400943396226,0.015060471698113205,0.020472400943396227,0.0040624056603773585,21.134811320754707,29.318207547169784,141.37033018867922,1422.286320754717,0.14484523584905656,0.374824103773585,0.4506055660377357,0.18223731132075477,0.32346792452830186,0.09152995283018865],"var0":[3.1613415491539927,15.91631177804555,139.025062370047,17982.517410885917,0.00018029056241044644,0.0011358687933640055,0.0018819341565244059,0.0002523802970731271,0.0006136515135265794,4.539911046025467e-05,0.012636421118152738,0.3461603903337602,0.5930361074469588,77.98793059140618,9.341093402153024e-06,0.0002666229838075857,0.0010805749559740568,3.249711267207279e-05,4.8842347520066846e-05,8.608949102050237e-06,3.91482075876725,30.098988580531262,182.469633083038,26690.452716772976,0.0003994168332387779,0.008473347102905862,0.019647911888724227,0.001277862468917708,0.0017377442211978843,0.00019001790426640455],"var1":[10.217008971165113,14.217013670346319,475.372918253828,134739.77821733707,0.00015821775626877885,0.0029009012758019763,0.005601352856108579,0.001175992189679245,0.0007602610055834812,5.708455853826984e-05,0.11849005804545533,0.23235982275887643,6.566306839334395,3746.7120324203447,8.315177764684936e-06,0.00033649399592085717,0.0004645066655848168,3.0297698334104662e-05,0.0001008241408628293,4.148055788269848e-06,18.262415530438886,29.397769428623292,863.6250890419195,355878.7925015574,0.0004760335740575829,0.02888969519029111,0.0327892908398305,0.0021342962744313816,0.005551532085371663,0.0004623358392053226],"log_prior_diff":-0.5211495071076268,"platt_a":0.12091622195618273,"platt_b":-0.297664476539631},"nb_power":{"lambdas":[-0.5701426205214337,-0.03070559498068858,-0.4802067661853356,-0.21336872973618753,-9.134515974185753,-8.66401114210021,-7.977274839127982,-14.255533814278081,-7.73503972782798,-55.07224649624744,-3.5425406259151733,-0.8918210564006995,-0.9409238590511382,-0.4836357923805395,-171.66070316596245,-35.86961726427859,-21.893810699318376,-49.17567425989432,-71.15018899959824,-279.8446994348513,-0.800295057606859,0.16696460309603542,-0.6621250707878781,-0.3333116045421763,-5.40034316062698,-3.304960295711321,-1.9890419155876466,-3.1970688997764825,-5.64009846469089,-26.99715689774829],"sc_mean":[1.3728209386256096,2.854593734714993,1.8408951541755085,3.4752323923999446,0.061875503037017936,0.06245961942590882,0.05175912904150462,0.03008992243997059,0.09299424099475247,0.017484998965227483,0.1804695061075368,0.5454099879285733,0.7181136426797018,1.6509223634842234,0.0038984106922534457,0.014812481268906736,0.019743806484198333,0.008439692298234474,0.010321342158543651,0.0021277713741973377,1.1152939571729379,4.335881718804057,1.4391586053252678,2.6641203343730764,0.08988934768466973,0.14602451107283307,0.1692690830538806,0.08668090447112017,0.13352540916584502,0.032465910484726204],"sc_scale":[0.047343277703043314,0.1908835740508206,0.028299351201225443,0.12299480848034242,0.005456924519099197,0.018071352554450148,0.03121180494576145,0.016305432890321932,0.006190212223992726,0.00020839382081580727,0.0429317957916268,0.11066134700281122,0.11048821223103562,0.12581514040094344,0.0007165055453288331,0.005574905363934145,0.009873118733995464,0.003110816250651138,0.0014910425664115007,0.0006024975480724157,0.026665723138699065,0.3973828448747798,0.013034477590972286,0.059737434133078963,0.010174933101243313,0.05173327203550523,0.09300670587279133,0.04067482160223781,0.010380178536216311,0.0016191314846803978],"mu0":[-0.5519504479503619,-0.33010769857693023,-0.5632118754814283,-0.5529617323773194,-0.2814357833693568,-0.46727965243731834,-0.5737289633477332,-0.6124854801760267,-0.25725437039605514,0.03300006365018278,-0.4848659373760139,-0.02253431552499636,-0.48533207413621315,-0.5501045629221328,0.042992562282073994,-0.2848515562252373,-0.33891956677749,-0.3485345760657795,0.061534574106027216,-0.14249373691955805,-0.5949373115286924,-0.35617251752133905,-0.6013602357916273,-0.5935409093235205,-0.3233225381957689,-0.46508929807303506,-0.5309794094254298,-0.5992097424034459,-0.30369424698126757,-0.2372876980589116],"mu1":[0.9294637260296104,0.5558889075092484,0.9484275450324378,0.93116669084291,0.4739272389757607,0.7868813015100217,0.9661379241280232,1.0314024359567968,0.43320665203490394,-0.05557086190141253,0.8164959417133888,0.0379469369925751,0.8172808984274682,0.9263553252980989,-0.07239785252217937,0.47967927156797907,0.5707277610356856,0.5869190738466122,-0.10362190073514792,0.23995407585038087,1.0018519821498293,0.5997810790335997,1.0126679442340183,0.9995004935306447,0.5444629534711822,0.7831928274154485,0.8941492885135732,1.0090465945190124,0.5114096517562082,0.3995835292784506],"var0":[0.4867418700343061,0.9295524778517886,0.47392055199008143,0.4839507682720208,0.9618186580243093,0.6469128710911587,0.473059587300903,0.3855080135175721,0.9202043675411115,0.829594643949998,0.5544889407240738,1.139207324460253,0.5981657407951683,0.4773144471348025,1.104002537592398,0.9492695706500903,0.978276298152633,0.9353966078262052,0.9023042890923999,1.0475725439384513,0.4254478456488514,0.8798954175289732,0.4200752486366322,0.4276141781204909,0.8412400243226527,0.6355798132582638,0.6071798573706061,0.42936212095769494,0.6941815308788436,0.7793710726423863],"var1":[0.4873865846930895,0.6261152834890581,0.45221747382454125,0.48703648004078626,0.7063088274799859,0.6077095972974415,0.39962397234478075,0.3392713157229057,0.8352605260196087,1.2820342265277815,0.6876671191082525,0.7632850404396867,0.6120730284265415,0.5124562670026901,0.8165096330876764,0.7186985381049973,0.5174209114164087,0.5597540847264787,1.1474020626987258,0.8281197197264585,0.36777762776925066,0.6288887049877373,0.34209679834336537,0.37163045621531454,0.7948687563284323,0.6360242354971163,0.38721648548653853,0.3381270749198306,1.0981347606846656,1.1170475353376403],"log_prior_diff":-0.5211495071076268,"platt_a":0.12203367269059259,"platt_b":-0.1871247798042921},"logistic_reg":{"sc_mean":[14.127291739894563,19.28964850615117,91.96903339191566,654.8891036906857,0.096360281195079,0.10434098418277686,0.08879931581722322,0.048919145869947236,0.181161862917399,0.06279760984182778,0.4051720562390161,1.2168534270650269,2.8660592267135288,40.33707908611603,0.007040978910369071,0.025478138840070306,0.031893716344463946,0.011796137082601056,0.020542298769771532,0.0037949038664323383,16.269189806678394,25.677223198594014,107.2612126537786,880.5831282952545,0.13236859402460469,0.25426504393673144,0.27218848330404205,0.11460622319859404,0.29007557117750454,0.08394581722319855],"sc_scale":[3.5209507607110626,4.297254637090421,24.277619293053174,351.6047540632298,0.014051764066591201,0.05276632912535516,0.07964972534603187,0.03876873246147475,0.02739018086426853,0.007054155881537345,0.27706894152536543,0.551163426903576,2.020077099145524,45.451013415639935,0.0029998783671144774,0.01789243586828195,0.030159523121970455,0.006164860746471698,0.008259104387588137,0.0026437447504047366,4.828992576060773,6.140854318589003,33.57300156682592,568.8564589532672,0.02281235693554464,0.15719817109455367,0.20844087461170607,0.06567455451119318,0.06181307854455482,0.018045389308594995],"coef":[0.3754573121827318,0.3820306362927683,0.36097104519318934,0.43946904648267554,0.16737642291383503,-0.5607070102399478,0.855295464440212,0.9628492791726104,-0.07631245973298216,-0.32845810317254337,1.2892613910584567,-0.2651164777763575,0.6718953978618989,0.9988609264065414,0.27950864514842677,-0.7440772761354869,-0.10120659996290843,0.32314491708681187,-0.29504385901804814,-0.6817461599960493,1.026585520689256,1.3205563355653795,0.8203966696990921,0.9946710096842346,0.6657151910556178,-0.051142254495678253,0.8802231400543095,0.9251751648213161,0.8887113062614872,0.4869903565302316],"intercept":-0.2208861096421915}},"samples":[{"id":"WC-5001","case_idx":0,"name":"Case #000 (Malignant)","true_label":"Malignant","updated":"Today","values":[17.99,10.38,122.8,1001.0,0.1184,0.2776,0.3001,0.1471,0.2419,0.07871,1.095,0.9053,8.589,153.4,0.006399,0.04904,0.05373,0.01587,0.03003,0.006193,25.38,17.33,184.6,2019.0,0.1622,0.6656,0.7119,0.2654,0.4601,0.1189]},{"id":"WC-5002","case_idx":1,"name":"Case #001 (Malignant)","true_label":"Malignant","updated":"Today","values":[20.57,17.77,132.9,1326.0,0.08474,0.07864,0.0869,0.07017,0.1812,0.05667,0.5435,0.7339,3.398,74.08,0.005225,0.01308,0.0186,0.0134,0.01389,0.003532,24.99,23.41,158.8,1956.0,0.1238,0.1866,0.2416,0.186,0.275,0.08902]},{"id":"WC-5385","case_idx":385,"name":"Case #385 (Borderline \u00b7 Cell 28)","true_label":"Malignant","updated":"Today","values":[14.6,23.29,93.97,664.7,0.08682,0.06636,0.0839,0.05271,0.1627,0.05416,0.4157,1.627,2.914,33.01,0.008312,0.01742,0.03389,0.01576,0.0174,0.002871,15.79,31.71,102.2,758.2,0.1312,0.1581,0.2675,0.1359,0.2477,0.06836]},{"id":"WC-5073","case_idx":73,"name":"Case #073 (Borderline)","true_label":"Malignant","updated":"Yesterday","values":[13.8,15.79,90.43,584.1,0.1007,0.128,0.07789,0.05069,0.1662,0.06566,0.2787,0.6205,1.957,23.35,0.004717,0.02065,0.01759,0.009206,0.0122,0.00313,16.57,20.86,110.3,812.4,0.1411,0.3542,0.2779,0.1383,0.2589,0.103]},{"id":"WC-5019","case_idx":19,"name":"Case #019 (Benign)","true_label":"Benign","updated":"Yesterday","values":[13.54,14.36,87.46,566.3,0.09779,0.08129,0.06664,0.04781,0.1885,0.05766,0.2699,0.7886,2.058,23.56,0.008462,0.0146,0.02387,0.01315,0.0198,0.0023,15.11,19.26,99.7,711.2,0.144,0.1773,0.239,0.1288,0.2977,0.07259]},{"id":"WC-5037","case_idx":37,"name":"Case #037 (Benign)","true_label":"Benign","updated":"14 Dec","values":[13.03,18.42,82.61,523.8,0.08983,0.03766,0.02562,0.02923,0.1467,0.05863,0.1839,2.342,1.17,14.16,0.004352,0.004899,0.01343,0.01164,0.02671,0.001777,13.3,22.81,84.46,545.9,0.09701,0.04619,0.04833,0.05013,0.1987,0.06169]}]};
+const FEATS = BUNDLE.models.feature_names;
+const TOP10_IDX = BUNDLE.cohen_d.slice(0, 10).map(d => FEATS.indexOf(d.feature));
+
+const $ = id => document.getElementById(id);
+const now = () => new Date().toLocaleDateString();
+$('today').textContent = now();
+
+// ---------- 1) EXACT BROWSER ML INFERENCE ENGINE ----------
+function sigmoid(z) {
+  z = Math.max(-500, Math.min(500, z));
+  if (z >= 0) { const e = Math.exp(-z); return 1 / (1 + e); }
+  const e = Math.exp(z); return e / (1 + e);
+}
+
+function yeoJohnson(x, lmbda) {
+  const eps = 1e-12;
+  if (x >= 0) {
+    if (Math.abs(lmbda) < eps) return Math.log1p(x);
+    return (Math.pow(x + 1, lmbda) - 1) / lmbda;
+  } else {
+    if (Math.abs(lmbda - 2) < eps) return -Math.log1p(-x);
+    return -(Math.pow(-x + 1, 2 - lmbda) - 1) / (2 - lmbda);
+  }
+}
+
+function predictAllModels(vals) {
+  const M = BUNDLE.models;
+  const n = vals.length;
+
+  // 1) Gaussian NB (Raw) + Platt
+  const nr = M.nb_raw;
+  let loRaw = nr.log_prior_diff;
+  const evRaw = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const x = vals[i];
+    const ll0 = -0.5 * (Math.log(2 * Math.PI * nr.var0[i]) + ((x - nr.mu0[i]) ** 2) / nr.var0[i]);
+    const ll1 = -0.5 * (Math.log(2 * Math.PI * nr.var1[i]) + ((x - nr.mu1[i]) ** 2) / nr.var1[i]);
+    evRaw[i] = ll1 - ll0;
+    loRaw += evRaw[i];
+  }
+  const pRawUncal = sigmoid(loRaw);
+  const pRawCal = sigmoid(nr.platt_a * loRaw + nr.platt_b);
+
+  // 2) Gaussian NB + Yeo-Johnson PowerTransformer + Platt
+  const npw = M.nb_power;
+  let loPow = npw.log_prior_diff;
+  const evPow = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const z = (yeoJohnson(vals[i], npw.lambdas[i]) - npw.sc_mean[i]) / npw.sc_scale[i];
+    const ll0 = -0.5 * (Math.log(2 * Math.PI * npw.var0[i]) + ((z - npw.mu0[i]) ** 2) / npw.var0[i]);
+    const ll1 = -0.5 * (Math.log(2 * Math.PI * npw.var1[i]) + ((z - npw.mu1[i]) ** 2) / npw.var1[i]);
+    evPow[i] = ll1 - ll0;
+    loPow += evPow[i];
+  }
+  const pPowUncal = sigmoid(loPow);
+  const pPowCal = sigmoid(npw.platt_a * loPow + npw.platt_b);
+
+  // 3) Logistic Regression (StandardScaler)
+  const lr = M.logistic_reg;
+  let zLR = lr.intercept;
+  const evLR = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const c = lr.coef[i] * ((vals[i] - lr.sc_mean[i]) / lr.sc_scale[i]);
+    evLR[i] = c;
+    zLR += c;
+  }
+  const pLR = sigmoid(zLR);
+
+  const waterfall = FEATS.map((name, i) => ({
+    label: name,
+    val: evPow[i],
+    valLR: evLR[i],
+    rawVal: vals[i]
+  })).sort((a, b) => Math.abs(b.val) - Math.abs(a.val));
+
+  return {
+    nb_power: pPowCal,
+    nb_power_raw: pPowUncal,
+    nb_raw: pRawCal,
+    nb_raw_uncal: pRawUncal,
+    logistic_reg: pLR,
+    lo_power: loPow,
+    lo_raw: loRaw,
+    waterfall
+  };
+}
+
+function flagFromProb(p, thr) {
+  if (p >= thr) return 'Malignant';
+  if (p >= thr * 0.55) return 'Borderline';
+  return 'Benign';
+}
+
+// ---------- 2) SEED WISCONSIN BIOPSY CASES ----------
+function makeSeedCases(thr = 0.50) {
+  return BUNDLE.samples.map(s => {
+    const res = predictAllModels(s.values);
+    return {
+      id: s.id,
+      name: s.name,
+      trueLabel: s.true_label,
+      pNbPow: +(res.nb_power * 100).toFixed(1),
+      pLR: +(res.logistic_reg * 100).toFixed(1),
+      risk: flagFromProb(res.nb_power, thr),
+      updated: s.updated,
+      values: [...s.values]
+    };
+  });
+}
+
+// ---------- 3) WORKSPACE STATE ----------
+let activeModelKey = localStorage.getItem('wegha_bc_model') || 'nb_power';
+let activeThreshold = parseFloat(localStorage.getItem('wegha_bc_thr') || '0.500');
+if (Number.isNaN(activeThreshold)) activeThreshold = 0.500;
+let patients = JSON.parse(localStorage.getItem('wegha_bc_cases') || 'null') || makeSeedCases(activeThreshold);
+let experiments = JSON.parse(localStorage.getItem('wegha_bc_exps') || '[]');
+let editingId = null;
+let manualOverride = false;
+let counts = { tp: 192, fp: 12, fn: 20, tn: 345 };
+let currentFeatTab = 'top';
+let currentFormValues = [...BUNDLE.samples[2].values]; // Default to Cell 28's Case #385!
+
+function save() {
+  localStorage.setItem('wegha_bc_cases', JSON.stringify(patients));
+  localStorage.setItem('wegha_bc_exps', JSON.stringify(experiments));
+}
+function toast(s) {
+  const t = $('toast'); t.textContent = s; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+function riskClass(r) { return r === 'Malignant' ? 'high' : r === 'Borderline' ? 'medium' : 'low'; }
+
+// ---------- 4) OOF EVALUATION ENGINE ----------
+function oofConfusion(modelKey, thr) {
+  const probs = BUNDLE.oof[modelKey].probs;
+  const y = BUNDLE.y_true;
+  let tp = 0, fp = 0, fn = 0, tn = 0;
+  for (let i = 0; i < y.length; i++) {
+    const pred = probs[i] >= thr ? 1 : 0;
+    if (y[i] === 1 && pred === 1) tp++;
+    else if (y[i] === 0 && pred === 1) fp++;
+    else if (y[i] === 1 && pred === 0) fn++;
+    else tn++;
+  }
+  return { tp, fp, fn, tn };
+}
+
+function metricsFromCounts({ tp, fp, fn, tn }) {
+  const div = (a, b) => b ? (a / b) * 100 : 0;
+  const Precision = div(tp, tp + fp);
+  const Recall = div(tp, tp + fn);
+  const Specificity = div(tn, tn + fp);
+  const F1 = div(2 * tp, 2 * tp + fp + fn);
+  const F2 = (4 * Precision + Recall) ? (5 * Precision * Recall) / (4 * Precision + Recall) : 0;
+  const Accuracy = div(tp + tn, tp + fp + fn + tn);
+  const NPV = div(tn, tn + fn);
+  const Balanced = (Recall + Specificity) / 2;
+  return { Precision, Recall, Specificity, F1, F2, Accuracy, NPV, Balanced };
+}
+
+function findBestF1Threshold(modelKey) {
+  let bestT = 0.5, bestF1 = -1;
+  for (let t = 0.05; t <= 0.90; t += 0.005) {
+    const m = metricsFromCounts(oofConfusion(modelKey, t));
+    if (m.F1 > bestF1) { bestF1 = m.F1; bestT = t; }
+  }
+  return +bestT.toFixed(3);
+}
+
+function findRecTargetThreshold(modelKey, targetRec = 95.0) {
+  let bestT = 0.15, bestP = -1;
+  for (let t = 0.01; t <= 0.90; t += 0.005) {
+    const m = metricsFromCounts(oofConfusion(modelKey, t));
+    if (m.Recall >= targetRec && m.Precision > bestP) { bestP = m.Precision; bestT = t; }
+  }
+  return +bestT.toFixed(3);
+}
+
+function syncCountsFromOOF() {
+  manualOverride = false;
+  counts = oofConfusion(activeModelKey, activeThreshold);
+  $('tp').value = counts.tp; $('fp').value = counts.fp;
+  $('fn').value = counts.fn; $('tn').value = counts.tn;
+}
+
+// ---------- 5) SVG CURVES (PR CURVE & CALIBRATION) ----------
+function computePRCurve(modelKey) {
+  const probs = BUNDLE.oof[modelKey].probs;
+  const y = BUNDLE.y_true;
+  const idx = probs.map((_, i) => i).sort((a, b) => probs[b] - probs[a]);
+  const totalPos = y.reduce((s, v) => s + v, 0);
+  let tp = 0, fp = 0;
+  const pts = [{ r: 0, p: 1 }];
+  for (let k = 0; k < idx.length; k++) {
+    if (y[idx[k]] === 1) tp++; else fp++;
+    if (k === idx.length - 1 || probs[idx[k]] !== probs[idx[k + 1]]) {
+      pts.push({ r: tp / totalPos, p: tp / (tp + fp) });
+    }
+  }
+  return pts;
+}
+
+function renderPRCurveSVG() {
+  const svg = $('prCurveSvg');
+  const W = 460, H = 225, pad = { l: 42, r: 16, t: 14, b: 32 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const sx = r => pad.l + r * pw;
+  const sy = p => pad.t + (1 - Math.max(0.60, Math.min(1, p))) / 0.40 * ph;
+
+  const toPath = pts => pts.map((pt, i) => `${i === 0 ? 'M' : 'L'}${sx(pt.r).toFixed(1)},${sy(pt.p).toFixed(1)}`).join(' ');
+  const activePts = computePRCurve(activeModelKey);
+  const basePts = computePRCurve('nb_raw');
+
+  const m = metricsFromCounts(oofConfusion(activeModelKey, activeThreshold));
+  const cx = sx(m.Recall / 100), cy = sy(m.Precision / 100);
+
+  let grid = '';
+  [0.6, 0.7, 0.8, 0.9, 1.0].forEach(p => {
+    const yy = sy(p);
+    grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#232c2d" stroke-width="1"/>`;
+    grid += `<text x="${pad.l - 6}" y="${yy + 3}" text-anchor="end" fill="#7c8a88" font-size="8.5">${Math.round(p * 100)}%</text>`;
+  });
+  [0, 0.25, 0.5, 0.75, 0.9, 0.95, 1.0].forEach(r => {
+    const xx = sx(r);
+    const hl = r === 0.95;
+    grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${H - pad.b}" stroke="${hl ? '#544729' : '#232c2d'}" stroke-dasharray="${hl ? '3,3' : ''}" stroke-width="1"/>`;
+    if (r !== 0.9) grid += `<text x="${xx}" y="${H - pad.b + 13}" text-anchor="middle" fill="${hl ? '#dfc36b' : '#7c8a88'}" font-size="8">${Math.round(r * 100)}%</text>`;
+  });
+
+  svg.innerHTML = `
+    ${grid}
+    <path d="${toPath(basePts)}" fill="none" stroke="#e77d86" stroke-width="1.8" stroke-dasharray="4,3" opacity="0.85"/>
+    <path d="${toPath(activePts)}" fill="none" stroke="#58c9a7" stroke-width="2.4"/>
+    <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="#dfc36b" stroke="#0d1314" stroke-width="2"/>
+    <text x="${Math.min(W - 115, Math.max(pad.l + 4, cx - 55))}" y="${Math.max(24, cy + 16)}" fill="#dfc36b" font-size="8.5" font-weight="700">t=${activeThreshold.toFixed(3)} (${m.Precision.toFixed(1)}%/${m.Recall.toFixed(1)}%)</text>
+    <text x="${pad.l + pw / 2}" y="${H - 4}" text-anchor="middle" fill="#95a3a0" font-size="9">Recall (Malignant Sensitivity)</text>
+    <text x="11" y="${pad.t + ph / 2}" text-anchor="middle" fill="#95a3a0" font-size="9" transform="rotate(-90 11 ${pad.t + ph / 2})">Precision</text>
+  `;
+}
+
+function computeCalBins(probs, nBins = 5) {
+  const y = BUNDLE.y_true;
+  const bins = Array.from({ length: nBins }, () => ({ sumP: 0, sumY: 0, n: 0 }));
+  for (let i = 0; i < probs.length; i++) {
+    const b = Math.min(nBins - 1, Math.floor(probs[i] * nBins));
+    bins[b].sumP += probs[i]; bins[b].sumY += y[i]; bins[b].n++;
+  }
+  return bins.filter(b => b.n > 0).map(b => ({ x: b.sumP / b.n, y: b.sumY / b.n, n: b.n }));
+}
+
+function renderCalCurveSVG() {
+  const svg = $('calCurveSvg');
+  const W = 460, H = 225, pad = { l: 42, r: 16, t: 14, b: 32 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const sx = v => pad.l + v * pw;
+  const sy = v => pad.t + (1 - v) * ph;
+
+  const info = BUNDLE.oof[activeModelKey];
+  const calBins = computeCalBins(info.probs, 5);
+  const rawBins = computeCalBins(info.raw_probs, 5);
+  const toPath = pts => pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
+  const dots = (pts, col) => pts.map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="3.8" fill="${col}" stroke="#0d1314" stroke-width="1.2"/>`).join('');
+
+  let grid = '';
+  [0, 0.25, 0.5, 0.75, 1.0].forEach(v => {
+    grid += `<line x1="${pad.l}" y1="${sy(v)}" x2="${W - pad.r}" y2="${sy(v)}" stroke="#232c2d" stroke-width="1"/>`;
+    grid += `<line x1="${sx(v)}" y1="${pad.t}" x2="${sx(v)}" y2="${H - pad.b}" stroke="#232c2d" stroke-width="1"/>`;
+    grid += `<text x="${pad.l - 6}" y="${sy(v) + 3}" text-anchor="end" fill="#7c8a88" font-size="8.5">${Math.round(v * 100)}%</text>`;
+    grid += `<text x="${sx(v)}" y="${H - pad.b + 13}" text-anchor="middle" fill="#7c8a88" font-size="8.5">${Math.round(v * 100)}%</text>`;
+  });
+
+  svg.innerHTML = `
+    ${grid}
+    <line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(1)}" y2="${sy(1)}" stroke="#7a8887" stroke-width="1.3" stroke-dasharray="4,4"/>
+    <path d="${toPath(rawBins)}" fill="none" stroke="#ed8954" stroke-width="1.8" stroke-dasharray="4,3" opacity="0.85"/>
+    ${dots(rawBins, '#ed8954')}
+    <path d="${toPath(calBins)}" fill="none" stroke="#58c9a7" stroke-width="2.4"/>
+    ${dots(calBins, '#58c9a7')}
+    <text x="${pad.l + pw / 2}" y="${H - 4}" text-anchor="middle" fill="#95a3a0" font-size="9">Predicted P(Malignant)</text>
+    <text x="11" y="${pad.t + ph / 2}" text-anchor="middle" fill="#95a3a0" font-size="9" transform="rotate(-90 11 ${pad.t + ph / 2})">Actual Malignant Rate</text>
+  `;
+}
+
+// ---------- 6) RENDER METRICS, DASHBOARD & NOTEBOOK TABLES ----------
+function renderMetrics() {
+  if (manualOverride) {
+    counts = { tp: +$('tp').value || 0, fp: +$('fp').value || 0, fn: +$('fn').value || 0, tn: +$('tn').value || 0 };
+  }
+  const m = metricsFromCounts(counts);
+  const info = BUNDLE.oof[activeModelKey];
+
+  ['Precision', 'Recall', 'Specificity', 'F1', 'F2', 'Accuracy', 'NPV', 'Balanced'].forEach(k => {
+    if ($('m' + k)) {
+      $('m' + k).textContent = m[k].toFixed(1) + '%';
+      $('p' + k).style.width = Math.min(100, m[k]) + '%';
+    }
+  });
+  $('cmTP').textContent = counts.tp; $('cmFP').textContent = counts.fp;
+  $('cmFN').textContent = counts.fn; $('cmTN').textContent = counts.tn;
+  $('mAucs').textContent = `${info.pr_auc.toFixed(3)} / ${info.roc_auc.toFixed(3)}`;
+  $('mBrier').textContent = info.brier.toFixed(4);
+  $('mBrierRaw').textContent = `Raw: ${info.brier_raw.toFixed(4)}`;
+  $('prAucBadge').textContent = `PR-AUC ${info.pr_auc.toFixed(4)}`;
+  $('calBrierBadge').textContent = `Brier ${info.brier.toFixed(4)}`;
+
+  $('evalThrDisplay').textContent = activeThreshold.toFixed(3);
+  const impliedR = activeThreshold > 0 ? ((1 - activeThreshold) / activeThreshold) : 99;
+  $('evalCostRDisplay').textContent = `Implied r = ${impliedR.toFixed(2)}`;
+
+  // Dashboard KPIs
+  $('kPrAuc').textContent = (info.pr_auc * 100).toFixed(1) + '%';
+  $('kPrAucFoot').textContent = `● ROC-AUC ${(info.roc_auc * 100).toFixed(2)}% · ${info.label.split('(')[0].trim()}`;
+  $('kPrecision').textContent = m.Precision.toFixed(1) + '%';
+  $('kPrecFoot').textContent = `● At threshold t = ${activeThreshold.toFixed(3)} (FP=${counts.fp})`;
+  $('kRecall').textContent = m.Recall.toFixed(1) + '%';
+  $('kRecFoot').textContent = `● ${counts.tp} / ${counts.tp + counts.fn} malignant detected (FN=${counts.fn})`;
+  $('kF1').textContent = m.F1.toFixed(1) + '%';
+  $('kBrierFoot').textContent = `● Brier ${info.brier.toFixed(4)} (raw: ${info.brier_raw.toFixed(4)})`;
+  $('dashThrLegend').textContent = Math.round(activeThreshold * 100) + '%';
+
+  // Dashboard grouped bar chart (Active Model vs Raw NB @0.50)
+  const baseInfo = BUNDLE.oof.nb_raw;
+  const baseM = metricsFromCounts(oofConfusion('nb_raw', 0.50));
+  const barDefs = [
+    { label: 'PR-AUC', cur: info.pr_auc * 100, base: baseInfo.pr_auc * 100 },
+    { label: 'ROC-AUC', cur: info.roc_auc * 100, base: baseInfo.roc_auc * 100 },
+    { label: 'Precision', cur: m.Precision, base: baseM.Precision },
+    { label: 'Recall', cur: m.Recall, base: baseM.Recall },
+    { label: 'F1-Score', cur: m.F1, base: baseM.F1 },
+    { label: 'Specificity', cur: m.Specificity, base: baseM.Specificity },
+  ];
+  $('legActiveName').textContent = `${info.label.split('(')[0].trim()} (t=${activeThreshold.toFixed(2)})`;
+  $('metricBars').innerHTML = '<div class="ylabel"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>' +
+    barDefs.map(b => `
+      <div class="bargrp">
+        <div class="bar base" style="height:${b.base.toFixed(1)}%" title="Raw NB: ${b.base.toFixed(1)}%"></div>
+        <div class="bar target" style="height:${b.cur.toFixed(1)}%" title="Active: ${b.cur.toFixed(1)}%"><span class="bval">${b.cur.toFixed(1)}%</span></div>
+        <span class="barlabel">${b.label}</span>
+      </div>`).join('');
+
+  // Cost-Sensitive Table (Cell 24: r = 1, 3, 5, 10)
+  $('costTableRows').innerHTML = [1, 3, 5, 10].map(r => {
+    const t = 1 / (1 + r);
+    const c = oofConfusion(activeModelKey, t);
+    const mc = metricsFromCounts(c);
+    const cost = c.fp + r * c.fn;
+    return `<tr>
+      <td><b>r=${r}</b></td>
+      <td class="muted">${t.toFixed(3)}</td>
+      <td><b style="color:var(--red)">${c.fn}</b></td>
+      <td>${c.fp}</td>
+      <td>${mc.Precision.toFixed(1)}%</td>
+      <td><b style="color:var(--mint)">${mc.Recall.toFixed(1)}%</b></td>
+      <td><b>${cost}</b></td>
+    </tr>`;
+  }).join('');
+
+  renderPRCurveSVG();
+  renderCalCurveSVG();
+}
+
+function renderRuleCMs() {
+  $('ruleCmsGrid').innerHTML = Object.entries(BUNDLE.rule_cms_seed0).map(([rule, cm]) => {
+    const m = metricsFromCounts(cm);
+    return `<div class="panel" style="padding:11px">
+      <div class="ptitle" style="font-size:9.5px">${esc(rule)}</div>
+      <div class="psub">Prec ${(m.Precision).toFixed(1)}% · Rec ${(m.Recall).toFixed(1)}% · F1 ${(m.F1).toFixed(1)}%</div>
+      <div class="minicm">
+        <div>TN<b>${cm.tn}</b></div><div class="bad">FP<b>${cm.fp}</b></div>
+        <div class="bad">FN<b>${cm.fn}</b></div><div>TP<b>${cm.tp}</b></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderDashboard() {
+  $('patientCount').textContent = patients.length;
+  const malPct = (BUNDLE.dataset.n_malignant / BUNDLE.dataset.n_samples) * 100;
+  $('cohortDonut').style.background = `conic-gradient(var(--red) 0 ${malPct.toFixed(1)}%, var(--mint) ${malPct.toFixed(1)}% 100%)`;
+
+  $('dashModelTable').innerHTML = BUNDLE.model_comparison.map(r => `
+    <tr class="${r.key === activeModelKey ? 'highlight' : ''}">
+      <td><b>${esc(r.name)}</b></td>
+      <td><b>${(r.precision * 100).toFixed(1)}%</b></td>
+      <td><b>${(r.recall * 100).toFixed(1)}%</b></td>
+      <td><b style="color:var(--mint)">${(r.f1 * 100).toFixed(1)}%</b></td>
+      <td>${r.pr_auc.toFixed(4)}</td>
+      <td>${r.brier_cal.toFixed(4)}</td>
+    </tr>`).join('');
+
+  $('recentRows').innerHTML = patients.slice(0, 6).map(p => `
+    <tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td><span class="status ${p.trueLabel === 'Malignant' ? 'high' : p.trueLabel === 'Benign' ? 'low' : 'info'}">${esc(p.trueLabel)}</span></td>
+      <td><b>${p.pNbPow !== null ? p.pNbPow.toFixed(1) + '%' : '—'}</b></td>
+      <td>${p.pLR !== null ? p.pLR.toFixed(1) + '%' : '—'}</td>
+      <td><button class="btn small" onclick="loadCaseIntoAssessment('${esc(p.id)}')">Inspect ↗</button></td>
+    </tr>`).join('');
+
+  renderMetrics();
+}
+
+function renderInsights() {
+  // Cell 16 Nested CV table
+  $('nestedRulesRows').innerHTML = BUNDLE.nested_rules.map(r => `
+    <tr class="${r.model === 'NB + power' && r.rule === 'threshold 0.5' ? 'highlight' : ''}">
+      <td><b>${esc(r.model)}</b></td>
+      <td><span class="status info">${esc(r.rule)}</span></td>
+      <td>${r.prec_mean.toFixed(3)} <span class="muted">± ${r.prec_std.toFixed(3)}</span></td>
+      <td>${r.rec_mean.toFixed(3)} <span class="muted">± ${r.rec_std.toFixed(3)}</span></td>
+      <td><b style="color:var(--mint)">${r.f1_mean.toFixed(3)}</b> <span class="muted">± ${r.f1_std.toFixed(3)}</span></td>
+    </tr>`).join('');
+
+  // Cell 8 Cohen's d bars
+  const maxD = Math.max(...BUNDLE.cohen_d.map(x => Math.abs(x.d)));
+  $('cohenBars').innerHTML = BUNDLE.cohen_d.map((item, idx) => `
+    <div class="hbar-row">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(item.feature)}">${idx + 1}. ${esc(item.feature)}</span>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${((Math.abs(item.d) / maxD) * 100).toFixed(1)}%;background:${idx < 3 ? 'var(--red)' : idx < 6 ? 'var(--orange)' : 'var(--mint)'}"></div></div>
+      <b style="text-align:right">d=${item.d.toFixed(2)}</b>
+    </div>`).join('');
+
+  // Cells 18 + 26 full 4-model comparison
+  $('fullCompareRows').innerHTML = BUNDLE.model_comparison.map(r => `
+    <tr class="${r.rank === 1 ? 'highlight' : ''}">
+      <td><b>#${r.rank}</b></td>
+      <td><b>${esc(r.name)}</b></td>
+      <td><span class="status info">${esc(r.family)}</span></td>
+      <td><b>${(r.precision * 100).toFixed(1)}%</b></td>
+      <td><b>${(r.recall * 100).toFixed(1)}%</b></td>
+      <td><b style="color:var(--mint)">${(r.f1 * 100).toFixed(1)}%</b></td>
+      <td>${r.roc_auc.toFixed(4)}</td>
+      <td><b>${r.pr_auc.toFixed(4)}</b></td>
+      <td class="muted">${r.brier_raw.toFixed(4)}</td>
+      <td><b>${r.brier_cal.toFixed(4)}</b></td>
+    </tr>`).join('');
+}
+
+// ---------- 7) PATIENTS / BIOPSY REGISTRY ----------
+function renderPatients() {
+  const q = ($('patientSearch').value || $('globalSearch').value || '').toLowerCase();
+  const f = $('riskFilter').value;
+  const rows = patients.filter(p => (p.name + ' ' + p.id).toLowerCase().includes(q) && (f === 'all' || p.risk === f));
+  const wcpIdx = FEATS.indexOf('worst concave points');
+  const wpIdx = FEATS.indexOf('worst perimeter');
+  $('patientRows').innerHTML = rows.map(p => `
+    <tr>
+      <td><b>${esc(p.name)}</b></td>
+      <td class="muted">${esc(p.id)}</td>
+      <td>${p.values ? p.values[wcpIdx].toFixed(4) : '—'}</td>
+      <td>${p.values ? p.values[wpIdx].toFixed(1) : '—'}</td>
+      <td><b>${p.pNbPow !== null ? p.pNbPow.toFixed(1) + '%' : '—'}</b></td>
+      <td>${p.pLR !== null ? p.pLR.toFixed(1) + '%' : '—'}</td>
+      <td><span class="status ${riskClass(p.risk)}">${esc(p.risk)}</span></td>
+      <td>
+        <button class="btn small" onclick="loadCaseIntoAssessment('${esc(p.id)}')">ML Inspect</button>
+        <button class="btn small" onclick="editPatient('${esc(p.id)}')">Edit</button>
+        <button class="btn small danger" onclick="deletePatient('${esc(p.id)}')">Delete</button>
+      </td>
+    </tr>`).join('');
+  $('patientEmpty').hidden = rows.length > 0;
+}
+
+// ---------- 8) LIVE 30-FEATURE ASSESSMENT FORM & WATERFALL ----------
+function getTabFeatureIndices(tab) {
+  if (tab === 'top') return TOP10_IDX;
+  if (tab === 'mean') return [0,1,2,3,4,5,6,7,8,9];
+  if (tab === 'error') return [10,11,12,13,14,15,16,17,18,19];
+  return [20,21,22,23,24,25,26,27,28,29];
+}
+
+function renderFeatureInputs() {
+  const indices = getTabFeatureIndices(currentFeatTab);
+  $('featureInputsGrid').innerHTML = indices.map(i => {
+    const fname = FEATS[i];
+    const st = BUNDLE.models.feature_stats[fname];
+    const step = st.max < 1 ? '0.0001' : st.max < 50 ? '0.01' : '0.1';
+    return `<div class="field">
+      <label>${esc(fname)} <span class="muted">(${st.min.toFixed(st.max<1?3:1)}–${st.max.toFixed(st.max<1?3:1)})</span></label>
+      <input type="number" step="${step}" data-fidx="${i}" value="${currentFormValues[i]}">
+    </div>`;
+  }).join('');
+
+  $('featureInputsGrid').querySelectorAll('input[data-fidx]').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const idx = +e.target.dataset.fidx;
+      const v = parseFloat(e.target.value);
+      if (!Number.isNaN(v)) currentFormValues[idx] = v;
+    });
+  });
+}
+
+function runAssessment(saveToRegistry) {
+  const res = predictAllModels(currentFormValues);
+  const thr = parseFloat($('assessThrSlider').value) || 0.50;
+  const liveKey = (activeModelKey === 'logistic_reg') ? 'logistic_reg' : (activeModelKey === 'nb_raw' ? 'nb_raw' : 'nb_power');
+  const mainProb = res[liveKey];
+  const pct = +(mainProb * 100).toFixed(1);
+  const isPos = mainProb >= thr;
+  const risk = flagFromProb(mainProb, thr);
+  const posLabel = localStorage.getItem('wegha_bc_pos') || 'Malignant';
+  const name = $('aName').value.trim() || 'Biopsy Case';
+  const id = $('aId').value.trim() || ('WC-' + Math.floor(5000 + Math.random() * 4000));
+
+  if (saveToRegistry) {
+    const existing = patients.find(p => p.id === id);
+    const rec = {
+      id, name, trueLabel: existing?.trueLabel || 'Unknown',
+      pNbPow: +(res.nb_power * 100).toFixed(1),
+      pLR: +(res.logistic_reg * 100).toFixed(1),
+      risk, updated: now(), values: [...currentFormValues]
+    };
+    if (existing) Object.assign(existing, rec); else patients.unshift(rec);
+    save();
+    renderDashboard();
+    toast(`Saved ${name} (${pct}% ${posLabel})`);
+  }
+
+  const consensus = [
+    { label: 'NB + Power (Platt Cal)', p: res.nb_power, col: 'var(--mint)' },
+    { label: 'NB + Power (Raw Log-Odds)', p: res.nb_power_raw, col: 'var(--orange)' },
+    { label: 'Gaussian NB Raw (Platt)', p: res.nb_raw, col: 'var(--yellow)' },
+    { label: 'Logistic Regression', p: res.logistic_reg, col: 'var(--blue)' },
+  ];
+
+  // Top 10 features by |log-odds evidence| (exact Cell 28!)
+  const top10 = res.waterfall.slice(0, 10);
+  const maxAbs = Math.max(0.5, ...top10.map(w => Math.abs(w.val)));
+  const wfHtml = top10.map(w => {
+    const widthPct = Math.min(49, (Math.abs(w.val) / maxAbs) * 48);
+    const cls = w.val >= 0 ? 'pos' : 'neg';
+    const sign = w.val >= 0 ? '+' : '';
+    return `<div class="wf-row">
+      <span class="muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(w.label)} = ${w.rawVal}">${esc(w.label)}</span>
+      <div class="wf-track"><div class="wf-mid"></div><div class="wf-fill ${cls}" style="width:${widthPct.toFixed(1)}%"></div></div>
+      <span style="text-align:right;color:${w.val>=0?'var(--red)':'var(--mint)'};font-weight:600">${sign}${w.val.toFixed(2)}</span>
+    </div>`;
+  }).join('');
+
+  $('assessmentResult').className = 'resultbox';
+  $('assessmentResult').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+      <div>
+        <div class="psub">CALIBRATED P(${esc(posLabel.toUpperCase())}) · ${esc(name)}</div>
+        <div class="resultscore" style="color:${isPos?'var(--red)':risk==='Borderline'?'var(--yellow)':'var(--mint)'}">${pct.toFixed(1)}%</div>
+        <div class="psub" style="margin-top:3px">NB+Power Raw P = ${(res.nb_power_raw*100).toFixed(1)}% · Sum Log-Odds = ${res.lo_power.toFixed(2)}</div>
+      </div>
+      <div style="text-align:right">
+        <span class="status ${riskClass(risk)}">${isPos ? 'MALIGNANT FLAG' : risk.toUpperCase()}</span>
+        <div class="psub" style="margin-top:5px">Rule: P ≥ ${(thr*100).toFixed(1)}%</div>
+      </div>
+    </div>
+
+    <div class="railwrap">
+      <div class="rail">
+        <div class="rail-thr" style="left:${(thr*100).toFixed(1)}%" data-label="t=${(thr*100).toFixed(0)}%"></div>
+        <div class="rail-dot" style="left:${Math.max(1, Math.min(99, pct))}%"></div>
+      </div>
+      <div class="rail-ticks"><span>0% Benign</span><span>25%</span><span>50%</span><span>75%</span><span>100% Malignant</span></div>
+    </div>
+
+    <div style="margin-top:12px;border-top:1px solid #263532;padding-top:10px">
+      <div class="ptitle" style="font-size:9.5px">Multi-Model Consensus (BreastCancer_NaiveBayes.ipynb)</div>
+      <div class="consensus">
+        ${consensus.map(c => `
+          <div class="cons-row">
+            <span class="${c.label.includes('Platt Cal')?'':'muted'}">${c.label}</span>
+            <div class="cons-bar"><i style="width:${(c.p*100).toFixed(1)}%;background:${c.col}"></i></div>
+            <b style="text-align:right">${(c.p*100).toFixed(1)}%</b>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div style="margin-top:12px;border-top:1px solid #263532;padding-top:10px">
+      <div class="ptitle" style="font-size:9.5px">Top 10 Evidence Balance (Cell 28 · NB + Power Log-Odds)</div>
+      <div class="psub">Red = pushes toward Malignant · Mint = pushes toward Benign</div>
+      <div class="wf">${wfHtml}</div>
+    </div>
+  `;
+}
+
+window.loadCaseIntoAssessment = id => {
+  const p = patients.find(x => x.id === id);
+  if (!p) return;
+  go('assessment');
+  $('aName').value = p.name;
+  $('aId').value = p.id;
+  if (p.values) currentFormValues = [...p.values];
+  renderFeatureInputs();
+  runAssessment(false);
+};
+
+// ---------- 9) NAVIGATION & EVENTS ----------
+function go(page) {
+  document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+  $('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav').forEach(x => x.classList.toggle('active', x.dataset.page === page));
+  const names = { dashboard:'Dashboard', patients:'Biopsy Cases', assessment:'ML Assessment', evaluation:'Model Evaluation', insights:'Notebook Results', reports:'Reports', settings:'Settings' };
+  document.title = 'WEGHA CCS | ' + names[page];
+  if (page === 'patients') renderPatients();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'evaluation') renderMetrics();
+  if (page === 'insights') renderInsights();
+}
+
+document.querySelectorAll('.nav').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => go(b.dataset.goto)));
+
+function setActiveModel(key) {
+  activeModelKey = key;
+  $('globalModelSelect').value = key;
+  $('evalModelSelect').value = key;
+  $('defaultModelSetting').value = key;
+  syncCountsFromOOF();
+  renderDashboard();
+  $('assessModelBadge').textContent = 'LIVE ML · ' + BUNDLE.oof[key].label.toUpperCase();
+  if (!$('assessmentResult').classList.contains('empty')) runAssessment(false);
+  toast('Active model: ' + BUNDLE.oof[key].label);
+}
+
+$('globalModelSelect').addEventListener('change', e => setActiveModel(e.target.value));
+$('evalModelSelect').addEventListener('change', e => setActiveModel(e.target.value));
+
+$('evalThrSlider').addEventListener('input', e => {
+  activeThreshold = parseFloat(e.target.value);
+  $('assessThrSlider').value = activeThreshold;
+  const r = activeThreshold > 0 ? ((1 - activeThreshold) / activeThreshold).toFixed(1) : '∞';
+  $('assessThrLabel').textContent = `t = ${activeThreshold.toFixed(3)} (r=${r})`;
+  syncCountsFromOOF();
+  renderMetrics();
+});
+
+$('syncOofBtn').onclick = () => { syncCountsFromOOF(); renderMetrics(); toast('Synced confusion matrix from BreastCancer_NaiveBayes.ipynb OOF'); };
+
+document.querySelectorAll('#thrPresets .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#thrPresets .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = btn.dataset.preset;
+    let t = 0.500;
+    if (p === 'best_f1') t = findBestF1Threshold(activeModelKey);
+    else if (p === 'r1') t = 0.500;
+    else if (p === 'r3') t = 0.250;
+    else if (p === 'r5') t = 0.167;
+    else if (p === 'r10') t = 0.091;
+    else if (p === 'rec95') t = findRecTargetThreshold(activeModelKey, 95.0);
+    activeThreshold = t;
+    $('evalThrSlider').value = t;
+    syncCountsFromOOF();
+    renderMetrics();
+  });
+});
+
+['tp','fp','fn','tn'].forEach(id => $(id).addEventListener('input', () => { manualOverride = true; renderMetrics(); }));
+
+// Feature tabs & presets
+document.querySelectorAll('#featTabs .btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#featTabs .btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFeatTab = btn.dataset.ftab;
+    renderFeatureInputs();
+  });
+});
+
+function loadSampleIdx(sampleArrIdx) {
+  const s = BUNDLE.samples[sampleArrIdx];
+  $('aName').value = s.name;
+  $('aId').value = s.id;
+  currentFormValues = [...s.values];
+  renderFeatureInputs();
+  runAssessment(false);
+}
+$('presetMal').onclick = () => loadSampleIdx(0);
+$('preset385').onclick = () => loadSampleIdx(2);
+$('presetBen').onclick = () => loadSampleIdx(4);
+$('resetMedians').onclick = () => {
+  currentFormValues = FEATS.map(f => BUNDLE.models.feature_stats[f].median);
+  renderFeatureInputs();
+  runAssessment(false);
+};
+
+$('assessThrSlider').addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  const r = v > 0 ? ((1 - v) / v).toFixed(1) : '∞';
+  $('assessThrLabel').textContent = `t = ${v.toFixed(3)} (r=${r})`;
+  runAssessment(false);
+});
+document.querySelectorAll('[data-athr]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-athr]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const v = parseFloat(btn.dataset.athr);
+    $('assessThrSlider').value = v;
+    const r = v > 0 ? ((1 - v) / v).toFixed(1) : '∞';
+    $('assessThrLabel').textContent = `t = ${v.toFixed(3)} (r=${r})`;
+    runAssessment(false);
+  });
+});
+
+$('assessmentForm').onsubmit = e => { e.preventDefault(); runAssessment(true); };
+$('previewBtn').onclick = () => runAssessment(false);
+
+// Patients CRUD
+$('patientSearch').addEventListener('input', renderPatients);
+$('riskFilter').addEventListener('change', renderPatients);
+$('globalSearch').addEventListener('input', () => {
+  if ($('page-patients').classList.contains('active')) renderPatients();
+  else if ($('globalSearch').value) { go('patients'); $('patientSearch').value = $('globalSearch').value; renderPatients(); }
+});
+
+function openModal(p) {
+  editingId = p?.id || null;
+  $('modalTitle').textContent = p ? 'Edit biopsy case' : 'Add biopsy case';
+  $('pName').value = p?.name || '';
+  $('pId').value = p?.id || '';
+  $('pTrue').value = p?.trueLabel || 'Unknown';
+  $('pRisk').value = p?.risk || 'Benign';
+  $('modal').classList.add('show');
+}
+function closeModal() { $('modal').classList.remove('show'); editingId = null; }
+$('addPatient').onclick = () => openModal();
+$('closeModal').onclick = $('cancelModal').onclick = closeModal;
+window.editPatient = id => { const p = patients.find(x => x.id === id); if (p) openModal(p); };
+window.deletePatient = id => {
+  if (confirm('Delete this biopsy case?')) {
+    patients = patients.filter(p => p.id !== id);
+    save(); renderPatients(); renderDashboard(); toast('Case deleted');
+  }
+};
+$('patientForm').onsubmit = e => {
+  e.preventDefault();
+  const id = $('pId').value.trim() || 'WC-' + Math.floor(5000 + Math.random() * 4000);
+  const old = editingId ? patients.find(x => x.id === editingId) : null;
+  const p = {
+    id, name: $('pName').value.trim(), trueLabel: $('pTrue').value, risk: $('pRisk').value,
+    pNbPow: old?.pNbPow ?? null, pLR: old?.pLR ?? null, updated: now(), values: old?.values || null
+  };
+  if (editingId) { patients[patients.findIndex(x => x.id === editingId)] = p; }
+  else {
+    if (patients.some(x => x.id === id)) { toast('Case ID already exists'); return; }
+    patients.unshift(p);
+  }
+  save(); closeModal(); renderPatients(); renderDashboard(); toast('Case saved');
+};
+
+// Experiments log
+$('addExperiment').onclick = () => {
+  const name = prompt('Experiment label (e.g. NB+Power @ r=3 t=0.25):');
+  if (!name) return;
+  const m = metricsFromCounts(counts);
+  const notes = prompt('Notes (optional):') || `t=${activeThreshold.toFixed(3)}`;
+  experiments.unshift({
+    name, model: BUNDLE.oof[activeModelKey].label,
+    precision: m.Precision.toFixed(1) + '%', recall: m.Recall.toFixed(1) + '%', f1: m.F1.toFixed(1) + '%', notes
+  });
+  save(); renderExperiments(); toast('Experiment logged');
+};
+function renderExperiments() {
+  $('experimentRows').innerHTML = experiments.map(x =>
+    `<tr><td><b>${esc(x.name)}</b></td><td class="muted">${esc(x.model)}</td><td>${esc(x.precision)}</td><td>${esc(x.recall)}</td><td><b>${esc(x.f1)}</b></td><td class="muted">${esc(x.notes)}</td></tr>`
+  ).join('');
+  $('experimentEmpty').hidden = experiments.length > 0;
+}
+
+// Exports
+function csv(rows) { return rows.map(r => r.map(x => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(',')).join('\n'); }
+function download(name, content, type = 'text/csv') {
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob([content], { type }));
+  a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportRegistry() {
+  download('wegha-ccs-breast-cancer-cases.csv', csv([
+    ['Case ID','Name','True Label','NB+Power Cal %','LogReg %','Screen Flag','Updated'],
+    ...patients.map(p => [p.id, p.name, p.trueLabel, p.pNbPow ?? '', p.pLR ?? '', p.risk, p.updated])
+  ]));
+}
+function exportMetrics() {
+  const m = metricsFromCounts(counts);
+  const info = BUNDLE.oof[activeModelKey];
+  download('wegha-ccs-evaluation.csv', csv([
+    ['Model', info.label], ['Threshold', activeThreshold.toFixed(3)],
+    ['PR-AUC', info.pr_auc], ['ROC-AUC', info.roc_auc], ['Brier Calibrated', info.brier], ['Brier Raw', info.brier_raw],
+    ...Object.entries(m).map(([k, v]) => [k, v.toFixed(2) + '%']),
+    ['TP', counts.tp], ['FP', counts.fp], ['FN', counts.fn], ['TN', counts.tn]
+  ]));
+}
+function exportBenchmark() {
+  download('wegha-ccs-breast-cancer-cv-results.csv', csv([
+    ['Section','Model','Rule/Family','Precision','Recall','F1','ROC-AUC','PR-AUC','Brier Raw','Brier Cal'],
+    ...BUNDLE.model_comparison.map(r => ['4-Model CV', r.name, r.family, r.precision, r.recall, r.f1, r.roc_auc, r.pr_auc, r.brier_raw, r.brier_cal]),
+    ...BUNDLE.nested_rules.map(r => ['Nested Rules', r.model, r.rule, `${r.prec_mean}±${r.prec_std}`, `${r.rec_mean}±${r.rec_std}`, `${r.f1_mean}±${r.f1_std}`, '', '', '', ''])
+  ]));
+}
+$('exportPatients').onclick = exportRegistry;
+$('exportTop').onclick = exportRegistry;
+$('downloadRegistry').onclick = exportRegistry;
+$('downloadMetrics').onclick = exportMetrics;
+$('downloadBenchmark').onclick = exportBenchmark;
+
+$('printReport').onclick = () => {
+  const m = metricsFromCounts(counts);
+  const info = BUNDLE.oof[activeModelKey];
+  const w = window.open('', '_blank');
+  w.document.write(`<html><head><title>WEGHA CCS Report</title><style>body{font:13px Arial;padding:30px;color:#17221e}h1{color:#1f5b48;margin-bottom:4px}h2{margin-top:22px;color:#264653}table{border-collapse:collapse;width:100%;margin-top:8px}td,th{border:1px solid #ccc;padding:7px 9px;text-align:left;font-size:12px}th{background:#f2f6f4}</style></head><body>
+    <h1>WEGHA CCS — Breast Cancer Diagnostic Report</h1>
+    <p>Generated ${now()} · Dataset: Wisconsin Diagnostic (N=569, 30 features) · Active Model: <b>${esc(info.label)}</b> · t=${activeThreshold.toFixed(3)}</p>
+    <h2>Active Model Metrics (Out-Of-Fold)</h2>
+    <table>${Object.entries(m).map(([k, v]) => `<tr><th>${k}</th><td>${v.toFixed(2)}%</td></tr>`).join('')}
+      <tr><th>PR-AUC / ROC-AUC</th><td>${info.pr_auc.toFixed(4)} / ${info.roc_auc.toFixed(4)}</td></tr>
+      <tr><th>Brier (Calibrated / Raw)</th><td>${info.brier.toFixed(4)} / ${info.brier_raw.toFixed(4)}</td></tr>
+      <tr><th>Confusion Matrix</th><td>TP=${counts.tp}, FP=${counts.fp}, FN=${counts.fn}, TN=${counts.tn}</td></tr>
+    </table>
+    <h2>4-Model Comparison (10 Seeds × 5-Fold CV)</h2>
+    <table><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>PR-AUC</th><th>Brier Cal</th></tr>
+      ${BUNDLE.model_comparison.map(r => `<tr><td>${esc(r.name)}</td><td>${(r.precision*100).toFixed(1)}%</td><td>${(r.recall*100).toFixed(1)}%</td><td>${(r.f1*100).toFixed(1)}%</td><td>${r.pr_auc.toFixed(4)}</td><td>${r.brier_cal.toFixed(4)}</td></tr>`).join('')}
+    </table>
+    <script>window.print()<\/script></body></html>`);
+  w.document.close();
+};
+
+// Settings
+$('saveSettings').onclick = () => {
+  const ws = $('workspaceName').value.trim() || 'WEGHA CCS';
+  localStorage.setItem('wegha_bc_ws', ws);
+  localStorage.setItem('wegha_bc_pos', $('positiveLabel').value.trim() || 'Malignant');
+  localStorage.setItem('wegha_bc_model', $('defaultModelSetting').value);
+  localStorage.setItem('wegha_bc_thr', $('defaultThrSetting').value);
+  $('sidebarWorkspace').textContent = ws;
+  activeModelKey = $('defaultModelSetting').value;
+  activeThreshold = parseFloat($('defaultThrSetting').value) || 0.50;
+  $('globalModelSelect').value = activeModelKey;
+  $('evalModelSelect').value = activeModelKey;
+  $('evalThrSlider').value = activeThreshold;
+  syncCountsFromOOF();
+  renderDashboard();
+  toast('WEGHA CCS settings saved');
+};
+$('restoreSeed').onclick = () => { patients = makeSeedCases(activeThreshold); save(); renderPatients(); renderDashboard(); toast('Restored 6 Wisconsin sample cases'); };
+$('clearData').onclick = () => {
+  if (confirm('Clear all local cases and custom experiments?')) {
+    patients = []; experiments = []; save(); renderPatients(); renderDashboard(); renderExperiments(); toast('Local data cleared');
+  }
+};
+
+// ---------- INITIALIZE ----------
+$('globalModelSelect').value = activeModelKey;
+$('evalModelSelect').value = activeModelKey;
+$('defaultModelSetting').value = activeModelKey;
+$('evalThrSlider').value = activeThreshold;
+$('assessThrSlider').value = activeThreshold;
+const savedWs = localStorage.getItem('wegha_bc_ws');
+if (savedWs) { $('workspaceName').value = savedWs; $('sidebarWorkspace').textContent = savedWs; }
+const savedPos = localStorage.getItem('wegha_bc_pos');
+if (savedPos) $('positiveLabel').value = savedPos;
+
+syncCountsFromOOF();
+renderRuleCMs();
+renderInsights();
+renderExperiments();
+renderFeatureInputs();
+runAssessment(false);
+renderDashboard();
+</script>
+</body>
+</html>
